@@ -1,259 +1,1275 @@
-<!doctype html>
-<!-- Anti-AI-Slop brief: 1 Who: clients/juries checking real work. 2 Task: open live 3D demo in one click. 3 Mood: coastal, exact. 4 Type: serif display + sans body. 5 Memorable: drawing-register margin, numbered ruled entries. Accent fired red clay #a63d1c from raw red clay brick palette. -->
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TristanArchDigitalAI — Eco Architecture, 3D Visualisation, AI</title>
-<meta name="description" content="Portfolio of Trương Minh Trí (TristanArchDigitalAI), eco-friendly design architect in Rạch Giá, Vietnam: eco towers, 3D Gaussian Splatting viewers, AI creative workflows.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23a63d1c'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' text-anchor='middle' fill='%23fbfaf7'%3ET%3C/text%3E%3C/svg%3E">
-<style>
-:root{color-scheme:light dark;--surface:light-dark(#fbfaf7,#161512);--raised:light-dark(#fff,#201e1a);--text:light-dark(#1f1d18,#f1eee6);--quiet:light-dark(#57534a,#b8b2a4);--line:light-dark(#ddd6c8,#3a372f);--accent:light-dark(#a63d1c,#f08a63);--on:light-dark(#fff,#1f1d18);--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--surface);color:var(--text);font-family:var(--sans);font-size:1.0625rem;line-height:1.65}
-a{color:var(--accent);text-underline-offset:.18em}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.wrap{max-width:76rem;margin:0 auto;padding:0 1.5rem}
-header{border-bottom:2px solid var(--text)}.titleblock{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:baseline;padding:1rem 0}
-.brand{font-family:var(--serif);font-size:1.375rem;font-weight:700;color:var(--text);text-decoration:none}.brand span{color:var(--accent)}
-nav{display:flex;flex-wrap:wrap;gap:1.5rem;margin-left:auto}nav a{color:var(--text);text-decoration:none;font-size:.9375rem}nav a:hover{color:var(--accent);text-decoration:underline}
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:4rem;padding:4rem 0 2.5rem;border-bottom:1px solid var(--line)}
-.coord{font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--quiet);margin:0 0 1rem}
-h1{font-family:var(--serif);font-size:clamp(2.75rem,7vw,5.25rem);line-height:1.02;font-weight:400;margin:0 0 1.5rem}h1 em{color:var(--accent)}
-.lede{font-size:1.25rem;line-height:1.55;max-width:34rem;margin:0 0 2.5rem}.actions{display:flex;flex-wrap:wrap;gap:1rem}
-.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:.375rem;background:var(--accent);color:var(--on);text-decoration:none;font-weight:600}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--text)}
-.register{border-top:2px solid var(--text)}.register h2{font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;margin:1rem 0}
-.register ol{list-style:none;margin:0;padding:0;counter-reset:r}.register li{counter-increment:r;border-top:1px solid var(--line);padding:.65rem 0;display:flex;gap:1rem;align-items:baseline}
-.register li::before{content:counter(r,decimal-leading-zero);font-family:var(--serif);color:var(--accent)}
-.register a{color:var(--text);text-decoration:none;font-weight:600}.register a:hover{color:var(--accent);text-decoration:underline}
-.register small{color:var(--quiet);margin-left:auto;text-align:right}
-section{padding:4rem 0;border-bottom:1px solid var(--line)}
-.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.5rem;margin-bottom:2.5rem}
-h2.big{font-family:var(--serif);font-size:clamp(2rem,4.5vw,3.25rem);line-height:1.1;font-weight:400;margin:0}
-.sec-head p{margin:0;color:var(--quiet);max-width:36rem}
-.rows{border-top:2px solid var(--text)}
-.row{display:grid;grid-template-columns:3.5rem minmax(0,5fr) minmax(0,6fr) auto;gap:1.5rem;align-items:baseline;padding:1.5rem 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
-.row .no,.pillars .no{font-family:var(--serif);color:var(--accent)}
-.row h3{font-family:var(--serif);font-size:1.625rem;font-weight:400;margin:0}.row p{margin:0;color:var(--quiet)}
-.row .go{font-weight:700;color:var(--accent);white-space:nowrap}.row:hover h3{color:var(--accent);text-decoration:underline}
-.projects{display:grid;grid-template-columns:repeat(12,1fr);gap:2.5rem 1.5rem}
-.proj{border-top:2px solid var(--text);padding-top:1rem}
-.proj:nth-child(1){grid-column:1/8}.proj:nth-child(2){grid-column:8/13}.proj:nth-child(3){grid-column:1/6}.proj:nth-child(4){grid-column:6/13}.proj:nth-child(5){grid-column:1/8}.proj:nth-child(6){grid-column:8/13}
-.kind{font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .5rem}
-.proj h3{font-family:var(--serif);font-size:1.875rem;line-height:1.15;font-weight:400;margin:0 0 .5rem}
-.proj h3 a{color:var(--text);text-decoration:none}.proj h3 a:hover{color:var(--accent);text-decoration:underline}
-.proj p{margin:0;color:var(--quiet);max-width:34rem}.meta{margin-top:1rem}
-.pillars{list-style:none;margin:0;padding:0;border-top:2px solid var(--text)}
-.pillars li{display:grid;grid-template-columns:3.5rem minmax(0,4fr) minmax(0,7fr);gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--line)}
-.pillars h3{margin:0;font-size:1.25rem}.pillars p{margin:0;color:var(--quiet)}
-.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;list-style:none;margin:0;padding:0}
-.stages li{border-top:2px solid var(--accent);padding-top:1rem}.stages h3{margin:0 0 .5rem;font-family:var(--serif);font-size:1.375rem;font-weight:400}.stages p{margin:0;color:var(--quiet)}
-.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:4rem}.about p{max-width:38rem}
-.facts{border-top:2px solid var(--text)}.facts dl{margin:0}.facts div{display:flex;justify-content:space-between;gap:1.5rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
-.facts dt{color:var(--quiet)}.facts dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
-.contact h2{font-family:var(--serif);font-size:clamp(2.25rem,6vw,4.5rem);line-height:1.05;font-weight:400;margin:0 0 1.5rem;max-width:52rem}
-footer{padding:2.5rem 0 4rem;color:var(--quiet);font-size:.9375rem}footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2.5rem}footer a{color:var(--quiet)}
-.gpu-hero{padding:0 0 2.5rem;border-bottom:1px solid var(--line)}
-.gpu-frame{position:relative;border-top:2px solid var(--text);background:#101820}
-.gpu-frame canvas{display:block;width:100%;height:min(58vh,34rem);min-height:22rem;touch-action:pan-y;cursor:crosshair}
-.gpu-cap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;padding:.65rem 0 0;color:var(--quiet);font-size:.875rem}
-.gpu-cap b{color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.film{display:grid;grid-template-columns:3.5rem minmax(0,4fr) minmax(0,6fr) auto;gap:1.5rem;align-items:center;padding:1.5rem 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
-.film img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-top:2px solid var(--accent)}
-.film h3{font-family:var(--serif);font-size:1.625rem;line-height:1.15;font-weight:400;margin:0 0 .5rem}.film p{margin:0;color:var(--quiet)}.film .no{font-family:var(--serif);color:var(--accent)}.film .go{font-weight:700;color:var(--accent);white-space:nowrap}.film:hover h3{color:var(--accent);text-decoration:underline}
-@media(max-width:56rem){.film{grid-template-columns:2.5rem 1fr auto}.film img{grid-column:2/4}.film div{grid-column:2/4}}
-@media(max-width:56rem){.hero,.sec-head,.about{grid-template-columns:1fr}.row{grid-template-columns:2.5rem 1fr auto}.row p{grid-column:2/4}.projects .proj{grid-column:1/13}.pillars li{grid-template-columns:2.5rem 1fr}.pillars p{grid-column:2}.stages{grid-template-columns:1fr 1fr}nav{margin-left:0}}
-@media(max-width:26rem){.stages{grid-template-columns:1fr}.wrap{padding:0 1rem}}
-</style></head><body id="top">
-<header><div class="wrap titleblock"><a class="brand" href="#top">Tristan<span>Arch</span>DigitalAI</a>
-<nav aria-label="Main"><a href="#live">Live 3D</a><a href="#films">Films</a><a href="#projects">Projects</a><a href="#practice">Practice</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></nav></div></header>
-<main class="wrap">
-<div class="hero"><div>
-<p class="coord">Rạch Giá · Kiên Giang · Vietnam — Eco Architecture / 3D / AI</p>
-<h1>Eco architecture, <em>living</em> digital spaces.</h1>
-<p class="lede">I am Trương Minh Trí, an eco-friendly design architect. I design green towers for the Mekong coast and build them as spaces you can enter — photoreal 3D Gaussian Splatting viewers, walkable games, and AI creative workflows.</p>
-<div class="actions"><a class="btn" href="#live">Enter the live 3D demos</a><a class="btn ghost" href="https://github.com/tritruongarch">GitHub — tritruongarch</a></div></div>
-<div class="register"><h2>Register — live entries</h2><ol>
-<li><a href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/photoreal.html">Verdant Photoreal Orbit</a><small>3DGS</small></li>
-<li><a href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/rev-p06c-demo-v2/">Rev P06-c 3DGS Game</a><small>walkable</small></li>
-<li><a href="twin-diagrid-eco-towers-v2.html">Twin Diagrid Eco-Towers v2</a><small>viewer</small></li>
-<li><a href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/">Verdant 3DGS Viewer</a><small>orbit</small></li>
-<li><a href="https://tritruongarch.github.io/veil-tower-3dgs/">Veil Tower</a><small>3DGS</small></li>
-<li><a href="https://tritruongarch.github.io/cosmic-tower-3dgs/">Cosmic Tower</a><small>3DGS</small></li>
-</ol></div></div>
+<!-- Anti-AI-Slop brief: 1 Who: clients, juries & peers verifying real architectural work. 2 Task: open any live 3DGS/Web3D demo in one click. 3 Mood: coastal, architectural, exact. 4 Type: editorial serif display + clean system sans + tabular numerals. 5 Memorable: drawing-register margin, hairline ruled entries, WebGPU/WGSL parametric elevation plate. Accent fired red clay #a63d1c with champagne-bronze #8e6e44 on warm drafting paper / dark basalt. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TristanArchDigitalAI — Eco Architecture, 3D Visualisation, AI</title>
+  <meta name="description" content="Portfolio of Trương Minh Trí (TristanArchDigitalAI), eco-friendly design architect in Rạch Giá, Vietnam: eco towers, 3D Gaussian Splatting viewers, WebGPU/WebGL architectural studies, and AI creative workflows.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://tritruongarch.github.io/">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161512" media="(prefers-color-scheme: dark)">
 
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TristanArchDigitalAI">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="TristanArchDigitalAI — Eco Architecture, 3D Visualisation, AI">
+  <meta property="og:description" content="Six live 3D Gaussian Splatting and Web3D viewers, nine projects, and DNA-locked AI architectural workflows by Trương Minh Trí, Rạch Giá, Vietnam.">
+  <meta property="og:url" content="https://tritruongarch.github.io/">
+  <meta property="og:image" content="https://tritruongarch.github.io/assets/og-tristanarch.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TristanArchDigitalAI editorial architectural plate featuring twin tapered diagrid eco-towers elevation in fired red clay and ink on warm drafting paper.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TristanArchDigitalAI — Eco Architecture, 3D Visualisation, AI">
+  <meta name="twitter:description" content="Eco towers, interactive 3D Gaussian Splatting viewers, and AI creative workflows by Trương Minh Trí, Rạch Giá, Vietnam.">
+  <meta name="twitter:image" content="https://tritruongarch.github.io/assets/og-tristanarch.png">
 
-<section class="gpu-hero" aria-label="Interactive WebGPU twin towers visual">
-<div class="gpu-frame"><canvas id="gpuCanvas" aria-label="Procedural twin eco towers rendered live. Move pointer to shift the sun and orbit."></canvas></div>
-<div class="gpu-cap"><span><b id="gpuStatus">WebGPU</b> · live procedural twin towers — move pointer, drag to orbit</span><span>Concept visual · NOT FOR CONSTRUCTION</span></div>
-</section>
-<section id="live"><div class="sec-head"><h2 class="big">Step inside the towers.</h2><p>Every entry below runs in your browser — no install. Drag to orbit, scroll to move closer. Concept studies are labelled NOT FOR CONSTRUCTION where dimensions are derived.</p></div>
-<div class="rows">
-<a class="row" href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/photoreal.html"><span class="no">01</span><h3>Verdant Photoreal Orbit</h3><p>Three.js r188 photoreal orbit of the Verdant twin towers, 536,071 splats, free manual orbit and WASD flight.</p><span class="go">Open →</span></a>
-<a class="row" href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/rev-p06c-demo-v2/"><span class="no">02</span><h3>Rev P06-c 3DGS Game</h3><p>PlayCanvas walkable demo of Verdant Rev P06 — orbit, fly and walk modes with collision. Work in progress.</p><span class="go">Open →</span></a>
-<a class="row" href="twin-diagrid-eco-towers-v2.html"><span class="no">03</span><h3>Twin Diagrid Eco-Towers v2</h3><p>Two asymmetric tapered towers in a white triangulated diagrid shell, one skybridge, tiered green podium.</p><span class="go">Open →</span></a>
-<a class="row" href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/"><span class="no">04</span><h3>Verdant 3DGS Viewer</h3><p>The original Verdant twin-towers splat viewer — ribbon balconies, segmented atria, skybridge.</p><span class="go">Open →</span></a>
-</div></section>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23a63d1c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' text-anchor='middle' fill='%23fbfaf7'%3ET%3C/text%3E%3C/svg%3E">
 
-<section id="films"><div class="sec-head"><h2 class="big">Latest films.</h2><p>Architectural concept films published on YouTube as @AicreatorAiconcept. AI-assisted visualisation only — not real buildings, not for construction.</p></div>
-<div class="rows">
-<a class="film" href="https://youtube.com/shorts/HSYJspa0oQ4"><span class="no">01</span><img src="https://i.ytimg.com/vi/HSYJspa0oQ4/hqdefault.jpg" alt="Twin Eco Towers film still" loading="lazy"><div><h3>Twin Eco Towers | A Vertical Forest Above the Coast</h3><p>Two ribbon-wrapped eco towers above a tiered green podium and mirror lake — balconies planted like a vertical forest, a skybridge linking both crowns.</p></div><span class="go">Watch →</span></a>
-<a class="film" href="https://youtube.com/shorts/btCCy2WGnQY"><span class="no">02</span><img src="https://i.ytimg.com/vi/btCCy2WGnQY/hqdefault.jpg" alt="Coastal Twin Towers film still" loading="lazy"><div><h3>Coastal Twin Towers | Sunset, Sandstorm and the Living Wall</h3><p>One continuous FPV journey: calm coastal morning, golden-hour orbit, then a sandstorm sweeping past twisted twin towers while their green living wall holds firm.</p></div><span class="go">Watch →</span></a>
-</div></section>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://tritruongarch.github.io/#person",
+        "name": "Trương Minh Trí",
+        "alternateName": "TristanArchDigitalAI",
+        "jobTitle": "Eco-Friendly Design Architect & 3D Architectural Visualizer",
+        "url": "https://tritruongarch.github.io/",
+        "email": "mailto:gionguocchieu33@gmail.com",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Rạch Giá, Kiên Giang, Vietnam"
+        },
+        "sameAs": [
+          "https://github.com/tritruongarch",
+          "https://www.youtube.com/@AicreatorAiconcept"
+        ]
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://tritruongarch.github.io/#webpage",
+        "url": "https://tritruongarch.github.io/",
+        "name": "TristanArchDigitalAI — Eco Architecture, 3D Visualisation, AI",
+        "mainEntity": { "@id": "https://tritruongarch.github.io/#person" },
+        "about": [
+          "Eco Architecture",
+          "3D Architectural Visualisation",
+          "3D Gaussian Splatting",
+          "AI Creative Workflows"
+        ],
+        "hasPart": [
+          {
+            "@type": "ItemList",
+            "name": "Live 3D Demos",
+            "numberOfItems": 6,
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Verdant Photoreal Orbit", "url": "https://tritruongarch.github.io/verdant-twin-towers-3dgs/photoreal.html" },
+              { "@type": "ListItem", "position": 2, "name": "Rev P06-c 3DGS Game", "url": "https://tritruongarch.github.io/verdant-twin-towers-3dgs/rev-p06c-demo-v2/" },
+              { "@type": "ListItem", "position": 3, "name": "Twin Diagrid Eco-Towers v2", "url": "https://tritruongarch.github.io/twin-diagrid-eco-towers-v2.html" },
+              { "@type": "ListItem", "position": 4, "name": "Verdant 3DGS Viewer", "url": "https://tritruongarch.github.io/verdant-twin-towers-3dgs/" },
+              { "@type": "ListItem", "position": 5, "name": "Veil Tower", "url": "https://tritruongarch.github.io/veil-tower-3dgs/" },
+              { "@type": "ListItem", "position": 6, "name": "Cosmic Tower", "url": "https://tritruongarch.github.io/cosmic-tower-3dgs/" }
+            ]
+          },
+          {
+            "@type": "ItemList",
+            "name": "Projects & Open-Source Repositories",
+            "numberOfItems": 9,
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Arch Tristan 3D Visual AI", "url": "https://tritruongarch.github.io/arch-tristan-3d-visual-ai/" },
+              { "@type": "ListItem", "position": 2, "name": "Verdant Twin Towers", "url": "https://tritruongarch.github.io/verdant-twin-towers-3dgs/" },
+              { "@type": "ListItem", "position": 3, "name": "Diagrid Twin Towers", "url": "https://tritruongarch.github.io/diagrid-twin-towers-3dgs/" },
+              { "@type": "ListItem", "position": 4, "name": "Tristan — Earth Vortex", "url": "https://tritruongarch.github.io/tristan/" },
+              { "@type": "ListItem", "position": 5, "name": "Cosmic Tower", "url": "https://tritruongarch.github.io/cosmic-tower-3dgs/" },
+              { "@type": "ListItem", "position": 6, "name": "Veil Tower", "url": "https://tritruongarch.github.io/veil-tower-3dgs/" },
+              { "@type": "ListItem", "position": 7, "name": "Neufert AI Technical Drawing Workflow", "url": "https://github.com/tritruongarch/neufert-ai-technical-drawing-workflow" },
+              { "@type": "ListItem", "position": 8, "name": "google-maps-react", "url": "https://github.com/tritruongarch/google-maps-react" },
+              { "@type": "ListItem", "position": 9, "name": "BlenderGIS", "url": "https://github.com/tritruongarch/BlenderGIS" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
-<section id="projects"><div class="sec-head"><h2 class="big">Spaces to explore, not just to look at.</h2><p>Nine projects and six live demos, kept at their original addresses. Nothing from earlier versions of this site has been deleted — see the archive in the footer.</p></div>
-<div class="projects">
-<article class="proj"><p class="kind">Eco towers · 3DGS</p><h3><a href="https://tritruongarch.github.io/arch-tristan-3d-visual-ai/">Arch Tristan 3D Visual AI</a></h3><p>The studio's 3D visual and AI concept gallery — eco architecture studies rendered as explorable scenes.</p><p class="meta"><a href="https://tritruongarch.github.io/arch-tristan-3d-visual-ai/">Open project →</a></p></article>
-<article class="proj"><p class="kind">Eco towers · Rev P06</p><h3><a href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/">Verdant Twin Towers</a></h3><p>B-spline ribbon balconies, two segmented atria and a skybridge over a detention lake. Concept L3-C, NOT FOR CONSTRUCTION.</p><p class="meta"><a href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/">Open project →</a></p></article>
-<article class="proj"><p class="kind">Diagrid · concept</p><h3><a href="https://tritruongarch.github.io/diagrid-twin-towers-3dgs/">Diagrid Twin Towers</a></h3><p>White triangulated shell from podium to dome, derived height 248 m ±8–12%, concept only.</p><p class="meta"><a href="https://tritruongarch.github.io/diagrid-twin-towers-3dgs/">Open project →</a></p></article>
-<article class="proj"><p class="kind">Film · reel</p><h3><a href="https://tritruongarch.github.io/tristan/">Tristan — Earth Vortex</a></h3><p>Deterministic reel work built on original pixels: slow push-in, falling maple leaves, orbiting star dust, breathing glow.</p><p class="meta"><a href="https://tritruongarch.github.io/tristan/">Open project →</a></p></article>
-<article class="proj"><p class="kind">Tower · 3DGS</p><h3><a href="https://tritruongarch.github.io/cosmic-tower-3dgs/">Cosmic Tower</a></h3><p>A cosmic-scale tower study presented as a Gaussian splat scene you can orbit freely.</p><p class="meta"><a href="https://tritruongarch.github.io/cosmic-tower-3dgs/">Open project →</a></p></article>
-<article class="proj"><p class="kind">Tower · 3DGS</p><h3><a href="https://tritruongarch.github.io/veil-tower-3dgs/">Veil Tower</a></h3><p>Veil Tower splat viewer, trained from multi-view renders and published live.</p><p class="meta"><a href="https://tritruongarch.github.io/veil-tower-3dgs/">Open project →</a></p></article>
-</div>
-<p style="margin-top:2.5rem">Open-source work: <a href="https://github.com/tritruongarch/neufert-ai-technical-drawing-workflow">Neufert AI Technical Drawing Workflow</a> · <a href="https://github.com/tritruongarch/google-maps-react">google-maps-react</a> · <a href="https://github.com/tritruongarch/BlenderGIS">BlenderGIS</a></p></section>
+  <script>
+    try {
+      const t = localStorage.getItem('tristan-theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (_) {}
+  </script>
 
-<section id="practice"><div class="sec-head"><h2 class="big">Four pillars of the practice.</h2><p>Materials recur across the work: champagne-bronze brushed titanium, black basalt, board-formed concrete, low-iron glass, raw red clay brick.</p></div>
-<ol class="pillars">
-<li><span class="no">01</span><h3>Eco Architecture</h3><p>Green towers and coastal planning for Rạch Giá and the Mekong Delta — carbon payback counted before anything is called green.</p></li>
-<li><span class="no">02</span><h3>3D Visualisation</h3><p>Phase One IQ4 discipline: tilt-shift framing, 1.70 m eye height, ACEScg colour, V-Ray / Corona / Octane / Unreal Engine 5.</p></li>
-<li><span class="no">03</span><h3>AI Creative Workflows</h3><p>DNA-locked generation: sealed reference, one variable per pass, measured QC — no repainting, no invented elements.</p></li>
-<li><span class="no">04</span><h3>3D Gaussian Splatting</h3><p>Multi-view renders trained into walkable splat scenes, shipped to the browser with PlayCanvas and Three.js.</p></li>
-</ol></section>
+  <style>
+    :root {
+      color-scheme: light dark;
+      /* Primitive tokens — material palette */
+      --paper: #fbfaf7;
+      --paper-raised: #f4f1ea;
+      --basalt: #161512;
+      --basalt-raised: #1f1d18;
+      --ink-light: #1f1d18;
+      --ink-dark: #f1eee6;
+      --concrete-light: #ddd6c8;
+      --concrete-dark: #3a372f;
+      --quiet-light: #57534a;
+      --quiet-dark: #b8b2a4;
+      --clay-light: #a63d1c;
+      --clay-dark: #f08a63;
+      --bronze-light: #7c5f38;
+      --bronze-dark: #d1b288;
+      --white: #ffffff;
 
-<section id="process"><div class="sec-head"><h2 class="big">From idea to experience.</h2><p></p></div>
-<ol class="stages">
-<li><h3>Discover</h3><p>Site, climate and brief first. Location is an input, not a backdrop.</p></li>
-<li><h3>Concept</h3><p>Massing and DNA locked, dimensions derived and labelled OBS / DER / INF.</p></li>
-<li><h3>Visualise</h3><p>Photoreal stills and reels, frame-locked to the approved image.</p></li>
-<li><h3>Experience</h3><p>Walkable 3DGS and game demos, verified live in the browser.</p></li>
-</ol></section>
+      /* Semantic tokens */
+      --surface: light-dark(var(--paper), var(--basalt));
+      --raised: light-dark(var(--paper-raised), var(--basalt-raised));
+      --text: light-dark(var(--ink-light), var(--ink-dark));
+      --quiet: light-dark(var(--quiet-light), var(--quiet-dark));
+      --line: light-dark(var(--concrete-light), var(--concrete-dark));
+      --accent: light-dark(var(--clay-light), var(--clay-dark));
+      --bronze: light-dark(var(--bronze-light), var(--bronze-dark));
+      --on-accent: light-dark(var(--white), var(--ink-light));
 
-<section id="about"><div class="about"><div>
-<h2 class="big">An architect of green and digital spaces.</h2>
-<p>Trương Minh Trí is an eco-friendly design architect, 3D architectural visualizer, master planner and AI creative workflow director based in Rạch Giá, Kiên Giang, on Vietnam's south-west coast.</p>
-<p>Flagship work includes the NANO BANANA Cliff House, the Verdant and Diagrid twin eco-towers, the Rạch Giá bay and Kiên Giang Eco-Smart City 2050 planning studies, and Vietnamese tube houses of 5 m × 19 m.</p>
-<p>Films and reels are published on YouTube as <a href="https://www.youtube.com/@AicreatorAiconcept">@AicreatorAiconcept</a>.</p></div>
-<div class="facts"><dl>
-<div><dt>Name</dt><dd>Trương Minh Trí</dd></div><div><dt>Studio</dt><dd>TristanArchDigitalAI</dd></div>
-<div><dt>Base</dt><dd>Rạch Giá, Kiên Giang</dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/tritruongarch">tritruongarch</a></dd></div>
-<div><dt>YouTube</dt><dd><a href="https://www.youtube.com/@AicreatorAiconcept">@AicreatorAiconcept</a></dd></div>
-<div><dt>Email</dt><dd><a href="mailto:gionguocchieu33@gmail.com">gionguocchieu33@gmail.com</a></dd></div>
-</dl></div></div></section>
+      /* Typography */
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
-<section id="contact" class="contact"><h2>Shall we create the next green space?</h2>
-<div class="actions"><a class="btn" href="mailto:gionguocchieu33@gmail.com">Email the studio</a><a class="btn ghost" href="#projects">Back to projects</a></div></section>
+      /* Spacing & layers */
+      --space-1: .25rem;
+      --space-2: .5rem;
+      --space-3: .75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-16: 4rem;
+      --radius-sm: .25rem;
+      --radius-md: .375rem;
+      --z-base: 0;
+      --z-sticky: 10;
+      --z-skip: 30;
+    }
+
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 4.5rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: fixed;
+      top: -100%;
+      left: var(--space-4);
+      z-index: var(--z-skip);
+      background: var(--accent);
+      color: var(--on-accent);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus-visible {
+      top: var(--space-3);
+      outline: 3px solid var(--text);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: .2em;
+    }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      max-width: 76rem;
+      margin: 0 auto;
+      padding: 0 var(--space-6);
+    }
+
+    /* Header & single-line mobile nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      background: var(--surface);
+      border-bottom: 2px solid var(--text);
+    }
+    .titleblock {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4) var(--space-8);
+      min-height: 3.5rem;
+      padding: var(--space-2) 0;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      min-height: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .brand span { color: var(--accent); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2) var(--space-6);
+      margin-left: auto;
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: .9375rem;
+      min-height: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      padding-top: 2px;
+      transition: color 140ms ease, border-color 140ms ease;
+    }
+    nav a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    nav a[aria-current="location"] {
+      color: var(--accent);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    .theme-btn {
+      font-family: var(--sans);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0 var(--space-3);
+      min-height: 2.25rem;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+    }
+    .theme-btn:hover {
+      border-color: var(--text);
+      background: var(--raised);
+    }
+
+    /* Offline banner */
+    .offline-banner {
+      background: var(--raised);
+      border-bottom: 1px solid var(--accent);
+      color: var(--text);
+      font-size: .875rem;
+      padding: var(--space-2) var(--space-6);
+      text-align: center;
+    }
+    .offline-banner strong { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-16);
+      padding: var(--space-16) 0 var(--space-10);
+      border-bottom: 1px solid var(--line);
+    }
+    .coord {
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--quiet);
+      margin: 0 0 var(--space-4);
+      font-variant-numeric: tabular-nums;
+    }
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.65rem, 6.4vw, 5rem);
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      font-weight: 400;
+      margin: 0 0 var(--space-6);
+      text-wrap: balance;
+    }
+    h1 em {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .lede {
+      font-size: 1.1875rem;
+      line-height: 1.58;
+      max-width: 36rem;
+      margin: 0 0 var(--space-8);
+      text-wrap: pretty;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: .75rem 1.4rem;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: var(--on-accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .9375rem;
+      border: 1px solid var(--accent);
+      transition: transform 120ms cubic-bezier(0.2, 0, 0, 1), opacity 140ms ease, background-color 140ms ease;
+    }
+    .btn:hover { opacity: .92; }
+    .btn:active { transform: scale(0.985); }
+    .btn.ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--text);
+    }
+    .btn.ghost:hover {
+      background: var(--raised);
+      opacity: 1;
+    }
+
+    /* Drawing register */
+    .register {
+      border-top: 2px solid var(--text);
+    }
+    .register h2 {
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--quiet);
+      margin: var(--space-4) 0;
+    }
+    .register ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: r;
+    }
+    .register li {
+      counter-increment: r;
+      border-top: 1px solid var(--line);
+    }
+    .register li:last-child { border-bottom: 1px solid var(--line); }
+    .register a {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr) auto;
+      gap: var(--space-3);
+      align-items: baseline;
+      min-height: 2.75rem;
+      padding: .625rem 0;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .9375rem;
+      transition: color 140ms ease;
+    }
+    .register a::before {
+      content: counter(r, decimal-leading-zero);
+      font-family: var(--serif);
+      font-weight: 400;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .register a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .register small {
+      color: var(--quiet);
+      font-weight: 400;
+      font-size: .8125rem;
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Parametric Architectural Study Plate (WebGPU Progressive Enhancement) */
+    .study-section {
+      padding: var(--space-10) 0 var(--space-10);
+      border-bottom: 1px solid var(--line);
+    }
+    .study-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      background: var(--raised);
+      border: 1px solid var(--text);
+      overflow: hidden;
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 360px;
+    }
+    .study-svg,
+    .study-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .study-tick {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: var(--accent);
+      border-style: solid;
+      border-width: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .study-tick.tl { top: 8px; left: 8px; border-top-width: 2px; border-left-width: 2px; }
+    .study-tick.tr { top: 8px; right: 8px; border-top-width: 2px; border-right-width: 2px; }
+    .study-tick.bl { bottom: 8px; left: 8px; border-bottom-width: 2px; border-left-width: 2px; }
+    .study-tick.br { bottom: 8px; right: 8px; border-bottom-width: 2px; border-right-width: 2px; }
+
+    .study-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3) var(--space-6);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--line);
+      font-size: .8125rem;
+    }
+    .study-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .ctrl-btn {
+      font-family: var(--sans);
+      font-size: .8125rem;
+      font-weight: 500;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0 var(--space-3);
+      min-height: 2.25rem;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+    .ctrl-btn:hover {
+      border-color: var(--text);
+      background: var(--raised);
+    }
+    .ctrl-btn[aria-pressed="true"] {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+    .study-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2) var(--space-4);
+      color: var(--quiet);
+      font-variant-numeric: tabular-nums;
+    }
+    .study-meta strong {
+      color: var(--bronze);
+      font-weight: 600;
+    }
+
+    /* Sections */
+    section {
+      padding: var(--space-16) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-head {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-10);
+      margin-bottom: var(--space-10);
+      align-items: end;
+    }
+    h2.big {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+      margin: 0;
+      text-wrap: balance;
+    }
+    .sec-head p {
+      margin: 0;
+      color: var(--quiet);
+      max-width: 38rem;
+      text-wrap: pretty;
+    }
+
+    /* Live demo filter bar */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3) var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    .filter-status {
+      font-size: .875rem;
+      color: var(--quiet);
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Live rows */
+    .rows { border-top: 2px solid var(--text); }
+    .row {
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 5fr) minmax(0, 6fr) auto;
+      gap: var(--space-6);
+      align-items: baseline;
+      padding: var(--space-6) 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--text);
+      transition: background-color 140ms ease;
+    }
+    .row[hidden] { display: none; }
+    .row:hover { background: var(--raised); }
+    .row .no, .pillars .no, .proj .no {
+      font-family: var(--serif);
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .row h3 {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      line-height: 1.18;
+      font-weight: 400;
+      margin: 0 0 var(--space-1);
+    }
+    .row .spec {
+      font-size: .75rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .row p.desc {
+      margin: 0;
+      color: var(--quiet);
+      text-wrap: pretty;
+    }
+    .row .go {
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      font-size: .9375rem;
+    }
+    .row:hover h3 {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Honest provenance note */
+    .provenance-note {
+      margin-top: var(--space-6);
+      padding: var(--space-4) var(--space-6);
+      background: var(--raised);
+      border-left: 3px solid var(--bronze);
+      font-size: .875rem;
+      color: var(--quiet);
+    }
+    .provenance-note strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Projects asymmetric grid */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--space-10) var(--space-6);
+    }
+    .proj {
+      border-top: 2px solid var(--text);
+      padding-top: var(--space-4);
+    }
+    .proj:nth-child(1) { grid-column: 1 / 8; }
+    .proj:nth-child(2) { grid-column: 8 / 13; }
+    .proj:nth-child(3) { grid-column: 1 / 6; }
+    .proj:nth-child(4) { grid-column: 6 / 13; }
+    .proj:nth-child(5) { grid-column: 1 / 8; }
+    .proj:nth-child(6) { grid-column: 8 / 13; }
+    .proj-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-2);
+    }
+    .kind {
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin: 0;
+    }
+    .proj h3 {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-weight: 400;
+      margin: 0 0 var(--space-2);
+    }
+    .proj h3 a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .proj h3 a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .proj p.desc {
+      margin: 0;
+      color: var(--quiet);
+      max-width: 36rem;
+      text-wrap: pretty;
+    }
+    .meta { margin-top: var(--space-3); }
+    .meta a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
+      font-weight: 600;
+      font-size: .9375rem;
+    }
+
+    /* Open source sub-row (Projects 07–09) */
+    .oss-head {
+      margin: var(--space-10) 0 var(--space-4);
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--quiet);
+    }
+    .oss-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--text);
+    }
+    .oss-grid li {
+      padding-top: var(--space-4);
+    }
+    .oss-grid a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 400;
+    }
+    .oss-grid a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .oss-grid .no {
+      font-family: var(--serif);
+      font-size: .875rem;
+      color: var(--accent);
+      margin-right: var(--space-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .oss-grid p {
+      margin: var(--space-1) 0 0;
+      font-size: .9375rem;
+      color: var(--quiet);
+    }
+
+    /* Pillars */
+    .pillars {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 2px solid var(--text);
+    }
+    .pillars li {
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 4fr) minmax(0, 7fr);
+      gap: var(--space-6);
+      padding: var(--space-6) 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .pillars h3 {
+      margin: 0;
+      font-size: 1.1875rem;
+      font-weight: 600;
+    }
+    .pillars p {
+      margin: 0;
+      color: var(--quiet);
+      text-wrap: pretty;
+    }
+
+    /* Process */
+    .stages {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-6);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .stages li {
+      border-top: 2px solid var(--accent);
+      padding-top: var(--space-4);
+    }
+    .stages .step-no {
+      display: block;
+      font-family: var(--serif);
+      font-size: .875rem;
+      color: var(--bronze);
+      margin-bottom: var(--space-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .stages h3 {
+      margin: 0 0 var(--space-2);
+      font-family: var(--serif);
+      font-size: 1.375rem;
+      font-weight: 400;
+    }
+    .stages p {
+      margin: 0;
+      color: var(--quiet);
+      text-wrap: pretty;
+    }
+
+    /* About */
+    .about {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-16);
+      align-items: start;
+    }
+    .about p {
+      max-width: 38rem;
+      text-wrap: pretty;
+    }
+    .about p a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 1.75rem;
+    }
+    .facts { border-top: 2px solid var(--text); }
+    .facts dl { margin: 0; }
+    .facts div {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-6);
+      padding: .5rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .facts dt {
+      color: var(--quiet);
+      font-size: .9375rem;
+    }
+    .facts dd {
+      margin: 0;
+      font-weight: 600;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+    .facts dd a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+    }
+
+    /* Contact */
+    .contact h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+      margin: 0 0 var(--space-6);
+      max-width: 50rem;
+      text-wrap: balance;
+    }
+
+    /* Footer */
+    footer {
+      padding: var(--space-8) 0 var(--space-16);
+      color: var(--quiet);
+      font-size: .875rem;
+    }
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2) var(--space-6);
+    }
+    footer a {
+      color: var(--quiet);
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
+    }
+    footer a:hover { color: var(--accent); }
+
+    /* Responsive */
+    @media (max-width: 56rem) {
+      .hero, .sec-head, .about {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+      }
+      .titleblock {
+        flex-wrap: wrap;
+        gap: var(--space-2) var(--space-4);
+      }
+      nav {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        padding-bottom: var(--space-1);
+        padding-right: var(--space-6);
+        gap: var(--space-4);
+        border-top: 1px solid var(--line);
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+      }
+      .theme-btn { margin-left: auto; }
+      .study-frame { aspect-ratio: 4 / 3; }
+      .row {
+        grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+        gap: var(--space-2) var(--space-4);
+      }
+      .row p.desc { grid-column: 2 / 4; }
+      .projects .proj { grid-column: 1 / 13; }
+      .oss-grid { grid-template-columns: 1fr; gap: var(--space-4); }
+      .pillars li {
+        grid-template-columns: 2.5rem minmax(0, 1fr);
+        gap: var(--space-2) var(--space-4);
+      }
+      .pillars p { grid-column: 2; }
+      .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 30rem) {
+      .stages { grid-template-columns: 1fr; }
+      .wrap { padding: 0 var(--space-4); }
+      .hero { padding: var(--space-10) 0 var(--space-8); }
+      section { padding: var(--space-10) 0; }
+      .row { grid-template-columns: 2rem minmax(0, 1fr); }
+      .row .go { grid-column: 2; }
+      .row p.desc { grid-column: 2; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <div class="wrap titleblock">
+      <a class="brand" href="#top">Tristan<span>Arch</span>DigitalAI</a>
+      <nav aria-label="Main">
+        <a href="#study">Study</a>
+        <a href="#live">Live 3D</a>
+        <a href="#projects">Projects</a>
+        <a href="#practice">Practice</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-pressed="false" aria-label="Paper theme — switch to Basalt dark">Paper</button>
+    </div>
+    <div id="offline-banner" class="offline-banner" role="status" aria-live="polite" hidden>
+      <strong>Offline mode:</strong> Local study plate and archived homepages remain readable; remote 3DGS viewers require an active connection.
+    </div>
+  </header>
+
+  <main id="main-content" class="wrap" tabindex="-1">
+    <div class="hero">
+      <div>
+        <p class="coord">Rạch Giá · Kiên Giang · Vietnam — Eco Architecture / 3D / AI</p>
+        <h1>Eco architecture, <em>living</em> digital spaces.</h1>
+        <p class="lede">I am Trương Minh Trí, an eco-friendly design architect. I design green towers for the Mekong coast and build them as spaces you can enter — photoreal 3D Gaussian Splatting viewers, walkable games, and AI creative workflows.</p>
+        <div class="actions">
+          <a class="btn" href="#live">Enter the live 3D demos</a>
+          <a class="btn ghost" href="https://github.com/tritruongarch">GitHub — tritruongarch</a>
+        </div>
+      </div>
+
+      <aside class="register" aria-label="Register of live 3D entries">
+        <h2>Register — 6 live entries</h2>
+        <ol>
+          <li><a href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/photoreal.html"><span>Verdant Photoreal Orbit</span><small>536k 3DGS</small></a></li>
+          <li><a href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/rev-p06c-demo-v2/"><span>Rev P06-c 3DGS Game</span><small>walkable</small></a></li>
+          <li><a href="twin-diagrid-eco-towers-v2.html"><span>Twin Diagrid Eco-Towers v2</span><small>viewer</small></a></li>
+          <li><a href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/"><span>Verdant 3DGS Viewer</span><small>orbit</small></a></li>
+          <li><a href="https://tritruongarch.github.io/veil-tower-3dgs/"><span>Veil Tower</span><small>SH3 3DGS</small></a></li>
+          <li><a href="https://tritruongarch.github.io/cosmic-tower-3dgs/"><span>Cosmic Tower</span><small>180 s reel</small></a></li>
+        </ol>
+      </aside>
+    </div>
+
+    <section id="study" class="study-section" aria-label="Parametric architectural elevation study">
+      <div id="study-frame" class="study-frame" data-mode="diagrid" data-engine="svg">
+        <span class="study-tick tl" aria-hidden="true"></span>
+        <span class="study-tick tr" aria-hidden="true"></span>
+        <span class="study-tick bl" aria-hidden="true"></span>
+        <span class="study-tick br" aria-hidden="true"></span>
+
+        <!-- Instant static architectural poster (zero JS / zero CLS / LCP-safe) -->
+        <svg class="study-svg" viewBox="0 0 1200 525" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Twin tapered eco-towers elevation drafting study with podium, skybridge, and structural grid — conceptual study plate, NOT FOR CONSTRUCTION">
+          <rect width="1200" height="525" fill="var(--raised)"/>
+          <g stroke="var(--line)" stroke-width="1">
+            <line x1="150" y1="0" x2="150" y2="525"/>
+            <line x1="300" y1="0" x2="300" y2="525"/>
+            <line x1="450" y1="0" x2="450" y2="525"/>
+            <line x1="600" y1="0" x2="600" y2="525"/>
+            <line x1="750" y1="0" x2="750" y2="525"/>
+            <line x1="900" y1="0" x2="900" y2="525"/>
+            <line x1="1050" y1="0" x2="1050" y2="525"/>
+            <line x1="0" y1="105" x2="1200" y2="105"/>
+            <line x1="0" y1="210" x2="1200" y2="210"/>
+            <line x1="0" y1="315" x2="1200" y2="315"/>
+            <line x1="0" y1="420" x2="1200" y2="420"/>
+          </g>
+          <line x1="0" y1="464" x2="1200" y2="464" stroke="var(--text)" stroke-width="2"/>
+          <rect x="405" y="438" width="390" height="26" fill="var(--surface)" stroke="var(--text)" stroke-width="1.5"/>
+          <polygon points="480,464 498,96 558,96 576,464" fill="var(--surface)" stroke="var(--text)" stroke-width="2"/>
+          <polygon points="632,464 648,154 704,154 720,464" fill="var(--surface)" stroke="var(--text)" stroke-width="2"/>
+          <g stroke="var(--bronze)" stroke-width="1" opacity="0.75">
+            <line x1="483" y1="410" x2="573" y2="350"/>
+            <line x1="573" y1="410" x2="483" y2="350"/>
+            <line x1="488" y1="320" x2="568" y2="260"/>
+            <line x1="568" y1="320" x2="488" y2="260"/>
+            <line x1="493" y1="230" x2="563" y2="170"/>
+            <line x1="563" y1="230" x2="493" y2="170"/>
+            <line x1="635" y1="410" x2="717" y2="350"/>
+            <line x1="717" y1="410" x2="635" y2="350"/>
+            <line x1="640" y1="320" x2="712" y2="260"/>
+            <line x1="712" y1="320" x2="640" y2="260"/>
+          </g>
+          <rect x="540" y="268" width="128" height="20" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+          <line x1="540" y1="268" x2="668" y2="288" stroke="var(--accent)" stroke-width="1"/>
+          <line x1="540" y1="288" x2="668" y2="268" stroke="var(--accent)" stroke-width="1"/>
+          <line x1="528" y1="70" x2="528" y2="464" stroke="var(--accent)" stroke-width="1" stroke-dasharray="6 6" opacity="0.6"/>
+          <line x1="676" y1="128" x2="676" y2="464" stroke="var(--accent)" stroke-width="1" stroke-dasharray="6 6" opacity="0.6"/>
+        </svg>
+
+        <!-- Progressive enhancement canvas: WebGPU (WGSL) -> WebGL2 -> Canvas 2D -->
+        <canvas id="study-canvas" class="study-canvas" hidden aria-hidden="true"></canvas>
+      </div>
+
+      <div class="study-bar">
+        <div id="study-modes" class="study-controls" role="toolbar" aria-label="Parametric elevation study modes">
+          <button class="ctrl-btn" type="button" data-mode="diagrid" aria-pressed="true">Diagrid</button>
+          <button class="ctrl-btn" type="button" data-mode="ribbon" aria-pressed="false">Ribbon</button>
+          <button class="ctrl-btn" type="button" data-mode="splat" aria-pressed="false">Splat field</button>
+          <button id="study-play" class="ctrl-btn" type="button" aria-pressed="true" aria-label="Pause parametric study motion">Pause</button>
+        </div>
+        <div class="study-meta">
+          <strong id="study-engine" role="status" aria-live="polite">Renderer: SVG static</strong>
+          <span>Plate 01 · Conceptual elevation · NOT FOR CONSTRUCTION</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="live">
+      <div class="sec-head">
+        <h2 class="big">Step inside the towers.</h2>
+        <p>All six live entries run directly in your browser — no install. Drag to orbit, scroll to move closer. Heavy 3DGS scenes load progressively on demand.</p>
+      </div>
+
+      <div class="filter-row">
+        <div id="demo-filters" class="filter-group" role="toolbar" aria-label="Filter live 3D demos">
+          <button class="ctrl-btn" type="button" data-filter="all" aria-pressed="true">All (6)</button>
+          <button class="ctrl-btn" type="button" data-filter="3dgs" aria-pressed="false">3DGS</button>
+          <button class="ctrl-btn" type="button" data-filter="walkable" aria-pressed="false">Walkable</button>
+          <button class="ctrl-btn" type="button" data-filter="viewer" aria-pressed="false">Viewer &amp; Reel</button>
+        </div>
+        <p id="filter-status" class="filter-status" role="status" aria-live="polite">Showing all 6 live 3D entries</p>
+      </div>
+
+      <div id="live-rows" class="rows">
+        <a class="row" data-kind="3dgs" href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/photoreal.html">
+          <span class="no">01</span>
+          <div>
+            <h3>Verdant Photoreal Orbit</h3>
+            <p class="spec">Three.js r188 · 536,071 splats · 34.8 MB · NOT FOR CONSTRUCTION</p>
+          </div>
+          <p class="desc">Photoreal free-orbit of the Verdant twin towers with procedural map combo, HDRI lighting, and WASD flight. Single-image volumetric pseudo-3DGS.</p>
+          <span class="go">Open →</span>
+        </a>
+
+        <a class="row" data-kind="walkable 3dgs" href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/rev-p06c-demo-v2/">
+          <span class="no">02</span>
+          <div>
+            <h3>Rev P06-c 3DGS Game</h3>
+            <p class="spec">PlayCanvas · WIP · 496.0 m Concept L3-C · NOT FOR CONSTRUCTION</p>
+          </div>
+          <p class="desc">Walkable 3DGS demo of Verdant Rev P06 with orbit, fly, and collision walk modes. Photoreal train gate not yet passed; geolocation unverified.</p>
+          <span class="go">Open →</span>
+        </a>
+
+        <a class="row" data-kind="viewer" href="twin-diagrid-eco-towers-v2.html">
+          <span class="no">03</span>
+          <div>
+            <h3>Twin Diagrid Eco-Towers v2</h3>
+            <p class="spec">Three.js r128 · IBL + Hero Compare · self-contained</p>
+          </div>
+          <p class="desc">Two asymmetric tapered towers in a white triangulated diagrid shell with one skybridge and a tiered green podium.</p>
+          <span class="go">Open →</span>
+        </a>
+
+        <a class="row" data-kind="3dgs" href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/">
+          <span class="no">04</span>
+          <div>
+            <h3>Verdant 3DGS Viewer</h3>
+            <p class="spec">3DGS Orbit · Original study</p>
+          </div>
+          <p class="desc">The original Verdant twin-towers splat viewer — B-spline ribbon balconies, segmented atria, and skybridge.</p>
+          <span class="go">Open →</span>
+        </a>
+
+        <a class="row" data-kind="3dgs" href="https://tritruongarch.github.io/veil-tower-3dgs/">
+          <span class="no">05</span>
+          <div>
+            <h3>Veil Tower</h3>
+            <p class="spec">1,243,057 Gaussians · SH3 · 480 s 12-act Play Tour</p>
+          </div>
+          <p class="desc">Hyper-realistic 3D Gaussian Splatting viewer trained from a single architectural image with a 12-act guided tour.</p>
+          <span class="go">Open →</span>
+        </a>
+
+        <a class="row" data-kind="3dgs viewer" href="https://tritruongarch.github.io/cosmic-tower-3dgs/">
+          <span class="no">06</span>
+          <div>
+            <h3>Cosmic Tower</h3>
+            <p class="spec">SuperSplat Viewer · 180 s studio reel</p>
+          </div>
+          <p class="desc">Interactive nebula-vortex glass tower splat viewer with a 180-second deterministic cinematic camera reel.</p>
+          <span class="go">Open →</span>
+        </a>
+      </div>
+
+      <aside class="provenance-note" aria-label="Honest labels and dimensional provenance">
+        <strong>Honest labels:</strong> Every concept on this site is marked <strong>DEMO / WORK IN PROGRESS</strong> where unfinished, with derived dimensions labelled <strong>OBS / DER / INF</strong>, unverified dimensions kept <strong>TBD — DO NOT LOCK</strong>, and concept studies marked <strong>NOT FOR CONSTRUCTION</strong>. Provenance is documented inside each viewer.
+      </aside>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head">
+        <h2 class="big">Spaces to explore, not just to look at.</h2>
+        <p>Nine projects and six live demos, kept at their original addresses. Earlier homepages remain intact in the archive below.</p>
+      </div>
+
+      <div class="projects">
+        <article class="proj">
+          <div class="proj-head">
+            <p class="kind">Eco towers · 3DGS</p>
+            <span class="no">01</span>
+          </div>
+          <h3><a href="https://tritruongarch.github.io/arch-tristan-3d-visual-ai/">Arch Tristan 3D Visual AI</a></h3>
+          <p class="desc">The studio's 3D visual and AI concept gallery — eco architecture studies rendered as explorable scenes.</p>
+          <p class="meta"><a href="https://tritruongarch.github.io/arch-tristan-3d-visual-ai/">Open Arch Tristan 3D Visual AI →</a></p>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head">
+            <p class="kind">Eco towers · Rev P06</p>
+            <span class="no">02</span>
+          </div>
+          <h3><a href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/">Verdant Twin Towers</a></h3>
+          <p class="desc">B-spline ribbon balconies, two segmented atria and a skybridge over a detention lake. Concept L3-C, NOT FOR CONSTRUCTION.</p>
+          <p class="meta"><a href="https://tritruongarch.github.io/verdant-twin-towers-3dgs/">Open Verdant Twin Towers →</a></p>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head">
+            <p class="kind">Diagrid · concept</p>
+            <span class="no">03</span>
+          </div>
+          <h3><a href="https://tritruongarch.github.io/diagrid-twin-towers-3dgs/">Diagrid Twin Towers</a></h3>
+          <p class="desc">White triangulated shell from podium to dome, derived height 248 m ±8–12%, concept only.</p>
+          <p class="meta"><a href="https://tritruongarch.github.io/diagrid-twin-towers-3dgs/">Open Diagrid Twin Towers →</a></p>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head">
+            <p class="kind">Film · reel</p>
+            <span class="no">04</span>
+          </div>
+          <h3><a href="https://tritruongarch.github.io/tristan/">Tristan — Earth Vortex</a></h3>
+          <p class="desc">Deterministic reel work built on original pixels: slow push-in, falling maple leaves, orbiting star dust, breathing glow.</p>
+          <p class="meta"><a href="https://tritruongarch.github.io/tristan/">Open Tristan — Earth Vortex →</a></p>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head">
+            <p class="kind">Tower · 3DGS</p>
+            <span class="no">05</span>
+          </div>
+          <h3><a href="https://tritruongarch.github.io/cosmic-tower-3dgs/">Cosmic Tower</a></h3>
+          <p class="desc">A cosmic-scale tower study presented as a Gaussian splat scene you can orbit freely.</p>
+          <p class="meta"><a href="https://tritruongarch.github.io/cosmic-tower-3dgs/">Open Cosmic Tower →</a></p>
+        </article>
+
+        <article class="proj">
+          <div class="proj-head">
+            <p class="kind">Tower · 3DGS</p>
+            <span class="no">06</span>
+          </div>
+          <h3><a href="https://tritruongarch.github.io/veil-tower-3dgs/">Veil Tower</a></h3>
+          <p class="desc">Veil Tower splat viewer, trained from multi-view renders and published live.</p>
+          <p class="meta"><a href="https://tritruongarch.github.io/veil-tower-3dgs/">Open Veil Tower →</a></p>
+        </article>
+      </div>
+
+      <h3 class="oss-head">Open-source &amp; workflow repositories (07–09)</h3>
+      <ul class="oss-grid">
+        <li>
+          <a href="https://github.com/tritruongarch/neufert-ai-technical-drawing-workflow"><span class="no">07</span>Neufert AI Technical Drawing Workflow</a>
+          <p>Human-led, Neufert-based architectural technical drawing workflow from concept to coordinated detail.</p>
+        </li>
+        <li>
+          <a href="https://github.com/tritruongarch/google-maps-react"><span class="no">08</span>google-maps-react</a>
+          <p>Companion code for React Google Maps integration.</p>
+        </li>
+        <li>
+          <a href="https://github.com/tritruongarch/BlenderGIS"><span class="no">09</span>BlenderGIS</a>
+          <p>Blender addon bridge for geographic and terrain context data.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="practice">
+      <div class="sec-head">
+        <h2 class="big">Four pillars of the practice.</h2>
+        <p>Materials recur across the work: champagne-bronze brushed titanium, black basalt, board-formed concrete, low-iron glass, raw red clay brick.</p>
+      </div>
+      <ol class="pillars">
+        <li><span class="no">01</span><h3>Eco Architecture</h3><p>Green towers and coastal planning for Rạch Giá and the Mekong Delta — carbon payback counted before anything is called green.</p></li>
+        <li><span class="no">02</span><h3>3D Visualisation</h3><p>Phase One IQ4 discipline: tilt-shift framing, 1.70 m eye height, ACEScg colour, V-Ray / Corona / Octane / Unreal Engine 5.</p></li>
+        <li><span class="no">03</span><h3>AI Creative Workflows</h3><p>DNA-locked generation: sealed reference, one variable per pass, measured QC — no repainting, no invented elements.</p></li>
+        <li><span class="no">04</span><h3>3D Gaussian Splatting</h3><p>Multi-view renders trained into walkable splat scenes, shipped to the browser with PlayCanvas and Three.js.</p></li>
+      </ol>
+    </section>
+
+    <section id="process">
+      <div class="sec-head">
+        <h2 class="big">From idea to experience.</h2>
+        <p>Four sequential gates from coastal site brief to browser-verified spatial proof — OBS / DER / INF discipline applied throughout.</p>
+      </div>
+      <ol class="stages">
+        <li><span class="step-no">01</span><h3>Discover</h3><p>Site, climate and brief first. Location is an input, not a backdrop.</p></li>
+        <li><span class="step-no">02</span><h3>Concept</h3><p>Massing and DNA locked, dimensions derived and labelled OBS / DER / INF.</p></li>
+        <li><span class="step-no">03</span><h3>Visualise</h3><p>Photoreal stills and reels, frame-locked to the approved image.</p></li>
+        <li><span class="step-no">04</span><h3>Experience</h3><p>Walkable 3DGS and game demos, verified live in the browser.</p></li>
+      </ol>
+    </section>
+
+    <section id="about">
+      <div class="about">
+        <div>
+          <h2 class="big">An architect of green and digital spaces.</h2>
+          <p>Trương Minh Trí is an eco-friendly design architect, 3D architectural visualizer, master planner and AI creative workflow director based in Rạch Giá, Kiên Giang, on Vietnam's south-west coast.</p>
+          <p>Flagship work includes the NANO BANANA Cliff House, the Verdant and Diagrid twin eco-towers, the Rạch Giá bay and Kiên Giang Eco-Smart City 2050 planning studies, and Vietnamese tube houses of 5 m × 19 m.</p>
+          <p>Films and reels are published on YouTube as <a href="https://www.youtube.com/@AicreatorAiconcept">@AicreatorAiconcept</a>.</p>
+        </div>
+        <div class="facts">
+          <dl>
+            <div><dt>Name</dt><dd>Trương Minh Trí</dd></div>
+            <div><dt>Studio</dt><dd>TristanArchDigitalAI</dd></div>
+            <div><dt>Base</dt><dd>Rạch Giá, Kiên Giang</dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/tritruongarch">tritruongarch</a></dd></div>
+            <div><dt>YouTube</dt><dd><a href="https://www.youtube.com/@AicreatorAiconcept">@AicreatorAiconcept</a></dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:gionguocchieu33@gmail.com">gionguocchieu33@gmail.com</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Shall we create the next green space?</h2>
+      <div class="actions">
+        <a class="btn" href="mailto:gionguocchieu33@gmail.com">Email the studio</a>
+        <a class="btn ghost" href="#projects">Back to projects</a>
+      </div>
+    </section>
+  <section id="films" style="padding:4rem 0;border-top:1px solid currentColor"><h2>Latest films</h2><p>Architectural concept films on YouTube @AicreatorAiconcept. AI-assisted visualisation only — not real buildings, not for construction.</p><p><a href="https://youtube.com/shorts/HSYJspa0oQ4"><img src="https://i.ytimg.com/vi/HSYJspa0oQ4/hqdefault.jpg" alt="Twin Eco Towers film still" loading="lazy" width="240"> Twin Eco Towers | A Vertical Forest Above the Coast — Watch</a></p><p><a href="https://youtube.com/shorts/btCCy2WGnQY"><img src="https://i.ytimg.com/vi/btCCy2WGnQY/hqdefault.jpg" alt="Coastal Twin Towers film still" loading="lazy" width="240"> Coastal Twin Towers | Sunset, Sandstorm and the Living Wall — Watch</a></p></section>
 </main>
-<footer><div class="wrap"><span>© 2026 TristanArchDigitalAI — Trương Minh Trí</span>
-<a href="archive/index-2026-12-29-before-anti-slop.html">Archive — previous homepage (29 Dec 2026)</a>
-<a href="archive/index-2026-12-26.html">Archive — homepage of 26 Dec 2026</a>
-<a href="https://github.com/tritruongarch">GitHub</a><a href="#top">Top ↑</a></div></footer>
 
-<script>
-(()=>{const c=document.getElementById('gpuCanvas'),st=document.getElementById('gpuStatus');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let mx=.72,my=.35,drag=false,px=0,orbit=0;
-c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=1-(e.clientY-r.top)/r.height;if(drag)orbit+=(e.clientX-px)*.004,px=e.clientX});
-c.addEventListener('pointerdown',e=>{drag=true;px=e.clientX});addEventListener('pointerup',()=>drag=false);
-const frag=`
-float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float tower(vec2 p,vec2 c,float h,float w){float t=clamp((p.y-c.y)/h,0.,1.);float halfw=w*(1.-.42*t*t)+.012*sin(t*9.);float d=abs(p.x-c.x)-halfw;float vert=step(c.y,p.y)*step(p.y,c.y+h);return vert*smoothstep(.004,-.004,d);}
-vec3 scene(vec2 uv,float time,vec2 mouse,float orbit){
- vec2 p=vec2((uv.x-.5)*1.7,uv.y); float horizon=.24;
- vec3 sky=mix(vec3(.98,.82,.62),vec3(.36,.58,.72),smoothstep(horizon,1.,uv.y));
- vec3 sea=mix(vec3(.05,.25,.34),vec3(.24,.55,.58),uv.y/horizon);
- vec3 col=uv.y>horizon?sky:sea;
- vec2 sun=vec2((mouse.x-.5)*1.4,.48+mouse.y*.34);
- float sd=length(p-sun); col+=vec3(1.,.55,.25)*(.22*exp(-sd*4.)+.9*smoothstep(.085,.075,sd));
- for(int i=0;i<70;i++){float fi=float(i);vec2 sp=vec2(hash(vec2(fi,1.))*1.7-.85,.35+hash(vec2(fi,2.))*.62);col+=vec3(1.)*smoothstep(.006,.001,length(p-sp))*.35;}
- float sh=sin(orbit)*.08;
- float t1=tower(p,vec2(-.24+sh,horizon),.62,.16);
- float t2=tower(p,vec2(.22+sh*1.4,horizon),.47,.13);
- float tw=max(t1,t2);
- vec2 g=vec2((p.x+p.y*1.35)*34.,(p.x-p.y*1.35)*34.);
- float diag=smoothstep(.08,.02,min(abs(fract(g.x)-.5),abs(fract(g.y)-.5)));
- float floors=smoothstep(.05,.015,abs(fract(p.y*42.)-.5));
- vec3 glass=mix(vec3(.08,.28,.34),vec3(.75,.86,.82),uv.y);
- glass=mix(glass,vec3(.95,.97,.92),diag*.85); glass+=vec3(.9,.45,.2)*floors*.18;
- float green=smoothstep(.55,.95,sin(p.y*55.+p.x*20.)*.5+.5)*.35;
- glass=mix(glass,vec3(.16,.48,.24),green*(1.-diag));
- col=mix(col,glass,tw);
- float bridge=step(abs(p.y-(horizon+.20)),.018)*step(-.24+sh,p.x)*step(p.x,.22+sh*1.4);
- col=mix(col,vec3(.92,.94,.88),bridge);
- float podium=step(abs(p.y-horizon),.025)*step(abs(p.x),.58);
- col=mix(col,vec3(.18,.42,.22),podium);
- if(uv.y<horizon){float refl=tower(vec2(p.x,horizon*2.-p.y+sin(p.x*40.+time*2.)*.004),vec2(-.24+sh,horizon),.62,.16);
-  refl=max(refl,tower(vec2(p.x,horizon*2.-p.y),vec2(.22+sh*1.4,horizon),.47,.13));
-  col=mix(col,vec3(.65,.78,.72),refl*.28);
-  col+=vec3(1.,.6,.3)*pow(max(0.,1.-abs(p.x-sun.x)*3.),3.)*.25*(.6+.4*sin(uv.y*220.+time*3.));}
- return col;}
-`;
-const WGSL=`
-struct U{t:f32,mx:f32,my:f32,o:f32,w:f32,h:f32};
-@group(0) @binding(0) var<uniform> u:U;
-fn hash(p:vec2f)->f32{return fract(sin(dot(p,vec2f(127.1,311.7)))*43758.5453);}
-fn tower(p:vec2f,c:vec2f,h:f32,w:f32)->f32{let t=clamp((p.y-c.y)/h,0.,1.);let halfw=w*(1.-.42*t*t)+.012*sin(t*9.);let d=abs(p.x-c.x)-halfw;return step(c.y,p.y)*step(p.y,c.y+h)*(1.-smoothstep(-.004,.004,d));}
-fn scene(uv:vec2f)->vec3f{
- let p=vec2f((uv.x-.5)*1.7,uv.y);let horizon=.24;
- var col=select(mix(vec3f(.05,.25,.34),vec3f(.24,.55,.58),uv.y/horizon),mix(vec3f(.98,.82,.62),vec3f(.36,.58,.72),smoothstep(horizon,1.,uv.y)),uv.y>horizon);
- let sun=vec2f((u.mx-.5)*1.4,.48+u.my*.34);let sd=length(p-sun);
- col+=vec3f(1.,.55,.25)*(.22*exp(-sd*4.)+.9*(1.-smoothstep(.075,.085,sd)));
- for(var i=0;i<70;i++){let fi=f32(i);let sp=vec2f(hash(vec2f(fi,1.))*1.7-.85,.35+hash(vec2f(fi,2.))*.62);col+=vec3f(1.)*(1.-smoothstep(.001,.006,length(p-sp)))*.35;}
- let sh=sin(u.o)*.08;
- let tw=max(tower(p,vec2f(-.24+sh,horizon),.62,.16),tower(p,vec2f(.22+sh*1.4,horizon),.47,.13));
- let g=vec2f((p.x+p.y*1.35)*34.,(p.x-p.y*1.35)*34.);
- let diag=(1.-smoothstep(.02,.08,min(abs(fract(g.x)-.5),abs(fract(g.y)-.5))));
- let floors=(1.-smoothstep(.015,.05,abs(fract(p.y*42.)-.5)));
- var glass=mix(vec3f(.08,.28,.34),vec3f(.75,.86,.82),uv.y);
- glass=mix(glass,vec3f(.95,.97,.92),diag*.85);glass+=vec3f(.9,.45,.2)*floors*.18;
- let green=smoothstep(.55,.95,sin(p.y*55.+p.x*20.)*.5+.5)*.35;
- glass=mix(glass,vec3f(.16,.48,.24),green*(1.-diag));
- col=mix(col,glass,tw);
- let bridge=step(abs(p.y-(horizon+.20)),.018)*step(-.24+sh,p.x)*step(p.x,.22+sh*1.4);
- col=mix(col,vec3f(.92,.94,.88),bridge);
- col=mix(col,vec3f(.18,.42,.22),step(abs(p.y-horizon),.025)*step(abs(p.x),.58));
- if(uv.y<horizon){
-  var refl=tower(vec2f(p.x,horizon*2.-p.y+sin(p.x*40.+u.t*2.)*.004),vec2f(-.24+sh,horizon),.62,.16);
-  refl=max(refl,tower(vec2f(p.x,horizon*2.-p.y),vec2f(.22+sh*1.4,horizon),.47,.13));
-  col=mix(col,vec3f(.65,.78,.72),refl*.28);
-  col+=vec3f(1.,.6,.3)*pow(max(0.,1.-abs(p.x-sun.x)*3.),3.)*.25*(.6+.4*sin(uv.y*220.+u.t*3.));}
- return col;}
-@vertex fn vs(@builtin(vertex_index)i:u32)->@builtin(position)vec4f{var p=array(vec2f(-1.,-1.),vec2f(3.,-1.),vec2f(-1.,3.));return vec4f(p[i],0.,1.);}
-@fragment fn fs(@builtin(position)pos:vec4f)->@location(0)vec4f{let uv=vec2f(pos.x/u.w,1.-pos.y/u.h);return vec4f(scene(uv),1.);}`;
-async function runGPU(){
- if(new URLSearchParams(location.search).has('force-webgl2'))throw 0;
- if(!navigator.gpu)throw 0;const ad=await navigator.gpu.requestAdapter();if(!ad)throw 0;
- const dev=await ad.requestDevice(),ctx=c.getContext('webgpu');if(!ctx)throw 0;
- const fmt=navigator.gpu.getPreferredCanvasFormat();ctx.configure({device:dev,format:fmt,alphaMode:'opaque'});
- const mod=dev.createShaderModule({code:WGSL});const ci=await mod.getCompilationInfo();if(ci.messages.some(m=>m.type==='error'))throw new Error(ci.messages.map(m=>m.message).join(';'));dev.addEventListener('uncapturederror',e=>{console.error(e.error.message);runGL();});
- const pipe=dev.createRenderPipeline({layout:'auto',vertex:{module:mod,entryPoint:'vs'},fragment:{module:mod,entryPoint:'fs',targets:[{format:fmt}]},primitive:{topology:'triangle-list'}});
- const buf=dev.createBuffer({size:32,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST});
- const bind=dev.createBindGroup({layout:pipe.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:buf}}]});
- st.textContent='WebGPU live';
- const t0=performance.now();
- (function frame(now){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
-  const W=Math.max(2,r.width*d|0),H=Math.max(2,r.height*d|0);if(c.width!==W||c.height!==H){c.width=W;c.height=H;}
-  dev.queue.writeBuffer(buf,0,new Float32Array([reduced?0:(now-t0)/1000,mx,my,orbit,c.width,c.height,0,0]));
-  const enc=dev.createCommandEncoder(),pass=enc.beginRenderPass({colorAttachments:[{view:ctx.getCurrentTexture().createView(),loadOp:'clear',storeOp:'store',clearValue:{r:.1,g:.16,b:.2,a:1}}]});
-  pass.setPipeline(pipe);pass.setBindGroup(0,bind);pass.draw(3);pass.end();dev.queue.submit([enc.finish()]);
-  if(!reduced)requestAnimationFrame(frame);})(t0);
-}
-function runGL(){
- const gl=c.getContext('webgl2');if(!gl){st.textContent='Static fallback';return;}
- st.textContent='WebGL2 fallback';
- const vs=`#version 300 es
-layout(location=0)in vec2 a;out vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}`;
- const fs=`#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform float u_t,u_o;uniform vec2 u_m;
-${frag}
-void main(){o=vec4(scene(v,u_t,u_m,u_o),1.);}`;
- function sh(t,src){const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s;}
- const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
- const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
- gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
- const lt=gl.getUniformLocation(pr,'u_t'),lm=gl.getUniformLocation(pr,'u_m'),lo=gl.getUniformLocation(pr,'u_o'),t0=performance.now();
- (function frame(now){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
-  const W=Math.max(2,r.width*d|0),H=Math.max(2,r.height*d|0);if(c.width!==W||c.height!==H){c.width=W;c.height=H;}gl.viewport(0,0,c.width,c.height);
-  gl.uniform1f(lt,reduced?0:(now-t0)/1000);gl.uniform2f(lm,mx,my);gl.uniform1f(lo,orbit);gl.drawArrays(gl.TRIANGLES,0,3);
-  if(!reduced)requestAnimationFrame(frame);})(t0);
-}
-runGPU().catch(runGL);
-})();
-</script>
-</body></html>
+  <footer>
+    <div class="wrap">
+      <span>© 2026 TristanArchDigitalAI — Trương Minh Trí</span>
+      <a href="archive/index-2026-12-29-before-anti-slop.html">Archive — previous homepage (29 Dec 2026)</a>
+      <a href="archive/index-2026-12-26.html">Archive — homepage of 26 Dec 2026</a>
+      <a href="https://github.com/tritruongarch">GitHub</a>
+      <a href="sitemap.xml">Sitemap</a>
+      <a href="#top">Top ↑</a>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/arch-study.js"></script>
+</body>
+</html>
