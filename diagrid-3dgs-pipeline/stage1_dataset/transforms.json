@@ -1,0 +1,2541 @@
+{
+  "dataset_type": "SYNTHETIC_WEBGL2_CAMERA_SPEC_NOT_REAL_PHOTOGRAPHS",
+  "colmap_status": "NOT_RUN_BINARY_MISSING_IN_VM (exact analytic pinhole poses known)",
+  "camera_model": "PINHOLE",
+  "w": 1280,
+  "h": 720,
+  "fl_x": 1107.9661,
+  "fl_y": 1107.9661,
+  "cx": 640.0,
+  "cy": 360.0,
+  "camera_angle_x": 1.047625,
+  "camera_angle_y": 0.628319,
+  "frame_count": 72,
+  "split_counts": {
+    "train": 58,
+    "val": 7,
+    "test": 7
+  },
+  "frames": [
+    {
+      "frame_id": 0,
+      "ring": "ring1_low",
+      "split": "train",
+      "azimuth_deg": 0.0,
+      "elevation_deg": 12.0,
+      "radius": 340.0,
+      "file_path": "views/view_000_ring1_low.png",
+      "transform_matrix": [
+        [
+          1.0,
+          0.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.978148,
+          0.207912,
+          162.689975
+        ],
+        [
+          0.0,
+          -0.207912,
+          0.978148,
+          332.570184
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 1,
+      "ring": "ring1_low",
+      "split": "train",
+      "azimuth_deg": 30.0,
+      "elevation_deg": 12.0,
+      "radius": 340.0,
+      "file_path": "views/view_001_ring1_low.png",
+      "transform_matrix": [
+        [
+          0.866025,
+          -0.103956,
+          0.489074,
+          166.285092
+        ],
+        [
+          0.0,
+          0.978148,
+          0.207912,
+          162.689975
+        ],
+        [
+          -0.5,
+          -0.180057,
+          0.847101,
+          288.014228
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 2,
+      "ring": "ring1_low",
+      "split": "train",
+      "azimuth_deg": 60.0,
+      "elevation_deg": 12.0,
+      "radius": 340.0,
+      "file_path": "views/view_002_ring1_low.png",
+      "transform_matrix": [
+        [
+          0.5,
+          -0.180057,
+          0.847101,
+          288.014228
+        ],
+        [
+          0.0,
+          0.978148,
+          0.207912,
+          162.689975
+        ],
+        [
+          -0.866025,
+          -0.103956,
+          0.489074,
+          166.285092
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 3,
+      "ring": "ring1_low",
+      "split": "train",
+      "azimuth_deg": 90.0,
+      "elevation_deg": 12.0,
+      "radius": 340.0,
+      "file_path": "views/view_003_ring1_low.png",
+      "transform_matrix": [
+        [
+          0.0,
+          -0.207912,
+          0.978148,
+          332.570184
+        ],
+        [
+          0.0,
+          0.978148,
+          0.207912,
+          162.689975
+        ],
+        [
+          -1.0,
+          -0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 4,
+      "ring": "ring1_low",
+      "split": "val",
+      "azimuth_deg": 120.0,
+      "elevation_deg": 12.0,
+      "radius": 340.0,
+      "file_path": "views/view_004_ring1_low.png",
+      "transform_matrix": [
+        [
+          -0.5,
+          -0.180057,
+          0.847101,
+          288.014228
+        ],
+        [
+          0.0,
+          0.978148,
+          0.207912,
+          162.689975
+        ],
+        [
+          -0.866025,
+          0.103956,
+          -0.489074,
+          -166.285092
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 5,
+      "ring": "ring1_low",
+      "split": "train",
+      "azimuth_deg": 150.0,
+      "elevation_deg": 12.0,
+      "radius": 340.0,
+      "file_path": "views/view_005_ring1_low.png",
+      "transform_matrix": [
+        [
+          -0.866025,
+          -0.103956,
+          0.489074,
+          166.285092
+        ],
+        [
+          0.0,
+          0.978148,
+          0.207912,
+          162.689975
+        ],
+        [
+          -0.5,
+          0.180057,
+          -0.847101,
+          -288.014228
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 6,
+      "ring": "ring1_low",
+      "split": "train",
+      "azimuth_deg": 180.0,
+      "elevation_deg": 12.0,
+      "radius": 340.0,
+      "file_path": "views/view_006_ring1_low.png",
+      "transform_matrix": [
+        [
+          -1.0,
+          -0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.978148,
+          0.207912,
+          162.689975
+        ],
+        [
+          -0.0,
+          0.207912,
+          -0.978148,
+          -332.570184
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 7,
+      "ring": "ring1_low",
+      "split": "train",
+      "azimuth_deg": 210.0,
+      "elevation_deg": 12.0,
+      "radius": 340.0,
+      "file_path": "views/view_007_ring1_low.png",
+      "transform_matrix": [
+        [
+          -0.866025,
+          0.103956,
+          -0.489074,
+          -166.285092
+        ],
+        [
+          0.0,
+          0.978148,
+          0.207912,
+          162.689975
+        ],
+        [
+          0.5,
+          0.180057,
+          -0.847101,
+          -288.014228
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 8,
+      "ring": "ring1_low",
+      "split": "train",
+      "azimuth_deg": 240.0,
+      "elevation_deg": 12.0,
+      "radius": 340.0,
+      "file_path": "views/view_008_ring1_low.png",
+      "transform_matrix": [
+        [
+          -0.5,
+          0.180057,
+          -0.847101,
+          -288.014228
+        ],
+        [
+          0.0,
+          0.978148,
+          0.207912,
+          162.689975
+        ],
+        [
+          0.866025,
+          0.103956,
+          -0.489074,
+          -166.285092
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 9,
+      "ring": "ring1_low",
+      "split": "test",
+      "azimuth_deg": 270.0,
+      "elevation_deg": 12.0,
+      "radius": 340.0,
+      "file_path": "views/view_009_ring1_low.png",
+      "transform_matrix": [
+        [
+          -0.0,
+          0.207912,
+          -0.978148,
+          -332.570184
+        ],
+        [
+          0.0,
+          0.978148,
+          0.207912,
+          162.689975
+        ],
+        [
+          1.0,
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 10,
+      "ring": "ring1_low",
+      "split": "train",
+      "azimuth_deg": 300.0,
+      "elevation_deg": 12.0,
+      "radius": 340.0,
+      "file_path": "views/view_010_ring1_low.png",
+      "transform_matrix": [
+        [
+          0.5,
+          0.180057,
+          -0.847101,
+          -288.014228
+        ],
+        [
+          -0.0,
+          0.978148,
+          0.207912,
+          162.689975
+        ],
+        [
+          0.866025,
+          -0.103956,
+          0.489074,
+          166.285092
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 11,
+      "ring": "ring1_low",
+      "split": "train",
+      "azimuth_deg": 330.0,
+      "elevation_deg": 12.0,
+      "radius": 340.0,
+      "file_path": "views/view_011_ring1_low.png",
+      "transform_matrix": [
+        [
+          0.866025,
+          0.103956,
+          -0.489074,
+          -166.285092
+        ],
+        [
+          -0.0,
+          0.978148,
+          0.207912,
+          162.689975
+        ],
+        [
+          0.5,
+          -0.180057,
+          0.847101,
+          288.014228
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 12,
+      "ring": "ring2_hero",
+      "split": "train",
+      "azimuth_deg": 0.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_012_ring2_hero.png",
+      "transform_matrix": [
+        [
+          1.0,
+          0.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          0.0,
+          -0.275637,
+          0.961262,
+          331.635285
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 13,
+      "ring": "ring2_hero",
+      "split": "train",
+      "azimuth_deg": 20.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_013_ring2_hero.png",
+      "transform_matrix": [
+        [
+          0.939693,
+          -0.094274,
+          0.328771,
+          113.425948
+        ],
+        [
+          0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          -0.34202,
+          -0.259014,
+          0.903291,
+          311.63523
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 14,
+      "ring": "ring2_hero",
+      "split": "val",
+      "azimuth_deg": 40.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_014_ring2_hero.png",
+      "transform_matrix": [
+        [
+          0.766044,
+          -0.177176,
+          0.617887,
+          213.171052
+        ],
+        [
+          0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          -0.642788,
+          -0.21115,
+          0.736369,
+          254.047367
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 15,
+      "ring": "ring2_hero",
+      "split": "train",
+      "azimuth_deg": 60.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_015_ring2_hero.png",
+      "transform_matrix": [
+        [
+          0.5,
+          -0.238709,
+          0.832477,
+          287.204582
+        ],
+        [
+          0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          -0.866025,
+          -0.137819,
+          0.480631,
+          165.817643
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 16,
+      "ring": "ring2_hero",
+      "split": "train",
+      "azimuth_deg": 80.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_016_ring2_hero.png",
+      "transform_matrix": [
+        [
+          0.173648,
+          -0.27145,
+          0.946658,
+          326.597
+        ],
+        [
+          0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          -0.984808,
+          -0.047864,
+          0.166921,
+          57.587863
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 17,
+      "ring": "ring2_hero",
+      "split": "train",
+      "azimuth_deg": 100.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_017_ring2_hero.png",
+      "transform_matrix": [
+        [
+          -0.173648,
+          -0.27145,
+          0.946658,
+          326.597
+        ],
+        [
+          0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          -0.984808,
+          0.047864,
+          -0.166921,
+          -57.587863
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 18,
+      "ring": "ring2_hero",
+      "split": "train",
+      "azimuth_deg": 120.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_018_ring2_hero.png",
+      "transform_matrix": [
+        [
+          -0.5,
+          -0.238709,
+          0.832477,
+          287.204582
+        ],
+        [
+          0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          -0.866025,
+          0.137819,
+          -0.480631,
+          -165.817643
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 19,
+      "ring": "ring2_hero",
+      "split": "test",
+      "azimuth_deg": 140.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_019_ring2_hero.png",
+      "transform_matrix": [
+        [
+          -0.766044,
+          -0.177176,
+          0.617887,
+          213.171052
+        ],
+        [
+          0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          -0.642788,
+          0.21115,
+          -0.736369,
+          -254.047367
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 20,
+      "ring": "ring2_hero",
+      "split": "train",
+      "azimuth_deg": 160.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_020_ring2_hero.png",
+      "transform_matrix": [
+        [
+          -0.939693,
+          -0.094274,
+          0.328771,
+          113.425948
+        ],
+        [
+          0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          -0.34202,
+          0.259014,
+          -0.903291,
+          -311.63523
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 21,
+      "ring": "ring2_hero",
+      "split": "train",
+      "azimuth_deg": 180.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_021_ring2_hero.png",
+      "transform_matrix": [
+        [
+          -1.0,
+          -0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          -0.0,
+          0.275637,
+          -0.961262,
+          -331.635285
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 22,
+      "ring": "ring2_hero",
+      "split": "train",
+      "azimuth_deg": 200.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_022_ring2_hero.png",
+      "transform_matrix": [
+        [
+          -0.939693,
+          0.094274,
+          -0.328771,
+          -113.425948
+        ],
+        [
+          0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          0.34202,
+          0.259014,
+          -0.903291,
+          -311.63523
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 23,
+      "ring": "ring2_hero",
+      "split": "train",
+      "azimuth_deg": 220.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_023_ring2_hero.png",
+      "transform_matrix": [
+        [
+          -0.766044,
+          0.177176,
+          -0.617887,
+          -213.171052
+        ],
+        [
+          0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          0.642788,
+          0.21115,
+          -0.736369,
+          -254.047367
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 24,
+      "ring": "ring2_hero",
+      "split": "val",
+      "azimuth_deg": 240.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_024_ring2_hero.png",
+      "transform_matrix": [
+        [
+          -0.5,
+          0.238709,
+          -0.832477,
+          -287.204582
+        ],
+        [
+          0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          0.866025,
+          0.137819,
+          -0.480631,
+          -165.817643
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 25,
+      "ring": "ring2_hero",
+      "split": "train",
+      "azimuth_deg": 260.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_025_ring2_hero.png",
+      "transform_matrix": [
+        [
+          -0.173648,
+          0.27145,
+          -0.946658,
+          -326.597
+        ],
+        [
+          0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          0.984808,
+          0.047864,
+          -0.166921,
+          -57.587863
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 26,
+      "ring": "ring2_hero",
+      "split": "train",
+      "azimuth_deg": 280.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_026_ring2_hero.png",
+      "transform_matrix": [
+        [
+          0.173648,
+          0.27145,
+          -0.946658,
+          -326.597
+        ],
+        [
+          -0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          0.984808,
+          -0.047864,
+          0.166921,
+          57.587863
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 27,
+      "ring": "ring2_hero",
+      "split": "train",
+      "azimuth_deg": 300.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_027_ring2_hero.png",
+      "transform_matrix": [
+        [
+          0.5,
+          0.238709,
+          -0.832477,
+          -287.204582
+        ],
+        [
+          -0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          0.866025,
+          -0.137819,
+          0.480631,
+          165.817643
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 28,
+      "ring": "ring2_hero",
+      "split": "train",
+      "azimuth_deg": 320.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_028_ring2_hero.png",
+      "transform_matrix": [
+        [
+          0.766044,
+          0.177176,
+          -0.617887,
+          -213.171052
+        ],
+        [
+          -0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          0.642788,
+          -0.21115,
+          0.736369,
+          254.047367
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 29,
+      "ring": "ring2_hero",
+      "split": "test",
+      "azimuth_deg": 340.0,
+      "elevation_deg": 16.0,
+      "radius": 345.0,
+      "file_path": "views/view_029_ring2_hero.png",
+      "transform_matrix": [
+        [
+          0.939693,
+          0.094274,
+          -0.328771,
+          -113.425948
+        ],
+        [
+          -0.0,
+          0.961262,
+          0.275637,
+          187.094888
+        ],
+        [
+          0.34202,
+          -0.259014,
+          0.903291,
+          311.63523
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 30,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 0.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_030_ring3_mid.png",
+      "transform_matrix": [
+        [
+          1.0,
+          0.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          0.0,
+          -0.469472,
+          0.882948,
+          291.372706
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 31,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 20.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_031_ring3_mid.png",
+      "transform_matrix": [
+        [
+          0.939693,
+          -0.160569,
+          0.301986,
+          99.655335
+        ],
+        [
+          0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          -0.34202,
+          -0.441159,
+          0.829699,
+          273.800781
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 32,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 40.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_032_ring3_mid.png",
+      "transform_matrix": [
+        [
+          0.766044,
+          -0.301771,
+          0.567548,
+          187.290765
+        ],
+        [
+          0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          -0.642788,
+          -0.359636,
+          0.676377,
+          223.204442
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 33,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 60.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_033_ring3_mid.png",
+      "transform_matrix": [
+        [
+          0.5,
+          -0.406574,
+          0.764655,
+          252.336165
+        ],
+        [
+          0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          -0.866025,
+          -0.234736,
+          0.441474,
+          145.686353
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 34,
+      "ring": "ring3_mid",
+      "split": "val",
+      "azimuth_deg": 80.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_034_ring3_mid.png",
+      "transform_matrix": [
+        [
+          0.173648,
+          -0.462339,
+          0.869534,
+          286.9461
+        ],
+        [
+          0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          -0.984808,
+          -0.081523,
+          0.153322,
+          50.596339
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 35,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 100.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_035_ring3_mid.png",
+      "transform_matrix": [
+        [
+          -0.173648,
+          -0.462339,
+          0.869534,
+          286.9461
+        ],
+        [
+          0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          -0.984808,
+          0.081523,
+          -0.153322,
+          -50.596339
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 36,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 120.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_036_ring3_mid.png",
+      "transform_matrix": [
+        [
+          -0.5,
+          -0.406574,
+          0.764655,
+          252.336165
+        ],
+        [
+          0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          -0.866025,
+          0.234736,
+          -0.441474,
+          -145.686353
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 37,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 140.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_037_ring3_mid.png",
+      "transform_matrix": [
+        [
+          -0.766044,
+          -0.301771,
+          0.567548,
+          187.290765
+        ],
+        [
+          0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          -0.642788,
+          0.359636,
+          -0.676377,
+          -223.204442
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 38,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 160.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_038_ring3_mid.png",
+      "transform_matrix": [
+        [
+          -0.939693,
+          -0.160569,
+          0.301986,
+          99.655335
+        ],
+        [
+          0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          -0.34202,
+          0.441159,
+          -0.829699,
+          -273.800781
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 39,
+      "ring": "ring3_mid",
+      "split": "test",
+      "azimuth_deg": 180.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_039_ring3_mid.png",
+      "transform_matrix": [
+        [
+          -1.0,
+          -0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          -0.0,
+          0.469472,
+          -0.882948,
+          -291.372706
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 40,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 200.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_040_ring3_mid.png",
+      "transform_matrix": [
+        [
+          -0.939693,
+          0.160569,
+          -0.301986,
+          -99.655335
+        ],
+        [
+          0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          0.34202,
+          0.441159,
+          -0.829699,
+          -273.800781
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 41,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 220.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_041_ring3_mid.png",
+      "transform_matrix": [
+        [
+          -0.766044,
+          0.301771,
+          -0.567548,
+          -187.290765
+        ],
+        [
+          0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          0.642788,
+          0.359636,
+          -0.676377,
+          -223.204442
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 42,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 240.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_042_ring3_mid.png",
+      "transform_matrix": [
+        [
+          -0.5,
+          0.406574,
+          -0.764655,
+          -252.336165
+        ],
+        [
+          0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          0.866025,
+          0.234736,
+          -0.441474,
+          -145.686353
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 43,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 260.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_043_ring3_mid.png",
+      "transform_matrix": [
+        [
+          -0.173648,
+          0.462339,
+          -0.869534,
+          -286.9461
+        ],
+        [
+          0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          0.984808,
+          0.081523,
+          -0.153322,
+          -50.596339
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 44,
+      "ring": "ring3_mid",
+      "split": "val",
+      "azimuth_deg": 280.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_044_ring3_mid.png",
+      "transform_matrix": [
+        [
+          0.173648,
+          0.462339,
+          -0.869534,
+          -286.9461
+        ],
+        [
+          -0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          0.984808,
+          -0.081523,
+          0.153322,
+          50.596339
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 45,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 300.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_045_ring3_mid.png",
+      "transform_matrix": [
+        [
+          0.5,
+          0.406574,
+          -0.764655,
+          -252.336165
+        ],
+        [
+          -0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          0.866025,
+          -0.234736,
+          0.441474,
+          145.686353
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 46,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 320.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_046_ring3_mid.png",
+      "transform_matrix": [
+        [
+          0.766044,
+          0.301771,
+          -0.567548,
+          -187.290765
+        ],
+        [
+          -0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          0.642788,
+          -0.359636,
+          0.676377,
+          223.204442
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 47,
+      "ring": "ring3_mid",
+      "split": "train",
+      "azimuth_deg": 340.0,
+      "elevation_deg": 28.0,
+      "radius": 330.0,
+      "file_path": "views/view_047_ring3_mid.png",
+      "transform_matrix": [
+        [
+          0.939693,
+          0.160569,
+          -0.301986,
+          -99.655335
+        ],
+        [
+          -0.0,
+          0.882948,
+          0.469472,
+          246.925616
+        ],
+        [
+          0.34202,
+          -0.441159,
+          0.829699,
+          273.800781
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 48,
+      "ring": "ring4_high",
+      "split": "train",
+      "azimuth_deg": 0.0,
+      "elevation_deg": 45.0,
+      "radius": 310.0,
+      "file_path": "views/view_048_ring4_high.png",
+      "transform_matrix": [
+        [
+          1.0,
+          0.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.707107,
+          0.707107,
+          311.203102
+        ],
+        [
+          0.0,
+          -0.707107,
+          0.707107,
+          219.203102
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 49,
+      "ring": "ring4_high",
+      "split": "test",
+      "azimuth_deg": 30.0,
+      "elevation_deg": 45.0,
+      "radius": 310.0,
+      "file_path": "views/view_049_ring4_high.png",
+      "transform_matrix": [
+        [
+          0.866025,
+          -0.353553,
+          0.353553,
+          109.601551
+        ],
+        [
+          0.0,
+          0.707107,
+          0.707107,
+          311.203102
+        ],
+        [
+          -0.5,
+          -0.612372,
+          0.612372,
+          189.835455
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 50,
+      "ring": "ring4_high",
+      "split": "train",
+      "azimuth_deg": 60.0,
+      "elevation_deg": 45.0,
+      "radius": 310.0,
+      "file_path": "views/view_050_ring4_high.png",
+      "transform_matrix": [
+        [
+          0.5,
+          -0.612372,
+          0.612372,
+          189.835455
+        ],
+        [
+          0.0,
+          0.707107,
+          0.707107,
+          311.203102
+        ],
+        [
+          -0.866025,
+          -0.353553,
+          0.353553,
+          109.601551
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 51,
+      "ring": "ring4_high",
+      "split": "train",
+      "azimuth_deg": 90.0,
+      "elevation_deg": 45.0,
+      "radius": 310.0,
+      "file_path": "views/view_051_ring4_high.png",
+      "transform_matrix": [
+        [
+          0.0,
+          -0.707107,
+          0.707107,
+          219.203102
+        ],
+        [
+          0.0,
+          0.707107,
+          0.707107,
+          311.203102
+        ],
+        [
+          -1.0,
+          -0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 52,
+      "ring": "ring4_high",
+      "split": "train",
+      "azimuth_deg": 120.0,
+      "elevation_deg": 45.0,
+      "radius": 310.0,
+      "file_path": "views/view_052_ring4_high.png",
+      "transform_matrix": [
+        [
+          -0.5,
+          -0.612372,
+          0.612372,
+          189.835455
+        ],
+        [
+          0.0,
+          0.707107,
+          0.707107,
+          311.203102
+        ],
+        [
+          -0.866025,
+          0.353553,
+          -0.353553,
+          -109.601551
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 53,
+      "ring": "ring4_high",
+      "split": "train",
+      "azimuth_deg": 150.0,
+      "elevation_deg": 45.0,
+      "radius": 310.0,
+      "file_path": "views/view_053_ring4_high.png",
+      "transform_matrix": [
+        [
+          -0.866025,
+          -0.353553,
+          0.353553,
+          109.601551
+        ],
+        [
+          0.0,
+          0.707107,
+          0.707107,
+          311.203102
+        ],
+        [
+          -0.5,
+          0.612372,
+          -0.612372,
+          -189.835455
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 54,
+      "ring": "ring4_high",
+      "split": "val",
+      "azimuth_deg": 180.0,
+      "elevation_deg": 45.0,
+      "radius": 310.0,
+      "file_path": "views/view_054_ring4_high.png",
+      "transform_matrix": [
+        [
+          -1.0,
+          -0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.707107,
+          0.707107,
+          311.203102
+        ],
+        [
+          -0.0,
+          0.707107,
+          -0.707107,
+          -219.203102
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 55,
+      "ring": "ring4_high",
+      "split": "train",
+      "azimuth_deg": 210.0,
+      "elevation_deg": 45.0,
+      "radius": 310.0,
+      "file_path": "views/view_055_ring4_high.png",
+      "transform_matrix": [
+        [
+          -0.866025,
+          0.353553,
+          -0.353553,
+          -109.601551
+        ],
+        [
+          0.0,
+          0.707107,
+          0.707107,
+          311.203102
+        ],
+        [
+          0.5,
+          0.612372,
+          -0.612372,
+          -189.835455
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 56,
+      "ring": "ring4_high",
+      "split": "train",
+      "azimuth_deg": 240.0,
+      "elevation_deg": 45.0,
+      "radius": 310.0,
+      "file_path": "views/view_056_ring4_high.png",
+      "transform_matrix": [
+        [
+          -0.5,
+          0.612372,
+          -0.612372,
+          -189.835455
+        ],
+        [
+          0.0,
+          0.707107,
+          0.707107,
+          311.203102
+        ],
+        [
+          0.866025,
+          0.353553,
+          -0.353553,
+          -109.601551
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 57,
+      "ring": "ring4_high",
+      "split": "train",
+      "azimuth_deg": 270.0,
+      "elevation_deg": 45.0,
+      "radius": 310.0,
+      "file_path": "views/view_057_ring4_high.png",
+      "transform_matrix": [
+        [
+          -0.0,
+          0.707107,
+          -0.707107,
+          -219.203102
+        ],
+        [
+          0.0,
+          0.707107,
+          0.707107,
+          311.203102
+        ],
+        [
+          1.0,
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 58,
+      "ring": "ring4_high",
+      "split": "train",
+      "azimuth_deg": 300.0,
+      "elevation_deg": 45.0,
+      "radius": 310.0,
+      "file_path": "views/view_058_ring4_high.png",
+      "transform_matrix": [
+        [
+          0.5,
+          0.612372,
+          -0.612372,
+          -189.835455
+        ],
+        [
+          -0.0,
+          0.707107,
+          0.707107,
+          311.203102
+        ],
+        [
+          0.866025,
+          -0.353553,
+          0.353553,
+          109.601551
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 59,
+      "ring": "ring4_high",
+      "split": "test",
+      "azimuth_deg": 330.0,
+      "elevation_deg": 45.0,
+      "radius": 310.0,
+      "file_path": "views/view_059_ring4_high.png",
+      "transform_matrix": [
+        [
+          0.866025,
+          0.353553,
+          -0.353553,
+          -109.601551
+        ],
+        [
+          -0.0,
+          0.707107,
+          0.707107,
+          311.203102
+        ],
+        [
+          0.5,
+          -0.612372,
+          0.612372,
+          189.835455
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 60,
+      "ring": "ring5_birdseye",
+      "split": "train",
+      "azimuth_deg": 0.0,
+      "elevation_deg": 68.0,
+      "radius": 290.0,
+      "file_path": "views/view_060_ring5_birdseye.png",
+      "transform_matrix": [
+        [
+          1.0,
+          0.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          0.374607,
+          0.927184,
+          360.883318
+        ],
+        [
+          0.0,
+          -0.927184,
+          0.374607,
+          108.635912
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 61,
+      "ring": "ring5_birdseye",
+      "split": "train",
+      "azimuth_deg": 30.0,
+      "elevation_deg": 68.0,
+      "radius": 290.0,
+      "file_path": "views/view_061_ring5_birdseye.png",
+      "transform_matrix": [
+        [
+          0.866025,
+          -0.463592,
+          0.187303,
+          54.317956
+        ],
+        [
+          0.0,
+          0.374607,
+          0.927184,
+          360.883318
+        ],
+        [
+          -0.5,
+          -0.802965,
+          0.324419,
+          94.08146
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 62,
+      "ring": "ring5_birdseye",
+      "split": "train",
+      "azimuth_deg": 60.0,
+      "elevation_deg": 68.0,
+      "radius": 290.0,
+      "file_path": "views/view_062_ring5_birdseye.png",
+      "transform_matrix": [
+        [
+          0.5,
+          -0.802965,
+          0.324419,
+          94.08146
+        ],
+        [
+          0.0,
+          0.374607,
+          0.927184,
+          360.883318
+        ],
+        [
+          -0.866025,
+          -0.463592,
+          0.187303,
+          54.317956
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 63,
+      "ring": "ring5_birdseye",
+      "split": "train",
+      "azimuth_deg": 90.0,
+      "elevation_deg": 68.0,
+      "radius": 290.0,
+      "file_path": "views/view_063_ring5_birdseye.png",
+      "transform_matrix": [
+        [
+          0.0,
+          -0.927184,
+          0.374607,
+          108.635912
+        ],
+        [
+          0.0,
+          0.374607,
+          0.927184,
+          360.883318
+        ],
+        [
+          -1.0,
+          -0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 64,
+      "ring": "ring5_birdseye",
+      "split": "val",
+      "azimuth_deg": 120.0,
+      "elevation_deg": 68.0,
+      "radius": 290.0,
+      "file_path": "views/view_064_ring5_birdseye.png",
+      "transform_matrix": [
+        [
+          -0.5,
+          -0.802965,
+          0.324419,
+          94.08146
+        ],
+        [
+          0.0,
+          0.374607,
+          0.927184,
+          360.883318
+        ],
+        [
+          -0.866025,
+          0.463592,
+          -0.187303,
+          -54.317956
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 65,
+      "ring": "ring5_birdseye",
+      "split": "train",
+      "azimuth_deg": 150.0,
+      "elevation_deg": 68.0,
+      "radius": 290.0,
+      "file_path": "views/view_065_ring5_birdseye.png",
+      "transform_matrix": [
+        [
+          -0.866025,
+          -0.463592,
+          0.187303,
+          54.317956
+        ],
+        [
+          0.0,
+          0.374607,
+          0.927184,
+          360.883318
+        ],
+        [
+          -0.5,
+          0.802965,
+          -0.324419,
+          -94.08146
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 66,
+      "ring": "ring5_birdseye",
+      "split": "train",
+      "azimuth_deg": 180.0,
+      "elevation_deg": 68.0,
+      "radius": 290.0,
+      "file_path": "views/view_066_ring5_birdseye.png",
+      "transform_matrix": [
+        [
+          -1.0,
+          -0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.374607,
+          0.927184,
+          360.883318
+        ],
+        [
+          -0.0,
+          0.927184,
+          -0.374607,
+          -108.635912
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 67,
+      "ring": "ring5_birdseye",
+      "split": "train",
+      "azimuth_deg": 210.0,
+      "elevation_deg": 68.0,
+      "radius": 290.0,
+      "file_path": "views/view_067_ring5_birdseye.png",
+      "transform_matrix": [
+        [
+          -0.866025,
+          0.463592,
+          -0.187303,
+          -54.317956
+        ],
+        [
+          0.0,
+          0.374607,
+          0.927184,
+          360.883318
+        ],
+        [
+          0.5,
+          0.802965,
+          -0.324419,
+          -94.08146
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 68,
+      "ring": "ring5_birdseye",
+      "split": "train",
+      "azimuth_deg": 240.0,
+      "elevation_deg": 68.0,
+      "radius": 290.0,
+      "file_path": "views/view_068_ring5_birdseye.png",
+      "transform_matrix": [
+        [
+          -0.5,
+          0.802965,
+          -0.324419,
+          -94.08146
+        ],
+        [
+          0.0,
+          0.374607,
+          0.927184,
+          360.883318
+        ],
+        [
+          0.866025,
+          0.463592,
+          -0.187303,
+          -54.317956
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 69,
+      "ring": "ring5_birdseye",
+      "split": "test",
+      "azimuth_deg": 270.0,
+      "elevation_deg": 68.0,
+      "radius": 290.0,
+      "file_path": "views/view_069_ring5_birdseye.png",
+      "transform_matrix": [
+        [
+          -0.0,
+          0.927184,
+          -0.374607,
+          -108.635912
+        ],
+        [
+          0.0,
+          0.374607,
+          0.927184,
+          360.883318
+        ],
+        [
+          1.0,
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 70,
+      "ring": "ring5_birdseye",
+      "split": "train",
+      "azimuth_deg": 300.0,
+      "elevation_deg": 68.0,
+      "radius": 290.0,
+      "file_path": "views/view_070_ring5_birdseye.png",
+      "transform_matrix": [
+        [
+          0.5,
+          0.802965,
+          -0.324419,
+          -94.08146
+        ],
+        [
+          -0.0,
+          0.374607,
+          0.927184,
+          360.883318
+        ],
+        [
+          0.866025,
+          -0.463592,
+          0.187303,
+          54.317956
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    {
+      "frame_id": 71,
+      "ring": "ring5_birdseye",
+      "split": "train",
+      "azimuth_deg": 330.0,
+      "elevation_deg": 68.0,
+      "radius": 290.0,
+      "file_path": "views/view_071_ring5_birdseye.png",
+      "transform_matrix": [
+        [
+          0.866025,
+          0.463592,
+          -0.187303,
+          -54.317956
+        ],
+        [
+          -0.0,
+          0.374607,
+          0.927184,
+          360.883318
+        ],
+        [
+          0.5,
+          -0.802965,
+          0.324419,
+          94.08146
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ]
+}

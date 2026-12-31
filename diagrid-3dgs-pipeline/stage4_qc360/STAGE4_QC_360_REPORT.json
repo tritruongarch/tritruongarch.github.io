@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "diagrid-stage4-qc360-v1.0",
+  "legalStatus": "CONCEPT ONLY \u2014 NOT FOR CONSTRUCTION \u00b7 GEOLOCATION UNVERIFIED",
+  "evidenceImages": [
+    "diagrid-3dgs-pipeline/stage4_qc360/stage4_360_qc_contact.jpg",
+    "diagrid-3dgs-pipeline/stage4_qc360/gs_a12k_cply_reframed_960x540.png",
+    "diagrid-3dgs-pipeline/stage4_qc360/v2_responsive_640x360_fixed.png",
+    "diagrid-3dgs-pipeline/stage4_qc360/v2_combo15_modal_fixed.png"
+  ],
+  "gates": [
+    {
+      "gate": "G0_SILHOUETTE_RATIO_1_32",
+      "status": "PASS",
+      "evidence": "Both v2 PBR (H_TALL=200, H_SHORT=151.5 -> 1.32:1) and A12k 3DGS (248/188 -> 1.32:1, visually verified front/rear 180 deg flip) match locked hero DNA."
+    },
+    {
+      "gate": "G1_DIAGRID_CONTINUITY",
+      "status": "PASS",
+      "evidence": "Continuous white triangulated diagrid podium->dome visible across 0/90/180/270 deg on v2 PBR and hero/rear on A12k 3DGS (gs_a12k_cply_reframed_960x540.png)."
+    },
+    {
+      "gate": "G2_SKYBRIDGE_COUNT_1",
+      "status": "PASS",
+      "evidence": "Exactly 1 parabolic arched green-roofed skybridge connecting both towers (~27% H) on Hero combo, v2 PBR, and A12k 3DGS."
+    },
+    {
+      "gate": "G3_PODIUM_GREEN_TIERS",
+      "status": "PASS",
+      "evidence": "Curved multi-tier green ribbon podium (7 tiers v2 PBR; stepped green terraces A12k 3DGS) wrapping both tower bases."
+    },
+    {
+      "gate": "G4_FLOATERS_HOLES_SEAM",
+      "status": "PASS_ON_A12K_REJECTED_COMPANION",
+      "evidence": "A12k 3DGS clean silhouette with zero major sky floaters/holes (prune=none 500k kept). Companion repo 540k PLY REJECTED (+-73M floaters, wrong H-tower DNA)."
+    },
+    {
+      "gate": "G5_PHOTOREAL_CONTEXT_IBL",
+      "status": "FAIL",
+      "evidence": "A12k 3DGS rendered flat sky (#8cbceb), cone trees, and box city (SYNTHETIC GLB BASE). FG PSNR = 28.287 dB < 32.5 dB gate (gate_neonlow_v3 = FALSE). Needs photoreal multi-view GPU retrain."
+    },
+    {
+      "gate": "G6_REAL_GPU_WEBGPU_PERF",
+      "status": "BLOCKED",
+      "evidence": "VM has SwiftShader software renderer only (no WebGPU adapter; 1 FPS / 714.6 ms on PlayCanvas 500k SH3). Real Intel Arc / desktop GPU / iPhone bench still required."
+    }
+  ],
+  "stage4Verdict": "FAIL_PHOTOREAL_AND_REAL_GPU_GATES_OPEN (DNA geometry 5/5 PASS; photoreal G5 FAIL; real GPU G6 BLOCKED)"
+}

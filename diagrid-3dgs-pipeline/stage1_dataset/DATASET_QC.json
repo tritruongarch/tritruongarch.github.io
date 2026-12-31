@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "diagrid-stage1-dataset-qc-v1.0",
+  "honestClassification": "SYNTHETIC_CAMERA_SPEC_NOT_REAL_PHOTOGRAPHS",
+  "colmapStatus": "NOT_RUN_COLMAP_BINARY_MISSING_IN_VM",
+  "upstreamA12kDatasetAudit": {
+    "source": "QA-A-DIAGRID.md & train_diag.py inside diagrid-A-12k-20261229.zip",
+    "viewsCount": 180,
+    "nativeResolution": "1280x1280 (resized to 1024x1024 in train_diag.py)",
+    "rings": 5,
+    "auxiliaryChannels": "masks + depth + measured sky median [0.5569, 0.7451, 0.9255]",
+    "trainCount": 160,
+    "heldoutCount": 20,
+    "heldoutRule": "i % 9 == 8 (zero leakage between train/heldout)",
+    "heldoutIndices": [8, 17, 26, 35, 44, 53, 62, 71, 80, 89, 98, 107, 116, 125, 134, 143, 152, 161, 170, 179],
+    "archivePresence": "MISSING — 180 PNGs + dataset/transforms.json were not bundled inside diagrid-A-12k-20261229.zip (Drive search hit HTTP 403 RATE_LIMIT_EXCEEDED)"
+  },
+  "generatedSyntheticPack": {
+    "transformsPath": "diagrid-3dgs-pipeline/stage1_dataset/transforms.json",
+    "transformsSha256": "8d9de105420cdbebb59f35c47f6d2c7023284c79a8e284997d3fc780b1e3f631",
+    "cameraModel": "PINHOLE (exact analytic c2w OpenGL poses matching twin-diagrid-eco-towers-v2.html fov=36 deg)",
+    "resolution": "1280x720",
+    "totalViews": 72,
+    "coverage360Deg": "5 rings (12+18+18+12+12) spanning 0..360 deg azimuth, 12..68 deg elevation",
+    "ringAzimuthStepDeg": [30.0, 20.0, 20.0, 30.0, 30.0],
+    "splitCounts": {"train": 58, "val": 7, "test": 7},
+    "splitLeakage": "NONE (deterministic modulo split: test i%10==9, val i%10==4, train otherwise)",
+    "renderedSampleCount": 6,
+    "renderedSamplePath": "diagrid-3dgs-pipeline/stage1_dataset/sample_synthetic_views/",
+    "reprojectionErrorPx": "N/A (exact analytic poses; COLMAP not run)",
+    "sparsePoints": "N/A (COLMAP not run)",
+    "masksForeground": "NOT_GENERATED_FOR_72VIEW_PACK (requires Blender/alpha-ID pass on real CUDA host)"
+  },
+  "blurExposureQc": "Computed on 6 captured WebGL2 sample angles in stage3_export_web/playwright_smoke_report.json (stage4_angles: mean_luma, laplacian_var, clip_hi_pct, clip_lo_pct)"
+}

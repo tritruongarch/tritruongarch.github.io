@@ -1,0 +1,6 @@
+Diagrid A 12k result pack - 2026-12-29
+QA A: steps 12000, PSNR mean 30.694 dB, min 29.366 dB, heldout PSNR 30.618 / min 29.366 dB,
+SSIM mean 0.9646, heldout SSIM 0.9622, FG PSNR 28.287 dB, spz 9272457 bytes.
+gate_neonlow_v3: false; Helium A-G1 (PSNR>=28, SSIM>=0.90): PASS.
+Authoritative QA: outA12k/qa-diagrid.json. QA-A-DIAGRID.md predates the 12k run (stale, kept for history).
+No deploy. CONCEPT NOT FOR CONSTRUCTION, GEOLOCATION UNVERIFIED.

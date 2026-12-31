@@ -1,0 +1,247 @@
+{
+  "drive_id": "1tR7PcPui9tJOCCUmjxNmwgs0nZO5eER-",
+  "drive_name": "diagrid-full-combo-14view.zip",
+  "view_count": 15,
+  "views": [
+    {
+      "orig_name": "EXT-birdseye.webp",
+      "orig_size": [
+        1440,
+        2560
+      ],
+      "orig_bytes": 2090906,
+      "orig_sha256": "d4f1f3f77788adb324e63dfe71f7aa52044b06e0af509d50a48d32591ab7c8d1",
+      "web_file": "assets/diagrid/combo/EXT-birdseye.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 270954,
+      "web_sha256": "182d5d6f1c52ea2e348c8b59394dc18fc561a637e005ea7302a6ccdb7df322d7"
+    },
+    {
+      "orig_name": "EXT-front-hero.jpg",
+      "orig_size": [
+        1242,
+        2208
+      ],
+      "orig_bytes": 1229591,
+      "orig_sha256": "8eedba89259f59c870102829155e0056b200f6ed981a7f682aaa7f66ec225fb3",
+      "web_file": "assets/diagrid/combo/EXT-front-hero.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 172440,
+      "web_sha256": "2ef335d4ff7dfc73dc5922543b9d94f14953f616985ee8b6cd8098394416cddf"
+    },
+    {
+      "orig_name": "EXT-left.webp",
+      "orig_size": [
+        1440,
+        2560
+      ],
+      "orig_bytes": 1728792,
+      "orig_sha256": "291df19d9c5a1df3887b9ecee31a37100a45d14cb66f84ae5f3d632eaa70aad3",
+      "web_file": "assets/diagrid/combo/EXT-left.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 184284,
+      "web_sha256": "03615c9bd0f83cafce77e407f184287566b5485bd6a27abc486255de22703490"
+    },
+    {
+      "orig_name": "EXT-rear.webp",
+      "orig_size": [
+        1440,
+        2560
+      ],
+      "orig_bytes": 1658152,
+      "orig_sha256": "13ab47b8f7e398ece4f1f38732174027ad10c2c2a460dc935ca9c7cf036528aa",
+      "web_file": "assets/diagrid/combo/EXT-rear.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 169008,
+      "web_sha256": "bf8b093890c671500af32e7a7cebf86b818cdfa3ddea519810999dec72aa510a"
+    },
+    {
+      "orig_name": "EXT-right.webp",
+      "orig_size": [
+        1440,
+        2560
+      ],
+      "orig_bytes": 1637730,
+      "orig_sha256": "cc2dbd24cf8d9389a3ced6f31ebba7fd78b4e977dd890807260ae9643ed1144d",
+      "web_file": "assets/diagrid/combo/EXT-right.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 175468,
+      "web_sha256": "bd7bf451e366a3cfcfd9466b6c9e036f989861fac5c14badfb8cca2d06017ded"
+    },
+    {
+      "orig_name": "IMG01-grand.webp",
+      "orig_size": [
+        1440,
+        2560
+      ],
+      "orig_bytes": 1228992,
+      "orig_sha256": "f0034127913a8655816d6ec6446cfb595a9a86422268c6fb75ea3310dbdcab19",
+      "web_file": "assets/diagrid/combo/IMG01-grand.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 128210,
+      "web_sha256": "6c6ceaaa89045d283072a7fefa3be3892fb174ea786f84a027ca7465c7628f42"
+    },
+    {
+      "orig_name": "IMG02-reverse.webp",
+      "orig_size": [
+        1440,
+        2560
+      ],
+      "orig_bytes": 1183468,
+      "orig_sha256": "f2658080ed411dde5b718503d847d5b284582d513b939f60bfe8013c0501f0d2",
+      "web_file": "assets/diagrid/combo/IMG02-reverse.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 127880,
+      "web_sha256": "74f528b228bfa867bb0aa5e1af8a3ca10883f62fead3112d91d293585239b93c"
+    },
+    {
+      "orig_name": "IMG03-glass.webp",
+      "orig_size": [
+        1440,
+        2560
+      ],
+      "orig_bytes": 1009350,
+      "orig_sha256": "09348dc87c966df57f2fd790d2f1f72d406cf5a0e40f3237282fc3c61578ed3c",
+      "web_file": "assets/diagrid/combo/IMG03-glass.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 101962,
+      "web_sha256": "83f87d3902d822dacdf186b48eaa59569b6c2cf446b143ee1e392496d8750147"
+    },
+    {
+      "orig_name": "IMG04-skybridge.webp",
+      "orig_size": [
+        1440,
+        2560
+      ],
+      "orig_bytes": 1136760,
+      "orig_sha256": "53dd10f30105677dce6441133b7054b6fec13839c1589b53024f4e933b5511ed",
+      "web_file": "assets/diagrid/combo/IMG04-skybridge.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 119320,
+      "web_sha256": "237c0220bc281c67d1dd322864d38e380a94106d98522e92ce7b9e747dbbc342"
+    },
+    {
+      "orig_name": "IMG05-ceiling.webp",
+      "orig_size": [
+        1440,
+        2560
+      ],
+      "orig_bytes": 1677484,
+      "orig_sha256": "6f203c4dc89bdf493be377b4be0781fe31282b2b2bee51af6b85f3525ea750aa",
+      "web_file": "assets/diagrid/combo/IMG05-ceiling.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 186682,
+      "web_sha256": "a1ac10a8011b84d26b6a96e074722421240749a54bdd00aa069fa223854fb146"
+    },
+    {
+      "orig_name": "IMG06-column.webp",
+      "orig_size": [
+        1440,
+        2560
+      ],
+      "orig_bytes": 1363134,
+      "orig_sha256": "acab7665ad50711561d96acc44fdcc71c25eb5e66930b0defdc12cfe94e730f8",
+      "web_file": "assets/diagrid/combo/IMG06-column.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 129198,
+      "web_sha256": "a2e2951a65d614f6f865fe42bfd839acabbdaab46c71166cd9dfa402fe5c9095"
+    },
+    {
+      "orig_name": "IMG07-furniture.webp",
+      "orig_size": [
+        1440,
+        2560
+      ],
+      "orig_bytes": 1050192,
+      "orig_sha256": "151b7a3d2e7c76eae0b09f01e0acd89efcd2a4416740f61ec01b027ed03c67d3",
+      "web_file": "assets/diagrid/combo/IMG07-furniture.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 105470,
+      "web_sha256": "15a04ec77bdbd74444a85446018bb19a91d047f2ef1d53e2df4bca6f39183661"
+    },
+    {
+      "orig_name": "IMG08-circulation.webp",
+      "orig_size": [
+        1440,
+        2560
+      ],
+      "orig_bytes": 1294368,
+      "orig_sha256": "be39f8bc30fa27bbd2ce320e0c9fc98adba06801f1b10c2bc8c4360376e973c7",
+      "web_file": "assets/diagrid/combo/IMG08-circulation.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 134456,
+      "web_sha256": "381359e629abadc3bbe460040d49e39f35d7aab3134d9cbb197f8bb58bedbc29"
+    },
+    {
+      "orig_name": "IMG09-detail.webp",
+      "orig_size": [
+        1440,
+        2560
+      ],
+      "orig_bytes": 788460,
+      "orig_sha256": "a7fe5a4461d98864da2531872b0394746badcc3e48552c4b5675c2da26ebe56b",
+      "web_file": "assets/diagrid/combo/IMG09-detail.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 92952,
+      "web_sha256": "3c1028deabe6bbcd5f7f939a5d5592fe9407b2a61536a9dfd9e1620b2f185ac1"
+    },
+    {
+      "orig_name": "IMG10-hero.webp",
+      "orig_size": [
+        1440,
+        2560
+      ],
+      "orig_bytes": 1159686,
+      "orig_sha256": "d2a6661a24a13612262fd56e3683cecddd557756375e3b03f0156b12a5f40a9b",
+      "web_file": "assets/diagrid/combo/IMG10-hero.webp",
+      "web_size": [
+        607,
+        1080
+      ],
+      "web_bytes": 117784,
+      "web_sha256": "85bc74fe485144f8e9a9de2ed7c34aaa0067ca862dec1ce7a0e199abe19d336c"
+    }
+  ]
+}

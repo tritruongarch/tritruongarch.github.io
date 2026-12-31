@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Twin Diagrid Eco-Towers · 3DGS A12k Viewer (PlayCanvas WebGPU/WebGL2)</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: #0b1420; color: #e2e8f0;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    user-select: none; -webkit-user-select: none;
+  }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .glass {
+    background: rgba(9, 17, 26, 0.78);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+  }
+  #hud {
+    position: fixed; top: 12px; left: 12px; z-index: 20;
+    border-radius: 14px; padding: 9px 11px; max-width: min(300px, calc(100vw - 24px));
+  }
+  #hud h1 { font-size: 13px; font-weight: 700; margin: 0 0 4px; color: #fff; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 7px; height: 7px; border-radius: 999px; background: #94a3b8; display: inline-block; }
+  .dot.ok { background: #34d399; }
+  .dot.warn { background: #fbbf24; }
+  .dot.err { background: #f87171; }
+  #hud p { font-size: 11px; line-height: 1.5; margin: 2px 0; color: #cbd5e1; }
+  .badge {
+    display: inline-block; margin-top: 5px; font-size: 10px; font-weight: 600;
+    padding: 2px 7px; border-radius: 999px;
+    background: rgba(251, 191, 36, 0.16); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.35);
+  }
+  #qa-row { margin-top: 5px; font-size: 10.5px; color: #94a3b8; font-family: ui-monospace, monospace; }
+  #bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 20;
+    display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; max-width: calc(100vw - 24px);
+    padding: 5px; border-radius: 14px;
+  }
+  button {
+    background: rgba(255,255,255,0.06); color: #e2e8f0;
+    border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+    padding: 6px 11px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  button:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.35); }
+  #load {
+    position: fixed; inset: 0; display: grid; place-items: center; z-index: 15;
+    pointer-events: none; text-align: center; padding: 20px;
+  }
+  #load .box { border-radius: 16px; padding: 18px 22px; max-width: 420px; }
+  #load-msg { font-size: 13px; font-weight: 600; color: #f8fafc; }
+  #load-sub { font-size: 11px; color: #94a3b8; margin-top: 6px; line-height: 1.5; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "playcanvas": "https://cdn.jsdelivr.net/npm/playcanvas@2.25.0/build/playcanvas.min.mjs"
+  }
+}
+</script>
+</head>
+<body>
+<div id="hud" class="glass">
+  <h1><span id="dot" class="dot warn"></span><span id="title">Diagrid Eco-Towers · 3DGS A12k</span></h1>
+  <p id="backend">Probing WebGPU / WebGL2…</p>
+  <p id="perf">FPS — · frame — ms · sort —</p>
+  <p id="asset-info">Asset: twin-eco-diagrid.compressed.ply (29.2 MB · 500k SH3 · from A12k .spz)</p>
+  <div id="qa-row">PSNR 30.69 dB · FG 28.29 dB · SSIM 0.9646</div>
+  <span class="badge">SYNTHETIC GLB BASE · gate_neonlow_v3 = FALSE</span>
+</div>
+
+<div id="load">
+  <div class="box glass">
+    <div id="load-msg">Loading Gaussian splats (A12k compressed.ply)…</div>
+    <div id="load-sub">PlayCanvas 2.25 · WebGPU-first with honest WebGL2 fallback</div>
+  </div>
+</div>
+
+<div id="bar" class="glass">
+  <button data-az="0" data-el="14">0° Front</button>
+  <button data-az="90" data-el="14">90° Right</button>
+  <button data-az="180" data-el="14">180° Rear</button>
+  <button data-az="270" data-el="14">270° Left</button>
+  <button data-az="-22" data-el="18">Hero 3/4</button>
+  <button data-az="35" data-el="58">Birdseye</button>
+  <button id="btn-reset">Reset</button>
+</div>
+
+<script type="module">
+const params = new URLSearchParams(location.search);
+const fmtParam = (params.get('format') || 'cply').toLowerCase();
+const defaultByFmt = {
+  cply: './assets/diagrid/a12k/twin-eco-diagrid.compressed.ply',
+  sog: './assets/diagrid/a12k/twin-eco-diagrid.sog',
+  spz: './assets/diagrid/a12k/twin-eco-diagrid.spz',
+};
+const spzUrl = params.get('asset') || defaultByFmt[fmtParam] || defaultByFmt.cply;
+const forceApi = (params.get('force') || 'auto').toLowerCase();
+const sortParam = (params.get('sort') || 'on').toLowerCase();
+
+const dot = document.getElementById('dot');
+const backendEl = document.getElementById('backend');
+const perfEl = document.getElementById('perf');
+const assetEl = document.getElementById('asset-info');
+const loadEl = document.getElementById('load');
+const loadMsg = document.getElementById('load-msg');
+const loadSub = document.getElementById('load-sub');
+
+const state = {
+  ready: false,
+  loaded: false,
+  loadError: null,
+  backend: 'unknown',
+  renderer: 'unknown',
+  isSoftwareRenderer: false,
+  sortMode: sortParam,
+  assetUrl: spzUrl,
+  assetBytes: null,
+  fps: 0,
+  frameMs: 0,
+  errors: [],
+};
+window.__DIAGRID_3DGS__ = state;
+window.addEventListener('error', (e) => state.errors.push(String(e.message || e)));
+window.addEventListener('unhandledrejection', (e) => state.errors.push(String(e.reason || e)));
+
+function failUI(msg, detail) {
+  state.loadError = msg;
+  dot.className = 'dot err';
+  loadMsg.textContent = msg;
+  loadSub.textContent = detail || '';
+}
+
+try {
+  const pc = await import('playcanvas');
+  const canvas = document.createElement('canvas');
+  document.body.appendChild(canvas);
+
+  const deviceTypes = forceApi === 'webgl2'
+    ? [pc.DEVICETYPE_WEBGL2]
+    : forceApi === 'webgpu'
+      ? [pc.DEVICETYPE_WEBGPU]
+      : [pc.DEVICETYPE_WEBGPU, pc.DEVICETYPE_WEBGL2];
+
+  const device = await pc.createGraphicsDevice(canvas, {
+    deviceTypes,
+    antialias: true,
+    powerPreference: 'high-performance',
+  });
+
+  state.backend = device.isWebGPU ? 'WebGPU' : 'WebGL2 (fallback)';
+  let glRenderer = 'unknown';
+  try {
+    if (device.gl) {
+      const ext = device.gl.getExtension('WEBGL_debug_renderer_info');
+      glRenderer = ext
+        ? device.gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)
+        : device.gl.getParameter(device.gl.RENDERER);
+    } else if (device.isWebGPU) {
+      glRenderer = 'WebGPU Adapter';
+    }
+  } catch (e) {}
+  state.renderer = String(glRenderer || 'unknown');
+  state.isSoftwareRenderer = /swiftshader|llvmpipe|softpipe|subzero|software/i.test(state.renderer);
+  dot.className = state.isSoftwareRenderer ? 'dot warn' : (device.isWebGPU ? 'dot ok' : 'dot warn');
+  backendEl.textContent = `${state.backend} · ${state.renderer}`;
+
+  const app = new pc.AppBase(canvas);
+  const opt = new pc.AppOptions();
+  opt.graphicsDevice = device;
+  opt.componentSystems = [pc.RenderComponentSystem, pc.CameraComponentSystem, pc.LightComponentSystem, pc.GSplatComponentSystem];
+  opt.resourceHandlers = [pc.GSplatHandler];
+  app.init(opt);
+  app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW);
+  app.setCanvasResolution(pc.RESOLUTION_AUTO);
+  window.addEventListener('resize', () => app.resizeCanvas());
+
+  const cam = new pc.Entity('camera');
+  cam.addComponent('camera', {
+    clearColor: new pc.Color(0.55, 0.74, 0.92),
+    fov: 38,
+    nearClip: 1,
+    farClip: 4000,
+  });
+  app.root.addChild(cam);
+
+  let az = parseFloat(params.get('az') ?? '-22');
+  let el = parseFloat(params.get('el') ?? '18');
+  let dist = parseFloat(params.get('dist') ?? '640');
+  const target = new pc.Vec3(0, 125, 0);
+
+  function place() {
+    const a = az * Math.PI / 180;
+    const e = el * Math.PI / 180;
+    cam.setPosition(
+      target.x + dist * Math.sin(a) * Math.cos(e),
+      target.y + dist * Math.sin(e),
+      target.z + dist * Math.cos(a) * Math.cos(e)
+    );
+    cam.lookAt(target);
+  }
+  place();
+  state.setCamera = (newAz, newEl, newDist) => {
+    az = newAz; el = newEl; if (newDist != null) dist = newDist;
+    place();
+  };
+
+  // Pre-flight check byte size cleanly
+  try {
+    const head = await fetch(spzUrl, { method: 'HEAD' });
+    if (head.ok) {
+      state.assetBytes = Number(head.headers.get('content-length') || 0);
+      if (state.assetBytes) {
+        assetEl.textContent = `Asset: ${spzUrl.split('/').pop()} (${(state.assetBytes / 1048576).toFixed(2)} MB · 500k SH3 · NGSP v4)`;
+      }
+    }
+  } catch (e) {}
+
+  const asset = new pc.Asset('diagrid-a12k', 'gsplat', { url: spzUrl });
+  app.assets.add(asset);
+
+  asset.on('progress', (rec, total) => {
+    if (total > 0) loadSub.textContent = `Downloading ${(rec / 1048576).toFixed(1)} / ${(total / 1048576).toFixed(1)} MB…`;
+  });
+
+  asset.on('error', (err) => {
+    state.errors.push(String(err));
+    failUI('Failed to load .spz asset in PlayCanvas 2.25', String(err) + ' — Note: twin-eco-diagrid.spz is raw NGSP v4 uncompressed.');
+  });
+
+  asset.ready(() => {
+    const splatEntity = new pc.Entity('diagrid-splat');
+    splatEntity.addComponent('gsplat', { asset });
+    // GLB / gsplat Y-up alignment check
+    const rx = parseFloat(params.get('rx') ?? '0');
+    splatEntity.setEulerAngles(rx, 0, 0);
+    app.root.addChild(splatEntity);
+    state.loaded = true;
+    state.ready = true;
+    if (loadEl && loadEl.parentNode) loadEl.remove();
+  });
+
+  app.assets.load(asset);
+  app.start();
+
+  // Interactive Orbit / Pan / Zoom
+  let drag = null, pinch = 0;
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  canvas.addEventListener('pointerdown', (ev) => {
+    drag = { x: ev.clientX, y: ev.clientY, pan: (ev.button === 2 || ev.shiftKey) };
+    canvas.setPointerCapture(ev.pointerId);
+  });
+  canvas.addEventListener('pointermove', (ev) => {
+    if (!drag) return;
+    const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+    drag.x = ev.clientX; drag.y = ev.clientY;
+    if (drag.pan) {
+      target.y = Math.max(-50, Math.min(350, target.y + dy * 0.45));
+    } else {
+      az -= dx * 0.35;
+      el = Math.max(-15, Math.min(82, el + dy * 0.25));
+    }
+    place();
+  });
+  canvas.addEventListener('pointerup', () => drag = null);
+  canvas.addEventListener('wheel', (ev) => {
+    ev.preventDefault();
+    dist = Math.max(80, Math.min(1400, dist * (1 + Math.sign(ev.deltaY) * 0.08)));
+    place();
+  }, { passive: false });
+  canvas.addEventListener('touchmove', (ev) => {
+    if (ev.touches.length === 2) {
+      const d = Math.hypot(ev.touches[0].clientX - ev.touches[1].clientX, ev.touches[0].clientY - ev.touches[1].clientY);
+      if (pinch) { dist = Math.max(80, Math.min(1400, dist * pinch / d)); place(); }
+      pinch = d;
+    }
+  }, { passive: true });
+  canvas.addEventListener('touchend', () => pinch = 0);
+
+  document.querySelectorAll('button[data-az]').forEach((b) => {
+    b.addEventListener('click', () => {
+      az = parseFloat(b.dataset.az);
+      el = parseFloat(b.dataset.el);
+      place();
+    });
+  });
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    az = -22; el = 18; dist = 640; target.set(0, 125, 0); place();
+  });
+
+  // Live FPS / Frame time telemetry
+  let frames = 0, lastT = performance.now(), accMs = 0;
+  app.on('frameend', () => {
+    const now = performance.now();
+    frames++;
+    const dt = now - lastT;
+    if (frames === 1) accMs = 0;
+    if (dt >= 700) {
+      state.fps = Math.round((frames * 1000) / dt);
+      state.frameMs = Number((dt / Math.max(1, frames)).toFixed(2));
+      perfEl.textContent = `${state.fps} FPS · ${state.frameMs} ms · sort=${state.sortMode} · draws=${device.drawCalls || '?'}`;
+      frames = 0;
+      lastT = now;
+    }
+  });
+} catch (err) {
+  state.errors.push(String(err));
+  failUI('Viewer initialization failed', String(err));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "environment": "Headless Chromium + ANGLE SwiftShader (SOFTWARE RENDERER, NOT REAL GPU)",
+  "gs_viewer_playcanvas_2_25": {
+    "loaded": true,
+    "loadError": null,
+    "asset": "assets/diagrid/a12k/twin-eco-diagrid.compressed.ply",
+    "format": "compressed.ply (500k SH3, 29.2 MB)",
+    "backend": "WebGL2 fallback (no WebGPU adapter in VM)"
+  },
+  "spz_raw_playcanvas_test": {
+    "loaded": false,
+    "error": "No parser found for resource: ./assets/diagrid/a12k/twin-eco-diagrid.spz"
+  },
+  "sog_export_cpu_test": {
+    "exit_code": 124,
+    "status": "TIMEOUT_45S_CPU_KMEANS"
+  },
+  "ibl_ab": {
+    "orig_mean_luma": 121.83,
+    "polyhaven_cc0_mean_luma": 120.49,
+    "mae_diff_255": 4.28,
+    "variable_changed": "skyDome/PMREM IBL texture only (same camera, mood, geometry)"
+  },
+  "stage4_angles": [
+    {
+      "label": "000_front",
+      "mean_luma": 120.35,
+      "laplacian_var": 3502.8,
+      "clip_hi_pct": 0.08,
+      "clip_lo_pct": 0.0,
+      "sha256": "71c376cf2eb546b2ad84fa5caa3a18136f2f9265f3bfe75aea0a0ebcdc4f55cb"
+    },
+    {
+      "label": "090_right",
+      "mean_luma": 117.67,
+      "laplacian_var": 3613.4,
+      "clip_hi_pct": 0.08,
+      "clip_lo_pct": 0.0,
+      "sha256": "74f85d944251542a9ec09ae0c0e7d1023de83c65a627a509a00b4a538155d6ba"
+    },
+    {
+      "label": "180_rear",
+      "mean_luma": 114.36,
+      "laplacian_var": 3315.2,
+      "clip_hi_pct": 0.08,
+      "clip_lo_pct": 0.0,
+      "sha256": "7fb897a093bbdb58ff460f02266852dca66671d4fa9f92d27a48c23930daea07"
+    },
+    {
+      "label": "270_left",
+      "mean_luma": 113.25,
+      "laplacian_var": 3469.7,
+      "clip_hi_pct": 0.08,
+      "clip_lo_pct": 0.0,
+      "sha256": "5170f278d329dab97fcddb39e762a476de2b548fca0341bfbd673a6772046ed9"
+    },
+    {
+      "label": "birdseye",
+      "mean_luma": 115.92,
+      "laplacian_var": 3471.9,
+      "clip_hi_pct": 0.08,
+      "clip_lo_pct": 0.0,
+      "sha256": "faea8f7cdfbd62191de8d3742418141afcb4fe2ce53c1aee78603cd648cd3241"
+    }
+  ],
+  "responsive_bug_found_and_fixed": "#pipeline-modal #close-pipeline was outside viewport at 640x360 -> fixed with max-h-[90vh] overflow-y-auto",
+  "stage4_contact_sheet_sha256": "49413735439e91639de4f4d1f9d20ffe218b6fff19fdde938c9b75a87976922e"
+}

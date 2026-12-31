@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "diagrid-dna-lock-v1.0",
+  "project": "Twin Diagrid Eco-Towers",
+  "targetUrl": "https://tritruongarch.github.io/twin-diagrid-eco-towers-v2.html",
+  "legalStatus": "CONCEPT ONLY — NOT FOR CONSTRUCTION · TBD [UNVERIFIED — DO NOT LOCK] · GEOLOCATION UNVERIFIED",
+  "canonicalDriveSources": [
+    {
+      "id": "1tR7PcPui9tJOCCUmjxNmwgs0nZO5eER-",
+      "name": "diagrid-full-combo-14view.zip",
+      "mimeType": "application/zip",
+      "bytes": 20007257,
+      "md5": "72d90eb2b97a324a6774bdeae71fa578",
+      "sha256": "100e96003e69cf270e06dc09f42a8974fa4e14523ce979adab85b0c76402bb0d",
+      "access": "OWNER_DOWNLOADABLE",
+      "role": "CANONICAL_VISUAL_DNA_15_VIEWS (5 EXT + 10 INT)"
+    },
+    {
+      "id": "1yQgBO_tLunI_JPqCjw4hS5dRj4IYrggp",
+      "name": "diagrid-A-12k-20261229.zip",
+      "mimeType": "application/zip",
+      "bytes": 231279777,
+      "md5": "d7bee05d815f54936e45a282941a6874",
+      "sha256": "bea59a11b109c870d7753d5de0ae0f6f2bbb8ff89e762205affd0692aaaaba00",
+      "access": "OWNER_DOWNLOADABLE",
+      "role": "REAL_GSPLAT_A12K_SYNTHETIC_GLB_RUN (500k SH3 .spz v4)"
+    },
+    {
+      "id": "1emSNHJylZRZq8yt0GaIzM3TdTLZTpG0D",
+      "name": "diagrid-orbit-1440x2560-15s.mp4",
+      "mimeType": "video/mp4",
+      "bytes": 57207498,
+      "md5": "23ba8540bdd069d1326beb2f2e535d37",
+      "sha256": "bc2ac2d6237683ff6a22dee4c809a291137f5d015c71b5463e08f287127b2029",
+      "access": "OWNER_DOWNLOADABLE",
+      "role": "ORBIT_VIDEO_1440x2560_15.000s_360f_H264 (linked externally to avoid +57MB git bloat)"
+    }
+  ],
+  "verifiedHeroMatch": {
+    "embeddedHeroInV2Html": {
+      "size": [
+        1080,
+        1920
+      ],
+      "bytes": 572152,
+      "sha256": "359471d455d6ef3a8f14016c2453516c80f33f94b2d3953f61066ec3e355efb2"
+    },
+    "driveExtFrontHero": {
+      "file": "EXT-front-hero.jpg",
+      "size": [
+        1242,
+        2208
+      ],
+      "bytes": 1229591,
+      "sha256": "8eedba89259f59c8701028291155e0056b200f6ed981a7f682aaa7f66ec225fb3"
+    },
+    "resized256Mae": 0.77,
+    "verdict": "SAME_LOCKED_HERO"
+  },
+  "quarantinedAndRejectedSources": [
+    {
+      "source": "tritruongarch/diagrid-twin-towers-3dgs/diagrid-twin-towers-3dgs.ply & .splat",
+      "bytes": 36720416,
+      "sha256": "92883a757e18e2eca678710e52655bff3246d7298c80b6909df921af3f0c851f",
+      "reason": "REJECTED_DNA_MISMATCH — visual ortho projection proved flat-topped rectangular H-towers + box podium + SH0 only + +-73M floaters; does NOT match oval domed diagrid hero DNA."
+    },
+    {
+      "source": "verdant-twin-towers-3dgs (assets/536k, rev-p06b, rev-p06c, rev-p06-v4b-hybrid-800k)",
+      "reason": "SEPARATE_PROJECT — Verdant Twin Eco Towers (curved balconies + glass sail crown), NEVER mix into Diagrid Eco Towers."
+    }
+  ],
+  "lockedDnaElements": {
+    "massing_OBS": "Two asymmetric oval/aerodynamic towers: taller left (100% H) and shorter right (~75% H) from front hero; flips 180 deg in rear view.",
+    "height_ratio_DER_vs_OBS": {
+      "hero_label": "1.32:1",
+      "elevation_label": "100%:75% (= 1.333:1, delta ~1.0%)",
+      "status": "DER — exact meter heights (248/188m in QA-A-DIAGRID.md) remain CONCEPT_DERIVED_UNVERIFIED_DO_NOT_LOCK"
+    },
+    "exoskeleton_OBS": "Dense crisp white triangulated diagrid lattice continuously wrapping podium base to rounded dome crown (NO sail fins, NO flat roof).",
+    "skybridge_OBS": "EXACTLY ONE parabolic arched glazed skybridge with lush green roof connecting both towers (~25-30% H; +64-76m DER).",
+    "podium_OBS": "Sweeping organic curved multi-tier green ribbon podium (6-8 stepped planted terraces wrapping both tower bases).",
+    "greenery_OBS": "Lush multi-tone tropical planting on podium terraces, skybridge roof, and sky-garden pockets inside double-skin shell.",
+    "materials_palette_OBS": {
+      "diagrid": "Matte/satin white structural steel/cladding (#f6f9fc)",
+      "glazing": "Low-E cool blue-teal reflective curtain wall with warm interior glow (#3b6a8a / #ffbe76)",
+      "greenery": "Deep to sunlit tropical greens (#224b19 / #417a2c / #5c9438)",
+      "interior_combo": "Warm travertine, sculpted pale curved timber/plaster soffits, warm recessed linear LEDs"
+    },
+    "context_lighting_OBS": "Dense tropical city fabric + curved elevated ring highway + clear blue daylight sky with soft scattered clouds; PolyHaven CC0 HDRI kloofendal_48d_partly_cloudy_puresky.",
+    "camera_orbit_OBS": "Primary hero slightly off-axis frontal 3/4 (-0.24 rad az, el ~16 deg); rear 180 deg reversal; birdseye elevated oblique."
+  },
+  "verifiedFactsVsAssumptions": {
+    "verified_OBS": [
+      "15 combo views (5 EXT + 10 INT) extracted & hashed",
+      "Embedded v2 hero == EXT-front-hero.jpg (MAE 0.77/255)",
+      "A12k .spz = 500k gaussians, SH3, raw NGSP v4, 9,272,457 B",
+      "Orbit MP4 = 1440x2560, 15.000s, 360 frames, avc1",
+      "Companion 540k PLY rejected by visual pixel inspection"
+    ],
+    "derived_or_unverified_TBD": [
+      "248m / 188m absolute meter dimensions",
+      "Structural slab thicknesses & diagrid member sections",
+      "Floor count / F1.x occupancy / QCVN 06/10/07/01:2026 compliance",
+      "Geolocation / VN-2000 coordinates",
+      "Photoreal multi-view 3DGS dataset (A12k used flat-shaded synthetic GLB renders)"
+    ]
+  },
+  "measurableQcGates": {
+    "G0_dna_ratio": "Tall/short silhouette ratio within 1.32 +/- 0.05 (1.27..1.37)",
+    "G1_diagrid_continuity": "Unbroken triangulated white exoskeleton from podium to dome crown on 0/90/180/270 deg",
+    "G2_skybridge_count": "Exactly 1 arched green-roofed skybridge at 22-35% H",
+    "G3_podium_tiers": "6-8 curved green ribbon tiers visible around base",
+    "G4_floaters_holes": "Zero major background/sky floaters or missing dome/facade holes",
+    "G5_photoreal_context": "Real clouds + real city context + FG PSNR >= 32.5 dB (A12k FG=28.29 -> FAIL)"
+  },
+  "comboViewsCount": 15,
+  "comboViewsManifest": "assets/diagrid/combo/combo_manifest.json",
+  "iblProvenance": "assets/diagrid/ibl/POLYHAVEN_PROVENANCE.json"
+}

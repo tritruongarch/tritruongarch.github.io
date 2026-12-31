@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "diagrid-stage2-train-ibl-v1.0",
+  "awsLowAuto": {
+    "status": "BLOCKED_NO_CREDENTIALS_OR_CLI",
+    "checkedEnvVars": ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN", "AWS_PROFILE", "AWS_REGION", "AWS_DEFAULT_REGION"],
+    "awsCredentialsFile": "MISSING (~/.aws/credentials)",
+    "awsCli": "MISSING",
+    "costIncurredUsd": 0.0,
+    "secretsExposed": false,
+    "retrainRecipe": "diagrid-3dgs-pipeline/stage2_train_ibl/run_retrain_aws_low_or_colab.sh"
+  },
+  "realTrainRun_A12k": {
+    "sourceArchive": "diagrid-A-12k-20261229.zip (Drive ID 1yQgBO_tLunI_JPqCjw4hS5dRj4IYrggp)",
+    "framework": "gsplat (MCMCStrategy, cap=500000, init=350000)",
+    "seed": 6,
+    "steps": 12000,
+    "shDegree": 3,
+    "trainResolution": "1024x1024 (resized from 180-view 1280x1280 synthetic GLB dataset)",
+    "heldoutViews": 20,
+    "heldoutRule": "i % 9 == 8",
+    "trainSeconds": 1232.7,
+    "psnrMeanDb": 30.694,
+    "psnrMinDb": 29.366,
+    "heldoutPsnrMeanDb": 30.618,
+    "heldoutPsnrMinDb": 29.366,
+    "ssimMean": 0.9646,
+    "ssimMin": 0.9536,
+    "heldoutSsimMean": 0.9622,
+    "fgPsnrMeanDb": 28.287,
+    "fgPsnrMinDb": 26.108,
+    "heldoutFgPsnrMeanDb": 28.204,
+    "gateHeliumAG1": "PASS (PSNR>=28, SSIM>=0.90)",
+    "gateNeonLowV3": "FAIL (false — requires PSNR>=34, min>=31.5, FG>=32.5, SSIM>=0.94)",
+    "visualAudit": "SYNTHETIC_GLB_BASE — clean twin oval diagrid geometry & skybridge, but flat sky/cone trees/box city (NOT photoreal)"
+  },
+  "brushVsGsplat": {
+    "brushStatus": "NOT_RUN_BINARY_MISSING_AND_NO_GPU",
+    "gsplatStatus": "REAL_A12K_COMPLETE"
+  },
+  "iblPolyHaven": {
+    "assetId": "kloofendal_48d_partly_cloudy_puresky",
+    "license": "CC0 1.0 Universal",
+    "hdr1kBytes": 1435119,
+    "hdr1kMd5Verified": "c69498687e876bf68d2a8b8a62234eb9",
+    "hdr1kSha256": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798",
+    "webSky2kBytes": 137700,
+    "webSky2kSha256": "0082b26ac03ae07bf0d26d087b0c373a937e8d4e441ca5ee0b280362b71b67ae",
+    "cmgenStatus": "NOT_RUN_CMGEN_BINARY_MISSING_IN_VM",
+    "webgl2PmremApplied": true
+  },
+  "abIsolatedMatrix": [
+    {
+      "experiment": "Prune threshold (A12k real)",
+      "controlled": true,
+      "sameDatasetCameraSeed": true,
+      "variable": "prune_filter",
+      "A": "none (500,000 gaussians) -> heldout PSNR 30.618 dB, SSIM 0.9622",
+      "B": "gentle_d60_o005 (411,405) -> heldout PSNR 16.663 dB, SSIM 0.9261",
+      "C": "gentle_d40_o01 (410,495) -> heldout PSNR 16.119 dB, SSIM 0.9220",
+      "winner": "A (none) — gentle pruning collapsed PSNR by -13.95 dB"
+    },
+    {
+      "experiment": "Brush vs gsplat",
+      "controlled": false,
+      "variable": "trainer",
+      "A": "gsplat A12k (30.694 dB / 0.9646)",
+      "B": "Brush (NOT RUN — binary missing, no CUDA GPU)",
+      "winner": "PENDING_GPU"
+    },
+    {
+      "experiment": "SH3 vs SH0 baseline",
+      "controlled": false,
+      "variable": "sh_degree",
+      "A": "A12k SH3 (500k, 180 views, oval diagrid) -> 30.694 dB / 0.9646",
+      "B": "Companion repo SH0 (540k, 72 views, REJECTED H-tower DNA!) -> 29.38 dB / 0.9607",
+      "winner": "NOT_CONTROLLED_AB — different dataset/DNA; cannot isolate SH3 delta until retrained on same transforms.json"
+    },
+    {
+      "experiment": "WebGL2 PMREM IBL (v2 live)",
+      "controlled": true,
+      "variable": "skyDome/PMREM IBL texture only",
+      "A": "Original embedded sky dome IBL",
+      "B": "PolyHaven CC0 kloofendal_48d_partly_cloudy_puresky_2k.jpg",
+      "winner": "Measured in stage3_export_web/playwright_smoke_report.json (ibl_ab)"
+    }
+  ]
+}

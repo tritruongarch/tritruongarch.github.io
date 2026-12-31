@@ -1,0 +1,21 @@
+{
+  "asset_id": "kloofendal_48d_partly_cloudy_puresky",
+  "source": "PolyHaven (https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)",
+  "license": "CC0 1.0 Universal (Public Domain)",
+  "hdr_1k": {
+    "file": "kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+    "bytes": 1435119,
+    "md5": "c69498687e876bf68d2a8b8a62234eb9",
+    "md5_verified_vs_api": true,
+    "sha256": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798"
+  },
+  "sky_2k_web": {
+    "file": "kloofendal_48d_partly_cloudy_puresky_2k.jpg",
+    "derived_from_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy_puresky.jpg",
+    "bytes": 137700,
+    "sha256": "0082b26ac03ae07bf0d26d087b0c373a937e8d4e441ca5ee0b280362b71b67ae"
+  },
+  "cmgen_status": "NOT_RUN_CMGEN_BINARY_MISSING_IN_VM",
+  "cmgen_recipe": "cmgen --format=ktx --deploy=ibl_out --size=256 --extract-blur=0.05 assets/diagrid/ibl/kloofendal_48d_partly_cloudy_puresky_1k.hdr"
+}

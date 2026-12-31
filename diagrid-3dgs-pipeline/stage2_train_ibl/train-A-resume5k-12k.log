@@ -1,0 +1,66 @@
+
+added 8 packages in 9s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   webgpu@0.6.2 (postinstall: node build/postinstall.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=webgpu` to allow these scripts once, or `npm config set allow-scripts=webgpu --location=user` to allow them for all global installs.
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+[   16.2s] torch 2.14.1+cu130 Tesla T4
+[   16.3s] GLB tris 62824
+[   64.1s] imgs (180, 1024, 1024, 3)
+[   64.2s] sky median [0.5568627715110779, 0.7450980544090271, 0.9254902005195618]
+[   64.3s] RESUMED /content/ckpt-5000.npz gaussians 500000 start_step 5000
+[   69.8s] MCMC cap 500000 steps 12000
+[   69.8s] HELDOUT 20 [8, 17, 26, 35, 44, 53, 62, 71, 80, 89, 98, 107, 116, 125, 134, 143, 152, 161, 170, 179]
+/content/A/train_diag.py:157: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  log(f"step {step} loss {float(loss):.5f} gaussians {len(params['means'])}")
+[  821.3s] step 5000 loss 0.02184 gaussians 500000
+[  846.0s] step 5500 loss 0.02947 gaussians 500000
+[  871.2s] step 6000 loss 0.01869 gaussians 500000
+[  896.8s] step 6500 loss 0.02709 gaussians 500000
+[  922.9s] step 7000 loss 0.02208 gaussians 500000
+[  949.1s] step 7500 loss 0.02024 gaussians 500000
+[  974.9s] step 8000 loss 0.02538 gaussians 500000
+[ 1001.0s] step 8500 loss 0.01947 gaussians 500000
+[ 1027.1s] step 9000 loss 0.02522 gaussians 500000
+[ 1053.1s] step 9500 loss 0.02291 gaussians 500000
+[ 1079.3s] CKPT saved step 10000
+[ 1079.4s] step 10000 loss 0.01951 gaussians 500000
+[ 1105.5s] step 10500 loss 0.01840 gaussians 500000
+[ 1131.5s] step 11000 loss 0.01714 gaussians 500000
+[ 1157.6s] step 11500 loss 0.02116 gaussians 500000
+[ 1183.6s] step 11999 loss 0.01870 gaussians 500000
+[ 1217.8s] prune cand none {'keep': 500000, 'psnr_probe': 30.618, 'ssim_probe': 0.9622}
+[ 1218.3s] prune cand gentle_d60_o005 {'keep': 411405, 'psnr_probe': 16.663, 'ssim_probe': 0.9261}
+[ 1218.7s] prune cand gentle_d40_o01 {'keep': 410495, 'psnr_probe': 16.119, 'ssim_probe': 0.922}
+[ 1218.7s] prune chosen none: total 500000 keep 500000
+[ 1222.8s] PSNR 30.694 29.366 FG 28.287 SSIM 0.9646 0.9536 GATE False
+[ 1229.3s] convert twin-eco-diagrid.compressed.ply 0 splat-transform v3.13.1 (6a750f9)
+▸ [2/2] Output /content/A/twin-eco-diagrid.compressed.ply
+  · 500K gaussians · 3 SH bands
+  ▸ Writing
+    · twin-eco-diagrid.compressed.ply (29.2MB)
+done in 5.536s  [peak cpu=2.24GB]
+
+[ 1232.3s] convert twin-eco-diagrid.spz 0 splat-transform v3.13.1 (6a750f9)
+▸ [2/2] Output /content/A/twin-eco-diagrid.spz
+  · 500K gaussians · 3 SH bands
+  ▸ Writing
+    · twin-eco-diagrid.spz (8.8MB)
+done in 2.692s  [peak cpu=2.24GB]
+
+[ 1232.5s] convert twin-eco-diagrid-mobile.compressed.ply 1 splat-transform v3.13.1 (6a750f9)
+✗ --decimate must be the final action and the output must be .ply (got .compressed-ply). Write a decimated PLY first, then convert in a second invocation.
+✗ failed in 0.006s  [peak cpu=2.24GB]
+
+[ 1232.7s] convert twin-eco-diagrid-mobile.spz 1 splat-transform v3.13.1 (6a750f9)
+✗ --decimate must be the final action and the output must be .ply (got .spz). Write a decimated PLY first, then convert in a second invocation.
+✗ failed in 0.004s  [peak cpu=2.24GB]
+
+[ 1232.7s] QA {"steps": 12000, "cap": 500000, "init": 350000, "sh_degree": 3, "bg": [0.55, 0.74, 0.92], "sky_median": [0.5569, 0.7451, 0.9255], "gaussians_before_prune": 500000, "gaussians_after_prune": 500000, "prune_chosen": "none", "prune_candidates": {"none": {"keep": 500000, "psnr_probe": 30.618, "ssim_probe": 0.9622}, "gentle_d60_o005": {"keep": 411405, "psnr_probe": 16.663, "ssim_probe": 0.9261}, "gentle_d40_o01": {"keep": 410495, "psnr_probe": 16.119, "ssim_probe": 0.922}}, "heldout_views": [8, 17, 26, 35, 44, 53, 62, 71, 80, 89, 98, 107, 116, 125, 134, 143, 152, 161, 170, 179], "heldout_psnr_mean_db": 30.618, "heldout_psnr_min_db": 29.366, "heldout_ssim_mean": 0.9622, "heldout_fg_psnr_mean_db": 28.204, "psnr_mean_db": 30.694, "psnr_min_db": 29.366, "ssim_mean": 0.9646, "ssim_min": 0.9536, "psnr_fg_mean_db": 28.287, "psnr_fg_min_db": 26.108, "gate_neonlow_v3": false, "twin-eco-diagrid.compressed.ply_bytes": 30642481, "twin-eco-diagrid.spz_bytes": 9272457, "twin-eco-diagrid-mobile.compressed.ply_bytes": null, "twin-eco-diagrid-mobile.spz_bytes": null, "mobile_decimate_pct": 60, "train_seconds": 1232.7}
+DONE_DIAGRID

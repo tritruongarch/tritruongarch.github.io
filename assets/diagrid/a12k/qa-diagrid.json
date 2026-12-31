@@ -1,0 +1,75 @@
+{
+  "steps": 12000,
+  "cap": 500000,
+  "init": 350000,
+  "sh_degree": 3,
+  "bg": [
+    0.55,
+    0.74,
+    0.92
+  ],
+  "sky_median": [
+    0.5569,
+    0.7451,
+    0.9255
+  ],
+  "gaussians_before_prune": 500000,
+  "gaussians_after_prune": 500000,
+  "prune_chosen": "none",
+  "prune_candidates": {
+    "none": {
+      "keep": 500000,
+      "psnr_probe": 30.618,
+      "ssim_probe": 0.9622
+    },
+    "gentle_d60_o005": {
+      "keep": 411405,
+      "psnr_probe": 16.663,
+      "ssim_probe": 0.9261
+    },
+    "gentle_d40_o01": {
+      "keep": 410495,
+      "psnr_probe": 16.119,
+      "ssim_probe": 0.922
+    }
+  },
+  "heldout_views": [
+    8,
+    17,
+    26,
+    35,
+    44,
+    53,
+    62,
+    71,
+    80,
+    89,
+    98,
+    107,
+    116,
+    125,
+    134,
+    143,
+    152,
+    161,
+    170,
+    179
+  ],
+  "heldout_psnr_mean_db": 30.618,
+  "heldout_psnr_min_db": 29.366,
+  "heldout_ssim_mean": 0.9622,
+  "heldout_fg_psnr_mean_db": 28.204,
+  "psnr_mean_db": 30.694,
+  "psnr_min_db": 29.366,
+  "ssim_mean": 0.9646,
+  "ssim_min": 0.9536,
+  "psnr_fg_mean_db": 28.287,
+  "psnr_fg_min_db": 26.108,
+  "gate_neonlow_v3": false,
+  "twin-eco-diagrid.compressed.ply_bytes": 30642481,
+  "twin-eco-diagrid.spz_bytes": 9272457,
+  "twin-eco-diagrid-mobile.compressed.ply_bytes": null,
+  "twin-eco-diagrid-mobile.spz_bytes": null,
+  "mobile_decimate_pct": 60,
+  "train_seconds": 1232.7
+}
