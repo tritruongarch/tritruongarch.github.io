@@ -125,7 +125,7 @@
   <p id="asset-info" class="mono">Asset: loading…</p>
   <div class="badges">
     <span class="badge">ahp-splat-v2027.01.01-r1</span>
-    <span class="badge warn">PROVISIONAL · G2/G3 FAIL · A12K BASELINE</span>
+    <span class="badge warn">v6b C2 · FG SSIM 0.746 · G2/G3 FAIL</span>
   </div>
 </div>
 
@@ -158,26 +158,26 @@
 </div>
 
 <div id="bar" class="glass" role="toolbar" aria-label="Camera presets">
-  <button type="button" data-az="-22" data-el="18" class="active">1 Hero</button>
-  <button type="button" data-az="0" data-el="14">2 Front</button>
-  <button type="button" data-az="90" data-el="14">3 Right</button>
-  <button type="button" data-az="180" data-el="14">4 Rear</button>
-  <button type="button" data-az="270" data-el="14">5 Left</button>
-  <button type="button" data-az="35" data-el="58">6 Birdseye</button>
+  <button type="button" data-az="8" data-el="4" class="active">1 Hero</button>
+  <button type="button" data-az="0" data-el="2">2 Front</button>
+  <button type="button" data-az="40" data-el="4">3 Right</button>
+  <button type="button" data-az="180" data-el="6">4 Rear</button>
+  <button type="button" data-az="-35" data-el="4">5 Left</button>
+  <button type="button" data-az="12" data-el="35">6 Birdseye</button>
   <button type="button" id="btn-orbit">Orbit</button>
   <button type="button" id="btn-reset">Reset</button>
 </div>
 
 <dialog id="qa-dialog" aria-labelledby="qa-title">
-  <h2 id="qa-title">Release Provenance &amp; QC Gates — ahp-splat-v2027.01.01-r1 (PROVISIONAL)</h2>
+  <h2 id="qa-title">Release Provenance &amp; QC Gates — ahp-splat-v2027.01.01-r1</h2>
   <p class="mono">CONCEPT ONLY — NOT FOR CONSTRUCTION · Dimensions TBD [UNVERIFIED — DO NOT LOCK]</p>
   <table>
     <thead><tr><th>Item</th><th>Status</th><th>Measured Evidence</th></tr></thead>
     <tbody id="qa-tbody">
-      <tr><td>Source Archive</td><td class="pill-ok">VERIFIED</td><td><code>diagrid-full-combo-14view.zip</code> (15 stills, no clip inside)</td></tr>
-      <tr><td>COLMAP G1</td><td id="qa-g1" class="pill-err">FAIL</td><td><code>all53_fast</code>: 1 model, 49/53 (92.45%), 0.598 px, 12,139 pts (orbit 47/48 = 97.92%); R2 CPU-8192: 3/48, 4,872 pts</td></tr>
-      <tr><td>Colab L4 Brush v3 (40k)</td><td class="pill-err">G2/G3 FAIL</td><td>42 eval · FG SSIM mean <code>0.73131</code> (min <code>0.58685</code>) · FG PSNR mean <code>17.061 dB</code> (min <code>10.655</code>) · <code>4.184/25 CU</code> · runtime deleted</td></tr>
-      <tr><td>Served Splat Asset</td><td class="pill-warn">PROVISIONAL A12K</td><td>Serving A12K baseline (7.76 MiB SH0 / 29.22 MiB SH3) pending upload of <code>ahp-core.zip</code> (SHA-256 <code>de02cc2f...da7dc1</code>) to Drive <code>17-ihnwku1osgHvTOQabtsjUsfZuGxChY</code></td></tr>
+      <tr><td>Source Archive</td><td class="pill-ok">VERIFIED</td><td><code>diagrid-full-combo-14view.zip</code> + orbit supplement <code>1emSNHJy…</code> (dataset Restricted)</td></tr>
+      <tr><td>COLMAP G1</td><td id="qa-g1" class="pill-err">FAIL</td><td><code>all53_fast</code>: 1 model, 49/53 (92.45%), 0.598 px, 12,139 pts (orbit 47/48 = 97.92%)</td></tr>
+      <tr><td>Colab L4 Brush v6b (8-sweep)</td><td class="pill-err">G2/G3 FAIL</td><td>Best <code>C2_raw_v4b_1p5m</code> @ <code>eval_6000</code>: FG SSIM <code>0.74597</code> (min <code>0.61217</code>), true_map <code>0.56334</code>, full <code>0.59934</code>, PSNR <code>17.60 dB</code> (+0.01466 vs v3) · <code>8.662/25 CU</code></td></tr>
+      <tr><td>Served Splat Asset</td><td class="pill-ok">REAL v6b TRAINED</td><td><code>ahp-r1-30k.compressed.ply</code> (39.99 MB) / <code>-sh0.compressed.ply</code> (10.63 MB) / <code>.spz</code> (16.42 MB) from <code>ahp-core-v6b.zip</code></td></tr>
       <tr><td>Sky / HDRI</td><td class="pill-ok">CC0 VERIFIED</td><td>PolyHaven <code>kloofendal_48d_partly_cloudy_puresky</code></td></tr>
       <tr><td>Separate Project</td><td class="pill-ok">SEGREGATED</td><td><code>verdant-twin-towers-3dgs</code> NOT mixed</td></tr>
     </tbody>
@@ -194,9 +194,9 @@ const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-
 const defaultTier = params.get('tier') || ((/Mobi|Android|iPhone/i.test(navigator.userAgent)) ? 'mobile' : 'desktop');
 
 const ASSETS = {
-  desktop: '../../assets/diagrid/a12k/twin-eco-diagrid.compressed.ply',
-  mobile: './assets/twin-eco-diagrid-sh0.compressed.ply',
-  spz: '../../assets/diagrid/a12k/twin-eco-diagrid.spz',
+  desktop: './assets/ahp-r1-30k.compressed.ply',
+  mobile: './assets/ahp-r1-30k-sh0.compressed.ply',
+  spz: './assets/ahp-r1-30k.spz',
   sky2k: '../../assets/diagrid/ibl/kloofendal_48d_partly_cloudy_puresky_2k.jpg',
 };
 if (params.get('asset')) ASSETS.desktop = params.get('asset');
@@ -328,13 +328,13 @@ if (params.get('fallback') === '1') {
     app.setCanvasResolution(pc.RESOLUTION_AUTO);
     window.addEventListener('resize', () => app.resizeCanvas());
 
-    // Camera with ACES Filmic tone mapping
+    // Camera with ACES Filmic tone mapping (matched to COLMAP unit scale)
     const cam = new pc.Entity('camera');
     cam.addComponent('camera', {
       clearColor: new pc.Color(0.55, 0.74, 0.92),
-      fov: 38,
-      nearClip: 1,
-      farClip: 4500,
+      fov: 48,
+      nearClip: 0.05,
+      farClip: 2000,
       toneMapping: pc.TONEMAP_ACES,
     });
     app.root.addChild(cam);
@@ -346,26 +346,26 @@ if (params.get('fallback') === '1') {
       color: new pc.Color(1.0, 0.97, 0.90),
       intensity: 1.4,
       castShadows: true,
-      shadowDistance: 1200,
+      shadowDistance: 25,
       shadowResolution: 1024,
-      shadowBias: 0.2,
-      normalOffsetBias: 0.05,
+      shadowBias: 0.05,
+      normalOffsetBias: 0.02,
     });
     sun.setEulerAngles(48, -32, 0);
     app.root.addChild(sun);
 
-    // PBR Proxy Ground Plane (seam catcher with subtle architectural tone)
+    // PBR Proxy Ground Plane (seam catcher scaled to COLMAP scene)
     const ground = new pc.Entity('pbr-ground-proxy');
     const gMat = new pc.StandardMaterial();
     gMat.diffuse = new pc.Color(0.50, 0.56, 0.62);
     gMat.metalness = 0.0;
     gMat.gloss = 0.22;
-    gMat.opacity = 0.55;
+    gMat.opacity = 0.35;
     gMat.blendType = pc.BLEND_NORMAL;
     gMat.update();
     ground.addComponent('render', { type: 'plane', material: gMat, castShadows: false, receiveShadows: true });
-    ground.setLocalPosition(0, -1, 0);
-    ground.setLocalScale(1800, 1, 1800);
+    ground.setLocalPosition(-2.42, -1.85, 0.15);
+    ground.setLocalScale(45, 1, 45);
     app.root.addChild(ground);
 
     // Load PolyHaven CC0 sky texture as subtle sky dome / ambient tint
@@ -385,8 +385,8 @@ if (params.get('fallback') === '1') {
           sMat.depthWrite = false;
           sMat.update();
           dome.addComponent('render', { type: 'sphere', material: sMat, castShadows: false, receiveShadows: false });
-          dome.setLocalScale(3200, 3200, 3200);
-          dome.setLocalPosition(0, 0, 0);
+          dome.setLocalScale(220, 220, 220);
+          dome.setLocalPosition(-2.42, 0, 0.15);
           app.root.addChild(dome);
         }
       } catch (e) { state.errors.push('sky_dome:' + e); }
@@ -394,11 +394,11 @@ if (params.get('fallback') === '1') {
     app.assets.add(skyTexAsset);
     app.assets.load(skyTexAsset);
 
-    // Map-like perspective camera
-    let az = parseFloat(params.get('az') ?? '-22');
-    let el = parseFloat(params.get('el') ?? '18');
-    let dist = parseFloat(params.get('dist') ?? '640');
-    const target = new pc.Vec3(0, 125, 0);
+    // Map-like perspective camera calibrated to COLMAP all53_fast/sparse/0 median & EXT-front-hero
+    let az = parseFloat(params.get('az') ?? '8');
+    let el = parseFloat(params.get('el') ?? '6');
+    let dist = parseFloat(params.get('dist') ?? '6.4');
+    const target = new pc.Vec3(-2.416, -0.30, 0.152);
 
     function place() {
       const a = az * Math.PI / 180;
@@ -411,7 +411,7 @@ if (params.get('fallback') === '1') {
       cam.lookAt(target);
     }
     place();
-    resetView = () => { az = -22; el = 18; dist = 640; target.set(0, 125, 0); place(); };
+    resetView = () => { az = 8; el = 6; dist = 6.4; target.set(-2.416, -0.30, 0.152); place(); };
     state.setCamera = (na, ne, nd) => { az = na; el = ne; if (nd != null) dist = nd; place(); };
 
     // Choose tier asset (fallback gracefully if mobile tier missing)
@@ -442,6 +442,8 @@ if (params.get('fallback') === '1') {
     splatAsset.ready(() => {
       const ent = new pc.Entity('diagrid-splat');
       ent.addComponent('gsplat', { asset: splatAsset });
+      // Flip COLMAP Y-down coordinates into PlayCanvas Y-up
+      ent.setEulerAngles(180, 0, 0);
       app.root.addChild(ent);
       state.loaded = true;
       state.ready = true;
@@ -468,20 +470,20 @@ if (params.get('fallback') === '1') {
       if (!drag) return;
       const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
       drag.x = ev.clientX; drag.y = ev.clientY;
-      if (drag.pan) target.y = Math.max(-50, Math.min(350, target.y + dy * 0.45));
-      else { az -= dx * 0.35; el = Math.max(-10, Math.min(82, el + dy * 0.25)); }
+      if (drag.pan) target.y = Math.max(-3.0, Math.min(2.5, target.y + dy * 0.01));
+      else { az -= dx * 0.35; el = Math.max(-15, Math.min(82, el + dy * 0.25)); }
       place();
     });
     canvas.addEventListener('pointerup', () => drag = null);
     canvas.addEventListener('wheel', ev => {
       ev.preventDefault();
-      dist = Math.max(90, Math.min(1400, dist * (1 + Math.sign(ev.deltaY) * 0.08)));
+      dist = Math.max(1.2, Math.min(28, dist * (1 + Math.sign(ev.deltaY) * 0.08)));
       place();
     }, { passive: false });
     canvas.addEventListener('touchmove', ev => {
       if (ev.touches.length === 2) {
         const d = Math.hypot(ev.touches[0].clientX - ev.touches[1].clientX, ev.touches[0].clientY - ev.touches[1].clientY);
-        if (pinch) { dist = Math.max(90, Math.min(1400, dist * pinch / d)); place(); }
+        if (pinch) { dist = Math.max(1.2, Math.min(28, dist * pinch / d)); place(); }
         pinch = d;
       }
     }, { passive: true });

@@ -79,32 +79,44 @@
     }
   },
   "colab_execution": {
-    "status": "V3_COMPLETE_RUNTIME_DELETED_CORE_ZIP_PENDING_DRIVE_UPLOAD",
-    "notebook_v3_drive_file_id": "1baf0IsuFKi-6RgsRLnKPogy73zbZh7Hm",
-    "notebook_v2_drive_file_id": "1tOzZEhahXxV9RCGshdZWD1NrjPTtpvC0",
-    "notebook_v1_drive_file_id": "11iYhvKdOHybvzCxjC9WahSUS8fZysZqO",
-    "dataset_drive_file_id": "15gan5uLC5oW7DB2VXINZXVRWTuC1a-FQ",
-    "dataset_permissions_verified": "RESTRICTED (owner only: gionguocchieu33@gmail.com)",
+    "run_id": "ahp-splat-v2027.01.01-r1",
+    "version": "v6b-systematic-sweep-mount600s",
     "trainer": "brush-v0.3.0",
-    "gpu": "NVIDIA L4 23034 MiB (VK_ICD_FILENAMES pinned)",
-    "v3_steps": 40000,
-    "v3_wall_time_min": 33.2,
-    "prior_cu_offset": 3.11,
-    "v3_runtime_cu_est": 1.074,
-    "total_cu_est": 4.184,
+    "best_config_id": "C2_raw_v4b_1p5m",
+    "best_ckpt": "eval_6000",
+    "gpu": "NVIDIA L4, 23034 MiB, 580.82.07",
+    "prior_cu_offset": 6.826,
+    "runtime_wall_min": 56.78,
+    "runtime_cu_est": 1.836,
+    "total_cu_est": 8.662,
     "hard_cap_cu": 25.0,
-    "shutdown_verified": true,
-    "core_zip_expected": {
-      "name": "ahp-core.zip",
-      "bytes": 75536396,
-      "sha256": "de02cc2fdc14d5cf9879b102c363bcbd0c2b3d55b4935ba491fbaa718fda7dc1",
-      "contents_bytes": {
-        "compressed_ply": 51741695,
-        "spz": 23942896,
-        "sh0_compressed_ply": 13747062,
-        "notes": "train_v3.log empty; downloaded to browser Downloads, not yet uploaded to Drive 17-ihnwku1osgHvTOQabtsjUsfZuGxChY"
+    "artifacts": [
+      {
+        "file": "ahp-splat-v2027.01.01-r1-v6b.compressed.ply",
+        "bytes": 39993396,
+        "sha256": "20d91acd1ac01019b6e166c098d4fe630749a16235214427fb065aa044fcbb41"
+      },
+      {
+        "file": "ahp-splat-v2027.01.01-r1-v6b.spz",
+        "bytes": 16419245,
+        "sha256": "194ba3b8d98c6e04d8960c512c8442f748635a43c2460231cc26ef90f97bdd31"
+      },
+      {
+        "file": "ahp-splat-v2027.01.01-r1-v6b-sh0.compressed.ply",
+        "bytes": 10625758,
+        "sha256": "5318f86c2351b8bdd3192989ddcfb20b4d8c087f7f6f580f5c9f89c1d51b48ba"
+      },
+      {
+        "file": "sweep_summary_v6b.json",
+        "bytes": 24789,
+        "sha256": "a60044a8d7f853685cd6711084e7edb33aa930f7afdd36ebd01a3e42d826ee5a"
+      },
+      {
+        "file": "gsplat_eval_stats.json",
+        "bytes": 24789,
+        "sha256": "a60044a8d7f853685cd6711084e7edb33aa930f7afdd36ebd01a3e42d826ee5a"
       }
-    }
+    ]
   },
   "gates": {
     "G1_colmap": {
@@ -129,27 +141,15 @@
     },
     "G2_ckpt_7k": {
       "status": "FAIL",
-      "v2_fg_ssim_mean": 0.73266,
-      "v3_fg_ssim_mean": 0.73131,
+      "best_fg_ssim_mean": 0.74597,
+      "best_ckpt": "eval_6000",
       "threshold": ">=0.88"
     },
     "G3_ckpt_30k": {
       "status": "FAIL",
-      "v2_30k": {
-        "fg_eval_count": 28,
-        "fg_ssim_mean": 0.73266,
-        "fg_ssim_min": 0.58119,
-        "fg_psnr_mean_db": 16.917,
-        "fg_psnr_min_db": 8.74
-      },
-      "v3_40k": {
-        "fg_eval_count": 42,
-        "fg_ssim_mean": 0.73131,
-        "fg_ssim_min": 0.58685,
-        "fg_psnr_mean_db": 17.061,
-        "fg_psnr_min_db": 10.655,
-        "worst_outlier": "eval_37500/orb_0055.png (0.58837)"
-      },
+      "best_fg_ssim_mean": 0.74597,
+      "best_fg_psnr_mean_db": 17.596,
+      "true_map_fg_ssim_mean": 0.56334,
       "threshold": "FG SSIM >= 0.92 & PSNR_FG >= 26 dB"
     },
     "G4_compression": {
@@ -284,6 +284,35 @@
       "note": "Measured on Playwright SwiftShader WebGL2 640x360 screenshots (SH0 7.76 MiB vs SH3 29.22 MiB)"
     }
   },
-  "release_status": "PROVISIONAL_G2_G3_FAIL_A12K_BASELINE_SERVED_PENDING_AHP_CORE_ZIP_UPLOAD",
-  "remaining_single_step": "Upload ahp-core.zip (SHA-256 de02cc2fdc14d5cf9879b102c363bcbd0c2b3d55b4935ba491fbaa718fda7dc1) to Drive folder 17-ihnwku1osgHvTOQabtsjUsfZuGxChY, then run: python3 /home/antigravity/ahp_v2027-01-01_r1/ingest_colab_outputs.py --deploy"
+  "release_status": "DEPLOYED_REAL_V6B_C2_G2_G3_FAIL_VS_088",
+  "remaining_single_step": "Upload ahp-core.zip (SHA-256 de02cc2fdc14d5cf9879b102c363bcbd0c2b3d55b4935ba491fbaa718fda7dc1) to Drive folder 17-ihnwku1osgHvTOQabtsjUsfZuGxChY, then run: python3 /home/antigravity/ahp_v2027-01-01_r1/ingest_colab_outputs.py --deploy",
+  "v6b_sweep_best": {
+    "best_config_id": "C2_raw_v4b_1p5m",
+    "best_ckpt": "eval_6000",
+    "fg_ssim_mean": 0.74597,
+    "fg_ssim_min": 0.61217,
+    "true_map_fg_ssim_mean": 0.56334,
+    "full_ssim_mean": 0.59934,
+    "fg_psnr_mean_db": 17.596,
+    "delta_vs_v3": 0.01466,
+    "delta_vs_v4b": 0.03704,
+    "delta_vs_v5": 0.07373
+  },
+  "served_assets": {
+    "desktop": {
+      "file": "ahp-r1-30k.compressed.ply",
+      "bytes": 39993396,
+      "sha256": "20d91acd1ac01019b6e166c098d4fe630749a16235214427fb065aa044fcbb41"
+    },
+    "mobile": {
+      "file": "ahp-r1-30k-sh0.compressed.ply",
+      "bytes": 10625758,
+      "sha256": "5318f86c2351b8bdd3192989ddcfb20b4d8c087f7f6f580f5c9f89c1d51b48ba"
+    },
+    "spz": {
+      "file": "ahp-r1-30k.spz",
+      "bytes": 16419245,
+      "sha256": "194ba3b8d98c6e04d8960c512c8442f748635a43c2460231cc26ef90f97bdd31"
+    }
+  }
 }

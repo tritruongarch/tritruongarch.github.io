@@ -1,0 +1,219 @@
+{
+  "release_id": "ahp-splat-v2027.01.01-r1",
+  "ingested_zip_sha256": "8520996e021e32108a515261036c0e841f2f61cc83ba9537ba7181a84e0920a0",
+  "ingested_dir": "/home/antigravity/ahp_v2027-01-01_r1/colab_outputs_ingested_1798790526",
+  "verified_artifacts": [
+    {
+      "file": "ahp-splat-v2027.01.01-r1-v6b.compressed.ply",
+      "bytes": 39993396,
+      "sha256": "20d91acd1ac01019b6e166c098d4fe630749a16235214427fb065aa044fcbb41",
+      "verified": true
+    },
+    {
+      "file": "ahp-splat-v2027.01.01-r1-v6b.spz",
+      "bytes": 16419245,
+      "sha256": "194ba3b8d98c6e04d8960c512c8442f748635a43c2460231cc26ef90f97bdd31",
+      "verified": true
+    },
+    {
+      "file": "ahp-splat-v2027.01.01-r1-v6b-sh0.compressed.ply",
+      "bytes": 10625758,
+      "sha256": "5318f86c2351b8bdd3192989ddcfb20b4d8c087f7f6f580f5c9f89c1d51b48ba",
+      "verified": true
+    },
+    {
+      "file": "sweep_summary_v6b.json",
+      "bytes": 24789,
+      "sha256": "a60044a8d7f853685cd6711084e7edb33aa930f7afdd36ebd01a3e42d826ee5a",
+      "verified": true
+    },
+    {
+      "file": "gsplat_eval_stats.json",
+      "bytes": 24789,
+      "sha256": "a60044a8d7f853685cd6711084e7edb33aa930f7afdd36ebd01a3e42d826ee5a",
+      "verified": true
+    }
+  ],
+  "colab_cu_report": {
+    "run_id": "ahp-splat-v2027.01.01-r1",
+    "version": "v6b-systematic-sweep-mount600s",
+    "trainer": "brush-v0.3.0",
+    "best_config_id": "C2_raw_v4b_1p5m",
+    "best_ckpt": "eval_6000",
+    "gpu": "NVIDIA L4, 23034 MiB, 580.82.07",
+    "prior_cu_offset": 6.826,
+    "runtime_wall_min": 56.78,
+    "runtime_cu_est": 1.836,
+    "total_cu_est": 8.662,
+    "hard_cap_cu": 25.0,
+    "artifacts": [
+      {
+        "file": "ahp-splat-v2027.01.01-r1-v6b.compressed.ply",
+        "bytes": 39993396,
+        "sha256": "20d91acd1ac01019b6e166c098d4fe630749a16235214427fb065aa044fcbb41"
+      },
+      {
+        "file": "ahp-splat-v2027.01.01-r1-v6b.spz",
+        "bytes": 16419245,
+        "sha256": "194ba3b8d98c6e04d8960c512c8442f748635a43c2460231cc26ef90f97bdd31"
+      },
+      {
+        "file": "ahp-splat-v2027.01.01-r1-v6b-sh0.compressed.ply",
+        "bytes": 10625758,
+        "sha256": "5318f86c2351b8bdd3192989ddcfb20b4d8c087f7f6f580f5c9f89c1d51b48ba"
+      },
+      {
+        "file": "sweep_summary_v6b.json",
+        "bytes": 24789,
+        "sha256": "a60044a8d7f853685cd6711084e7edb33aa930f7afdd36ebd01a3e42d826ee5a"
+      },
+      {
+        "file": "gsplat_eval_stats.json",
+        "bytes": 24789,
+        "sha256": "a60044a8d7f853685cd6711084e7edb33aa930f7afdd36ebd01a3e42d826ee5a"
+      }
+    ]
+  },
+  "g2_g3_stats": {
+    "G2_7k": {
+      "status": "MISSING"
+    },
+    "G3_30k": {
+      "status": "MISSING"
+    },
+    "raw_stats_files": [
+      "trainer",
+      "best_config_id",
+      "best_config",
+      "best_ckpt",
+      "fg_ssim_mean",
+      "fg_ssim_min",
+      "true_map_fg_ssim_mean",
+      "full_ssim_mean",
+      "fg_psnr_mean_db",
+      "fg_psnr_min_db",
+      "worst_outlier",
+      "delta_vs_v3",
+      "delta_vs_v4b",
+      "delta_vs_v5",
+      "sweep_ranked"
+    ]
+  },
+  "fg_masked_renders_eval": {
+    "status": "NO_RENDERS_FOUND_IN_ZIP",
+    "count": 0
+  },
+  "existing_releases_untouched": {
+    "status": "PASS",
+    "checked": 6,
+    "mismatches": []
+  },
+  "playwright_qc": {
+    "base_url": "http://127.0.0.1:45151/releases/ahp-splat-v2027.01.01-r1/",
+    "runs": [
+      {
+        "case": "post_colab_static_fallback",
+        "viewport": "960x540",
+        "elapsed_s": 2.2,
+        "state": {
+          "releaseId": "ahp-splat-v2027.01.01-r1",
+          "backend": "static-fallback",
+          "renderer": "unknown",
+          "tier": "desktop",
+          "ready": false,
+          "loaded": false,
+          "firstFrameMs": null,
+          "assetBytes": 0,
+          "fps": 0,
+          "frameMs": 0,
+          "autoOrbit": false,
+          "errors": [
+            "Forced static fallback preview"
+          ]
+        },
+        "console_errors": []
+      },
+      {
+        "case": "post_colab_mobile_sh0_390x844",
+        "viewport": "390x844",
+        "elapsed_s": 26.8,
+        "state": {
+          "releaseId": "ahp-splat-v2027.01.01-r1",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "tier": "mobile",
+          "ready": true,
+          "loaded": true,
+          "firstFrameMs": 2038,
+          "assetBytes": 10625758,
+          "fps": 16,
+          "frameMs": 63.95,
+          "autoOrbit": false,
+          "errors": []
+        },
+        "console_errors": []
+      },
+      {
+        "case": "post_colab_desktop_sh0_640x360",
+        "viewport": "640x360",
+        "elapsed_s": 15.01,
+        "state": {
+          "releaseId": "ahp-splat-v2027.01.01-r1",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "tier": "mobile",
+          "ready": true,
+          "loaded": true,
+          "firstFrameMs": 613,
+          "assetBytes": 10625758,
+          "fps": 2,
+          "frameMs": 465.05,
+          "autoOrbit": false,
+          "errors": []
+        },
+        "console_errors": []
+      },
+      {
+        "case": "post_colab_desktop_sh3_640x360",
+        "viewport": "640x360",
+        "elapsed_s": 25.12,
+        "state": {
+          "releaseId": "ahp-splat-v2027.01.01-r1",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "tier": "desktop",
+          "ready": true,
+          "loaded": true,
+          "firstFrameMs": 1263,
+          "assetBytes": 39993396,
+          "fps": 44,
+          "frameMs": 22.6,
+          "autoOrbit": false,
+          "errors": []
+        },
+        "console_errors": []
+      }
+    ],
+    "sh0_vs_sh3_rendered_ab": {
+      "full_frame_ssim": 0.98054,
+      "full_frame_psnr_db": 28.354
+    }
+  },
+  "served_assets": {
+    "desktop": {
+      "file": "ahp-r1-30k.compressed.ply",
+      "bytes": 39993396,
+      "sha256": "20d91acd1ac01019b6e166c098d4fe630749a16235214427fb065aa044fcbb41"
+    },
+    "mobile": {
+      "file": "ahp-r1-30k-sh0.compressed.ply",
+      "bytes": 10625758,
+      "sha256": "5318f86c2351b8bdd3192989ddcfb20b4d8c087f7f6f580f5c9f89c1d51b48ba"
+    },
+    "spz": {
+      "file": "ahp-r1-30k.spz",
+      "bytes": 16419245,
+      "sha256": "194ba3b8d98c6e04d8960c512c8442f748635a43c2460231cc26ef90f97bdd31"
+    }
+  }
+}
