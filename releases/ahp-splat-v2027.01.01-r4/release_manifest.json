@@ -1,0 +1,132 @@
+{
+  "release_id": "ahp-splat-v2027.01.01-r4",
+  "baseline_releases_preserved": [
+    "ahp-splat-v2027.01.01-r1",
+    "ahp-splat-v2027.01.01-r2",
+    "ahp-splat-v2027.01.01-r3"
+  ],
+  "live_url": "https://tritruongarch.github.io/releases/ahp-splat-v2027.01.01-r4/",
+  "legal_status": "CONCEPT ONLY — NOT FOR CONSTRUCTION · Dimensions TBD [UNVERIFIED — DO NOT LOCK]",
+  "source_training": {
+    "platform": "Google Colab NVIDIA L4",
+    "notebook_drive_id": "14JnUsqlRz7Y2tWBUmUn8XeXHg8WHurK_",
+    "outputs_zip_drive_id": "15MSsD5Gvk1JXThtuQKZWYCGyPbLgSDyV",
+    "outputs_zip_bytes": 27820426,
+    "outputs_zip_sha256": "9caafab19e31450cfe6616c8ece574000d01cc2f65317bc92dab4d16549df52b",
+    "trainer": "brush-v0.3.0-v7-focused-V7_C2_ssim045_s42",
+    "best_config_id": "V7_C2_ssim045_s42",
+    "best_checkpoint": "eval_7500",
+    "best_ply": "export_7500.ply",
+    "runtime_wall_min": 29.29,
+    "runtime_cu_est": 0.947
+  },
+  "metrics": {
+    "fg_ssim_mean": 0.74687,
+    "fg_ssim_min": 0.62495,
+    "true_map_fg_ssim_mean": 0.5663,
+    "full_ssim_mean": 0.59308,
+    "fg_psnr_mean_db": 17.671,
+    "baseline_v6b_fg_ssim_mean": 0.74597,
+    "delta_vs_v6b": 0.0009,
+    "delta_min_vs_v6b": 0.01278,
+    "delta_true_map_vs_v6b": 0.00296,
+    "delta_psnr_vs_v6b_db": 0.071,
+    "instantgs_user_ref": 0.689,
+    "gates": {
+      "G1_COLMAP": "FAIL (all53_fast: 1 model, 49/53 = 92.45%, 0.598 px, 12,139 pts; orbit 47/48 = 97.92%)",
+      "G2_7K_FG_SSIM_0_88": "FAIL (0.74687 < 0.88)",
+      "G3_30K_FG_SSIM_0_92_PSNR_26": "FAIL (0.74687 < 0.92, 17.671 dB < 26 dB)"
+    }
+  },
+  "sweep_v7_ranked": [
+    {
+      "id": "V7_C2_ssim045_s42",
+      "best_ckpt": "eval_7500",
+      "fg_ssim_mean": 0.74687,
+      "fg_ssim_min": 0.62495,
+      "true_map_fg_mean": 0.5663,
+      "full_ssim_mean": 0.59308,
+      "fg_psnr_mean_db": 17.671,
+      "seconds": 269.0
+    },
+    {
+      "id": "V7_C4_undist_peak9k",
+      "best_ckpt": "eval_6000",
+      "fg_ssim_mean": 0.74621,
+      "fg_ssim_min": 0.61034,
+      "true_map_fg_mean": 0.56568,
+      "full_ssim_mean": 0.59878,
+      "fg_psnr_mean_db": 17.293,
+      "seconds": 259.0
+    },
+    {
+      "id": "V7_C2_peak9k_s42",
+      "best_ckpt": "eval_6000",
+      "fg_ssim_mean": 0.74533,
+      "fg_ssim_min": 0.61653,
+      "true_map_fg_mean": 0.56225,
+      "full_ssim_mean": 0.61118,
+      "fg_psnr_mean_db": 17.612,
+      "seconds": 264.1
+    },
+    {
+      "id": "V7_C6_rgba_a025",
+      "best_ckpt": "eval_6000",
+      "fg_ssim_mean": 0.74267,
+      "fg_ssim_min": 0.61007,
+      "true_map_fg_mean": 0.55761,
+      "full_ssim_mean": 0.61047,
+      "fg_psnr_mean_db": 17.52,
+      "seconds": 256.7
+    }
+  ],
+  "assets": {
+    "mobile_sh0_default": {
+      "file": "assets/ahp-r4-v7-sh0.compressed.ply",
+      "bytes": 6403670,
+      "mib": 6.11,
+      "splats": 393267,
+      "pruned": false,
+      "note": "Meets <=8 MiB budget unpruned with zero v7 source degradation (raw aniso p95 = 4002.0)",
+      "sha256": "b554333e6638ed3dd0a3720d9286aaab80d10142e546c52ec36c24652cb99ff9"
+    },
+    "desktop_sh3": {
+      "file": "assets/ahp-r4-v7.compressed.ply",
+      "bytes": 24101818,
+      "mib": 22.99,
+      "sha256": "5e9d0bbb1548a1c17c3553178daefbc210d53a3ad27fca55d623c07f11fc677d"
+    },
+    "spz_balanced": {
+      "file": "assets/ahp-r4-v7.spz",
+      "bytes": 9457315,
+      "mib": 9.02,
+      "sha256": "69f3169c599a6b277fe8ba065037796367ea9acdbc51c6dfa51cf97fa8ef26a9"
+    }
+  },
+  "payload_comparison": {
+    "r1_mobile_sh0": "652,589 splats · 10.13 MiB",
+    "r2_mobile_sh0_pruned": "475,000 splats · 7.38 MiB",
+    "r3_mobile_sh0_clean": "350,000 splats · 5.44 MiB",
+    "r4_v7_mobile_sh0_unpruned": "393,267 splats · 6.11 MiB (<=8 MiB PASS, zero v7 degradation)",
+    "r1_desktop_sh3": "38.14 MiB",
+    "r4_v7_desktop_sh3": "22.99 MiB (-39.7%)",
+    "r1_spz": "15.66 MiB",
+    "r4_v7_spz": "9.02 MiB (-42.4%)"
+  },
+  "first_frame_optimizations": [
+    "modulepreload PlayCanvas 2.25",
+    "preload fetch 6.11 MiB unpruned v7 SH0 splat",
+    "lazy sky-dome texture load after splat ready",
+    "software DPR=0.75 + shadow disabled on software",
+    "adaptive DPR downscale floor 0.75"
+  ],
+  "webgpu_status": "PlayCanvas 2.25 real WebGPU path wired & adapter-probed; VM headless SwiftShader is WebGL2-only (hardware WebGPU bench pending); SparkJS is WebGL2-only",
+  "cu": {
+    "prior_cu_offset": 8.662,
+    "runtime_cu_est": 0.947,
+    "used_total": 9.609,
+    "remaining": 15.391,
+    "hard_cap": 25.0,
+    "note": "v7 is the final training run; Colab runtime to be shut down on browser side after deploy"
+  }
+}
