@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ahp-splat-v2027.01.01-r1 · Twin Diagrid Eco-Towers 3DGS</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #08101a;
+    --surface: rgba(10, 19, 30, 0.80);
+    --border: rgba(255, 255, 255, 0.14);
+    --text: #e6edf5;
+    --muted: #9eb0c6;
+    --accent: #38bdf8;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --err: #f87171;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .glass {
+    background: var(--surface);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+  #hud {
+    position: fixed; top: 12px; left: 12px; z-index: 20;
+    border-radius: 14px; padding: 10px 12px; max-width: min(330px, calc(100vw - 24px));
+  }
+  #hud h1 {
+    font-size: 13px; font-weight: 700; margin: 0 0 4px; color: #fff;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 999px; background: #94a3b8; flex: none; }
+  .dot.ok { background: var(--ok); }
+  .dot.warn { background: var(--warn); }
+  .dot.err { background: var(--err); }
+  #hud p { font-size: 11px; line-height: 1.48; margin: 2px 0; color: #cbd5e1; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: var(--muted); }
+  .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .badge {
+    font-size: 9.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  .badge.warn {
+    background: rgba(251, 191, 36, 0.14); color: #fcd34d; border-color: rgba(251, 191, 36, 0.35);
+  }
+  #top-actions {
+    position: fixed; top: 12px; right: 12px; z-index: 25; display: flex; gap: 6px;
+  }
+  #top-actions button, #top-actions select {
+    background: var(--surface);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  }
+  #bar {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 20;
+    display: flex; gap: 5px; flex-wrap: nowrap; overflow-x: auto; max-width: calc(100vw - 24px);
+    padding: 5px; border-radius: 14px;
+  }
+  @media (max-width: 720px) {
+    #hud { top: 56px; left: 10px; right: 10px; max-width: none; padding: 8px 10px; }
+    #top-actions { top: 10px; left: 10px; right: 10px; justify-content: flex-end; }
+    #top-actions select { max-width: 52vw; }
+  }
+  button, select {
+    background: rgba(255, 255, 255, 0.06); color: var(--text);
+    border: 1px solid var(--border); border-radius: 9px;
+    padding: 6px 10px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  button:hover, select:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255,255,255,0.32); }
+  button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button.active { background: rgba(56, 189, 248, 0.22); border-color: var(--accent); color: #fff; }
+  #load {
+    position: fixed; inset: 0; display: grid; place-items: center; z-index: 15;
+    pointer-events: none; text-align: center; padding: 20px;
+  }
+  #load .box { border-radius: 16px; padding: 18px 22px; max-width: 440px; }
+  #load-msg { font-size: 13px; font-weight: 600; color: #f8fafc; }
+  #load-sub { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+  #fallback {
+    display: none; position: fixed; inset: 0; z-index: 12; background: var(--bg);
+    flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px;
+  }
+  #fallback img { max-height: 70vh; max-width: 92vw; border-radius: 12px; border: 1px solid var(--border); }
+  dialog {
+    background: #0d1724; color: var(--text); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px 20px; max-width: min(620px, calc(100vw - 32px));
+    max-height: 84vh; overflow-y: auto; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  }
+  dialog:modal { overscroll-behavior: contain; }
+  dialog::backdrop { background: rgba(2, 6, 14, 0.72); overflow: hidden; overscroll-behavior: contain; }
+  dialog h2 { margin: 0 0 10px; font-size: 15px; }
+  dialog table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 10px 0; }
+  dialog th, dialog td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,0.09); }
+  dialog th { color: var(--muted); font-weight: 600; }
+  .pill-ok { color: var(--ok); font-weight: 700; }
+  .pill-warn { color: var(--warn); font-weight: 700; }
+  .pill-err { color: var(--err); font-weight: 700; }
+  .hidden { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "playcanvas": "https://cdn.jsdelivr.net/npm/playcanvas@2.25.0/build/playcanvas.min.mjs"
+  }
+}
+</script>
+</head>
+<body>
+<div id="hud" class="glass" role="region" aria-label="Telemetry HUD">
+  <h1><span id="dot" class="dot warn"></span><span>Twin Diagrid Eco-Towers · r1</span></h1>
+  <p id="backend" aria-live="polite">Probing WebGPU / WebGL2…</p>
+  <p id="perf" class="mono">FPS — · frame — ms · first — ms</p>
+  <p id="asset-info" class="mono">Asset: loading…</p>
+  <div class="badges">
+    <span class="badge">ahp-splat-v2027.01.01-r1</span>
+    <span class="badge warn">PROVISIONAL · G2/G3 FAIL · A12K BASELINE</span>
+  </div>
+</div>
+
+<div id="top-actions">
+  <select id="tier" aria-label="Quality tier">
+    <option value="desktop">Desktop (Full SH3)</option>
+    <option value="mobile">Mobile / First-View (&le;8 MB)</option>
+  </select>
+  <button id="btn-info" type="button">QA / Gates</button>
+  <button id="btn-hud" type="button" title="Toggle HUD (H)">HUD</button>
+</div>
+
+<div id="load">
+  <div class="box glass">
+    <div id="load-msg">Initializing WebGPU / WebGL2 3DGS Viewer…</div>
+    <div id="load-sub">PlayCanvas 2.25 · PBR Proxy Ground + PolyHaven CC0 Sky + ACES Filmic</div>
+  </div>
+</div>
+
+<div id="fallback" aria-label="Static 360 fallback viewer">
+  <img id="fb-img" src="./assets/combo/EXT-front-hero.webp" alt="Twin Diagrid Eco-Towers static fallback view">
+  <div class="mono" id="fb-caption">Static / 360° Fallback Mode — WebGPU/WebGL2 unavailable or blocked</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+    <button type="button" data-fb="EXT-front-hero.webp">Front</button>
+    <button type="button" data-fb="EXT-right.webp">Right</button>
+    <button type="button" data-fb="EXT-rear.webp">Rear</button>
+    <button type="button" data-fb="EXT-left.webp">Left</button>
+    <button type="button" data-fb="EXT-birdseye.webp">Birdseye</button>
+  </div>
+</div>
+
+<div id="bar" class="glass" role="toolbar" aria-label="Camera presets">
+  <button type="button" data-az="-22" data-el="18" class="active">1 Hero</button>
+  <button type="button" data-az="0" data-el="14">2 Front</button>
+  <button type="button" data-az="90" data-el="14">3 Right</button>
+  <button type="button" data-az="180" data-el="14">4 Rear</button>
+  <button type="button" data-az="270" data-el="14">5 Left</button>
+  <button type="button" data-az="35" data-el="58">6 Birdseye</button>
+  <button type="button" id="btn-orbit">Orbit</button>
+  <button type="button" id="btn-reset">Reset</button>
+</div>
+
+<dialog id="qa-dialog" aria-labelledby="qa-title">
+  <h2 id="qa-title">Release Provenance &amp; QC Gates — ahp-splat-v2027.01.01-r1 (PROVISIONAL)</h2>
+  <p class="mono">CONCEPT ONLY — NOT FOR CONSTRUCTION · Dimensions TBD [UNVERIFIED — DO NOT LOCK]</p>
+  <table>
+    <thead><tr><th>Item</th><th>Status</th><th>Measured Evidence</th></tr></thead>
+    <tbody id="qa-tbody">
+      <tr><td>Source Archive</td><td class="pill-ok">VERIFIED</td><td><code>diagrid-full-combo-14view.zip</code> (15 stills, no clip inside)</td></tr>
+      <tr><td>COLMAP G1</td><td id="qa-g1" class="pill-err">FAIL</td><td><code>all53_fast</code>: 1 model, 49/53 (92.45%), 0.598 px, 12,139 pts (orbit 47/48 = 97.92%); R2 CPU-8192: 3/48, 4,872 pts</td></tr>
+      <tr><td>Colab L4 Brush v3 (40k)</td><td class="pill-err">G2/G3 FAIL</td><td>42 eval · FG SSIM mean <code>0.73131</code> (min <code>0.58685</code>) · FG PSNR mean <code>17.061 dB</code> (min <code>10.655</code>) · <code>4.184/25 CU</code> · runtime deleted</td></tr>
+      <tr><td>Served Splat Asset</td><td class="pill-warn">PROVISIONAL A12K</td><td>Serving A12K baseline (7.76 MiB SH0 / 29.22 MiB SH3) pending upload of <code>ahp-core.zip</code> (SHA-256 <code>de02cc2f...da7dc1</code>) to Drive <code>17-ihnwku1osgHvTOQabtsjUsfZuGxChY</code></td></tr>
+      <tr><td>Sky / HDRI</td><td class="pill-ok">CC0 VERIFIED</td><td>PolyHaven <code>kloofendal_48d_partly_cloudy_puresky</code></td></tr>
+      <tr><td>Separate Project</td><td class="pill-ok">SEGREGATED</td><td><code>verdant-twin-towers-3dgs</code> NOT mixed</td></tr>
+    </tbody>
+  </table>
+  <form method="dialog" style="text-align:right;margin-top:10px;">
+    <button type="submit" value="close">Close</button>
+  </form>
+</dialog>
+
+<script type="module">
+const tStart = performance.now();
+const params = new URLSearchParams(location.search);
+const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const defaultTier = params.get('tier') || ((/Mobi|Android|iPhone/i.test(navigator.userAgent)) ? 'mobile' : 'desktop');
+
+const ASSETS = {
+  desktop: '../../assets/diagrid/a12k/twin-eco-diagrid.compressed.ply',
+  mobile: './assets/twin-eco-diagrid-sh0.compressed.ply',
+  spz: '../../assets/diagrid/a12k/twin-eco-diagrid.spz',
+  sky2k: '../../assets/diagrid/ibl/kloofendal_48d_partly_cloudy_puresky_2k.jpg',
+};
+if (params.get('asset')) ASSETS.desktop = params.get('asset');
+
+const state = {
+  releaseId: 'ahp-splat-v2027.01.01-r1',
+  backend: 'probing',
+  renderer: 'unknown',
+  tier: defaultTier,
+  ready: false,
+  loaded: false,
+  firstFrameMs: null,
+  assetBytes: 0,
+  fps: 0,
+  frameMs: 0,
+  autoOrbit: false,
+  errors: [],
+  setCamera: null,
+};
+window.__AHP_VIEWER__ = state;
+
+const dotEl = document.getElementById('dot');
+const backendEl = document.getElementById('backend');
+const perfEl = document.getElementById('perf');
+const assetEl = document.getElementById('asset-info');
+const loadEl = document.getElementById('load');
+const loadMsg = document.getElementById('load-msg');
+const loadSub = document.getElementById('load-sub');
+const fbEl = document.getElementById('fallback');
+const tierSel = document.getElementById('tier');
+tierSel.value = defaultTier;
+
+function showStaticFallback(reason) {
+  state.backend = 'static-fallback';
+  state.errors.push(reason);
+  dotEl.className = 'dot warn';
+  backendEl.textContent = 'Static / 360° Fallback';
+  if (loadEl) loadEl.remove();
+  const bar = document.getElementById('bar');
+  if (bar) bar.classList.add('hidden');
+  fbEl.style.display = 'flex';
+  document.getElementById('fb-caption').textContent = `Static / 360° Fallback — ${reason}`;
+  document.querySelectorAll('[data-fb]').forEach((b) => {
+    b.addEventListener('click', () => {
+      document.getElementById('fb-img').src = `./assets/combo/${b.dataset.fb}`;
+    });
+  });
+}
+
+// UI wiring
+document.getElementById('btn-info').addEventListener('click', () => {
+  document.getElementById('qa-dialog').showModal();
+});
+document.getElementById('btn-hud').addEventListener('click', () => {
+  document.getElementById('hud').classList.toggle('hidden');
+});
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.key === 'h' || e.key === 'H') document.getElementById('hud').classList.toggle('hidden');
+  if (e.key === ' ') { e.preventDefault(); toggleOrbit(); }
+  if (e.key === 'r' || e.key === 'R') resetView();
+});
+
+const orbitBtn = document.getElementById('btn-orbit');
+function toggleOrbit() {
+  state.autoOrbit = !state.autoOrbit;
+  orbitBtn.classList.toggle('active', state.autoOrbit);
+}
+orbitBtn.addEventListener('click', toggleOrbit);
+
+let resetView = () => {};
+
+// Load optional manifest snippet into QA dialog
+fetch('./release_manifest.json').then(r => r.ok ? r.json() : null).then(m => {
+  if (!m) return;
+  const g1 = document.getElementById('qa-g1');
+  if (m.gates && m.gates.G1_colmap && g1) {
+    g1.textContent = m.gates.G1_colmap.status;
+    g1.className = m.gates.G1_colmap.status === 'PASS' ? 'pill-ok' : 'pill-err';
+  }
+}).catch(() => {});
+
+if (params.get('fallback') === '1') {
+  showStaticFallback('Forced static fallback preview');
+} else {
+  try {
+    const pc = await import('playcanvas');
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-label', 'Interactive 3D Gaussian Splatting viewport');
+    document.body.prepend(canvas);
+
+    let device;
+    const forceGl2 = params.get('backend') === 'webgl2';
+    const hasGpu = !forceGl2 && !!navigator.gpu;
+    try {
+      device = await pc.createGraphicsDevice(canvas, {
+        deviceTypes: hasGpu ? [pc.DEVICETYPE_WEBGPU, pc.DEVICETYPE_WEBGL2] : [pc.DEVICETYPE_WEBGL2],
+        antialias: true,
+        powerPreference: 'high-performance',
+      });
+    } catch (e) {
+      device = await pc.createGraphicsDevice(canvas, {
+        deviceTypes: [pc.DEVICETYPE_WEBGL2],
+        antialias: true,
+      });
+    }
+
+    state.backend = device.isWebGPU ? 'WebGPU' : 'WebGL2';
+    try {
+      if (device.gl) {
+        const ext = device.gl.getExtension('WEBGL_debug_renderer_info');
+        state.renderer = ext ? device.gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : device.gl.getParameter(device.gl.RENDERER);
+      } else if (device.adapterInfo) {
+        state.renderer = device.adapterInfo.description || device.adapterInfo.architecture || 'WebGPU Adapter';
+      } else {
+        state.renderer = 'WebGPU';
+      }
+    } catch (_) { state.renderer = state.backend; }
+    backendEl.textContent = `${state.backend} · ${state.renderer}`;
+    dotEl.className = 'dot ok';
+
+    const app = new pc.AppBase(canvas);
+    const opt = new pc.AppOptions();
+    opt.graphicsDevice = device;
+    opt.componentSystems = [pc.RenderComponentSystem, pc.CameraComponentSystem, pc.LightComponentSystem, pc.GSplatComponentSystem];
+    opt.resourceHandlers = [pc.GSplatHandler, pc.TextureHandler];
+    app.init(opt);
+    app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW);
+    app.setCanvasResolution(pc.RESOLUTION_AUTO);
+    window.addEventListener('resize', () => app.resizeCanvas());
+
+    // Camera with ACES Filmic tone mapping
+    const cam = new pc.Entity('camera');
+    cam.addComponent('camera', {
+      clearColor: new pc.Color(0.55, 0.74, 0.92),
+      fov: 38,
+      nearClip: 1,
+      farClip: 4500,
+      toneMapping: pc.TONEMAP_ACES,
+    });
+    app.root.addChild(cam);
+
+    // Directional sun light + shadows for PBR proxy ground catcher
+    const sun = new pc.Entity('sun');
+    sun.addComponent('light', {
+      type: 'directional',
+      color: new pc.Color(1.0, 0.97, 0.90),
+      intensity: 1.4,
+      castShadows: true,
+      shadowDistance: 1200,
+      shadowResolution: 1024,
+      shadowBias: 0.2,
+      normalOffsetBias: 0.05,
+    });
+    sun.setEulerAngles(48, -32, 0);
+    app.root.addChild(sun);
+
+    // PBR Proxy Ground Plane (seam catcher with subtle architectural tone)
+    const ground = new pc.Entity('pbr-ground-proxy');
+    const gMat = new pc.StandardMaterial();
+    gMat.diffuse = new pc.Color(0.50, 0.56, 0.62);
+    gMat.metalness = 0.0;
+    gMat.gloss = 0.22;
+    gMat.opacity = 0.55;
+    gMat.blendType = pc.BLEND_NORMAL;
+    gMat.update();
+    ground.addComponent('render', { type: 'plane', material: gMat, castShadows: false, receiveShadows: true });
+    ground.setLocalPosition(0, -1, 0);
+    ground.setLocalScale(1800, 1, 1800);
+    app.root.addChild(ground);
+
+    // Load PolyHaven CC0 sky texture as subtle sky dome / ambient tint
+    app.scene.ambientLight = new pc.Color(0.45, 0.54, 0.66);
+    const skyTexAsset = new pc.Asset('polyhaven-sky', 'texture', { url: ASSETS.sky2k });
+    skyTexAsset.ready(() => {
+      try {
+        const tex = skyTexAsset.resource;
+        if (tex) {
+          app.scene.skyboxIntensity = 1.0;
+          const dome = new pc.Entity('sky-dome');
+          const sMat = new pc.StandardMaterial();
+          sMat.useLighting = false;
+          sMat.emissiveMap = tex;
+          sMat.emissive = new pc.Color(1, 1, 1);
+          sMat.cull = pc.CULLFACE_FRONT;
+          sMat.depthWrite = false;
+          sMat.update();
+          dome.addComponent('render', { type: 'sphere', material: sMat, castShadows: false, receiveShadows: false });
+          dome.setLocalScale(3200, 3200, 3200);
+          dome.setLocalPosition(0, 0, 0);
+          app.root.addChild(dome);
+        }
+      } catch (e) { state.errors.push('sky_dome:' + e); }
+    });
+    app.assets.add(skyTexAsset);
+    app.assets.load(skyTexAsset);
+
+    // Map-like perspective camera
+    let az = parseFloat(params.get('az') ?? '-22');
+    let el = parseFloat(params.get('el') ?? '18');
+    let dist = parseFloat(params.get('dist') ?? '640');
+    const target = new pc.Vec3(0, 125, 0);
+
+    function place() {
+      const a = az * Math.PI / 180;
+      const e = el * Math.PI / 180;
+      cam.setPosition(
+        target.x + dist * Math.sin(a) * Math.cos(e),
+        target.y + dist * Math.sin(e),
+        target.z + dist * Math.cos(a) * Math.cos(e)
+      );
+      cam.lookAt(target);
+    }
+    place();
+    resetView = () => { az = -22; el = 18; dist = 640; target.set(0, 125, 0); place(); };
+    state.setCamera = (na, ne, nd) => { az = na; el = ne; if (nd != null) dist = nd; place(); };
+
+    // Choose tier asset (fallback gracefully if mobile tier missing)
+    let chosenUrl = ASSETS[defaultTier] || ASSETS.desktop;
+    async function probeUrl(u) {
+      try {
+        const h = await fetch(u, { method: 'HEAD' });
+        if (h.ok) return { ok: true, bytes: Number(h.headers.get('content-length') || 0) };
+      } catch (_) {}
+      return { ok: false, bytes: 0 };
+    }
+    let probe = await probeUrl(chosenUrl);
+    if (!probe.ok && chosenUrl !== ASSETS.desktop) {
+      chosenUrl = ASSETS.desktop;
+      probe = await probeUrl(chosenUrl);
+    }
+    state.assetBytes = probe.bytes;
+    assetEl.textContent = `Asset: ${chosenUrl.split('/').pop()} (${probe.bytes ? (probe.bytes/1048576).toFixed(2)+' MB' : 'size n/a'})`;
+    loadMsg.textContent = `Loading ${chosenUrl.split('/').pop()}…`;
+
+    const splatAsset = new pc.Asset('diagrid-splat', 'gsplat', { url: chosenUrl });
+    splatAsset.on('progress', (rec, total) => {
+      if (total > 0) loadSub.textContent = `Downloading ${(rec/1048576).toFixed(1)} / ${(total/1048576).toFixed(1)} MB · ${state.backend}`;
+    });
+    splatAsset.on('error', (err) => {
+      showStaticFallback(`Asset load failed: ${err}`);
+    });
+    splatAsset.ready(() => {
+      const ent = new pc.Entity('diagrid-splat');
+      ent.addComponent('gsplat', { asset: splatAsset });
+      app.root.addChild(ent);
+      state.loaded = true;
+      state.ready = true;
+      if (loadEl && loadEl.parentNode) loadEl.remove();
+    });
+    app.assets.add(splatAsset);
+    app.assets.load(splatAsset);
+    app.start();
+
+    tierSel.addEventListener('change', () => {
+      const u = new URL(location.href);
+      u.searchParams.set('tier', tierSel.value);
+      location.href = u.toString();
+    });
+
+    // Interactions
+    let drag = null, pinch = 0;
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    canvas.addEventListener('pointerdown', ev => {
+      drag = { x: ev.clientX, y: ev.clientY, pan: (ev.button === 2 || ev.shiftKey) };
+      canvas.setPointerCapture(ev.pointerId);
+    });
+    canvas.addEventListener('pointermove', ev => {
+      if (!drag) return;
+      const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+      drag.x = ev.clientX; drag.y = ev.clientY;
+      if (drag.pan) target.y = Math.max(-50, Math.min(350, target.y + dy * 0.45));
+      else { az -= dx * 0.35; el = Math.max(-10, Math.min(82, el + dy * 0.25)); }
+      place();
+    });
+    canvas.addEventListener('pointerup', () => drag = null);
+    canvas.addEventListener('wheel', ev => {
+      ev.preventDefault();
+      dist = Math.max(90, Math.min(1400, dist * (1 + Math.sign(ev.deltaY) * 0.08)));
+      place();
+    }, { passive: false });
+    canvas.addEventListener('touchmove', ev => {
+      if (ev.touches.length === 2) {
+        const d = Math.hypot(ev.touches[0].clientX - ev.touches[1].clientX, ev.touches[0].clientY - ev.touches[1].clientY);
+        if (pinch) { dist = Math.max(90, Math.min(1400, dist * pinch / d)); place(); }
+        pinch = d;
+      }
+    }, { passive: true });
+    canvas.addEventListener('touchend', () => pinch = 0);
+
+    document.querySelectorAll('#bar button[data-az]').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#bar button[data-az]').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        az = parseFloat(b.dataset.az);
+        el = parseFloat(b.dataset.el);
+        place();
+      });
+    });
+    document.getElementById('btn-reset').addEventListener('click', resetView);
+
+    let frames = 0, lastT = performance.now();
+    app.on('frameend', () => {
+      const now = performance.now();
+      if (state.loaded && state.firstFrameMs === null) {
+        state.firstFrameMs = Math.round(now - tStart);
+      }
+      if (state.autoOrbit && !prefersReduced) {
+        az = (az + 0.18) % 360;
+        place();
+      }
+      frames++;
+      const dt = now - lastT;
+      if (dt >= 700) {
+        state.fps = Math.round((frames * 1000) / dt);
+        state.frameMs = Number((dt / Math.max(1, frames)).toFixed(2));
+        perfEl.textContent = `${state.fps} FPS · ${state.frameMs} ms · first ${state.firstFrameMs ?? '—'} ms`;
+        frames = 0; lastT = now;
+      }
+    });
+  } catch (err) {
+    showStaticFallback(String(err));
+  }
+}
+</script>
+</body>
+</html>

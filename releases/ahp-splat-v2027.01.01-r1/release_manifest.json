@@ -1,0 +1,289 @@
+{
+  "release_id": "ahp-splat-v2027.01.01-r1",
+  "deploy_path": "/releases/ahp-splat-v2027.01.01-r1/",
+  "live_url": "https://tritruongarch.github.io/releases/ahp-splat-v2027.01.01-r1/",
+  "legal_status": "CONCEPT ONLY \u2014 NOT FOR CONSTRUCTION \u00b7 Dimensions TBD [UNVERIFIED \u2014 DO NOT LOCK]",
+  "source_drive": {
+    "file_id": "1tR7PcPui9tJOCCUmjxNmwgs0nZO5eER-",
+    "name": "diagrid-full-combo-14view.zip",
+    "url": "https://drive.google.com/file/d/1tR7PcPui9tJOCCUmjxNmwgs0nZO5eER-/view",
+    "bytes": 20007257,
+    "sha256": "100e96003e69cf270e06dc09f42a8974fa4e14523ce979adab85b0c76402bb0d",
+    "contains_video_clip": false,
+    "extracted_file_count": 15,
+    "exterior_count": 5,
+    "interior_count": 10
+  },
+  "supplement_orbit_video": {
+    "drive_file_id": "1emSNHJylZRZq8yt0GaIzM3TdTLZTpG0D",
+    "name": "diagrid-orbit-1440x2560-15s.mp4",
+    "bytes": 57207498,
+    "sha256": "bc2ac2d6237683ff6a22dee4c809a291137f5d015c71b5463e08f287127b2029",
+    "reason": "diagrid-full-combo-14view.zip contains 15 stills and NO video clip"
+  },
+  "asset_provenance": {
+    "desktop_sh3": {
+      "path": "../../assets/diagrid/a12k/twin-eco-diagrid.compressed.ply",
+      "bytes": 30642481,
+      "sha256": "e28e1f93ece5ac4ae71882514ad0906f72091def8ddf7e3532211f112131161d",
+      "origin": "EXISTING A12K BASELINE (diagrid-A-12k-20261229.zip, Drive ID 1yQgBO_tLunI_JPqCjw4hS5dRj4IYrggp, 12k steps, SYNTHETIC GLB BASE) \u2014 NOT newly retrained from r1 combo"
+    },
+    "mobile_first_view_sh0": {
+      "path": "./assets/twin-eco-diagrid-sh0.compressed.ply",
+      "bytes": 8141348,
+      "sha256": "8cf9e2d3854a1d793ad5f9dd6e89e82f29c8918da12311dd5a0de124bef4e13b",
+      "origin": "Derived via splat-transform 3.13.1 (-N -H 0) from EXISTING A12K BASELINE above; <= 8 MiB first-view budget met (7.76 MiB)"
+    },
+    "segregation_check": "verdant-twin-towers-3dgs NOT mixed"
+  },
+  "curation_summary": {
+    "total_candidates": 65,
+    "kept_count": 53,
+    "dropped_count": 12,
+    "train_count": 47,
+    "eval_heldout_count": 6,
+    "blur_threshold_laplacian_var": 126.67,
+    "fg_ratio_mean": 0.6293,
+    "fg_ratio_min": 0.5422
+  },
+  "colmap_runs": {
+    "ext5_only": {
+      "models": 1,
+      "model_details": [
+        {
+          "model_id": "0",
+          "images": 2,
+          "registered_images": 2,
+          "points": 59,
+          "observations": 118,
+          "mean_track_length": 2.0,
+          "mean_obs_per_image": 59.0,
+          "mean_reprojection_error_px": 0.374234
+        }
+      ]
+    },
+    "all53_remediation": {
+      "models": 1,
+      "model_details": [
+        {
+          "model_id": "0",
+          "images": 49,
+          "registered_images": 49,
+          "points": 12139,
+          "observations": 60109,
+          "mean_track_length": 4.951726,
+          "mean_obs_per_image": 1226.714286,
+          "mean_reprojection_error_px": 0.597947
+        }
+      ]
+    }
+  },
+  "colab_execution": {
+    "status": "V3_COMPLETE_RUNTIME_DELETED_CORE_ZIP_PENDING_DRIVE_UPLOAD",
+    "notebook_v3_drive_file_id": "1baf0IsuFKi-6RgsRLnKPogy73zbZh7Hm",
+    "notebook_v2_drive_file_id": "1tOzZEhahXxV9RCGshdZWD1NrjPTtpvC0",
+    "notebook_v1_drive_file_id": "11iYhvKdOHybvzCxjC9WahSUS8fZysZqO",
+    "dataset_drive_file_id": "15gan5uLC5oW7DB2VXINZXVRWTuC1a-FQ",
+    "dataset_permissions_verified": "RESTRICTED (owner only: gionguocchieu33@gmail.com)",
+    "trainer": "brush-v0.3.0",
+    "gpu": "NVIDIA L4 23034 MiB (VK_ICD_FILENAMES pinned)",
+    "v3_steps": 40000,
+    "v3_wall_time_min": 33.2,
+    "prior_cu_offset": 3.11,
+    "v3_runtime_cu_est": 1.074,
+    "total_cu_est": 4.184,
+    "hard_cap_cu": 25.0,
+    "shutdown_verified": true,
+    "core_zip_expected": {
+      "name": "ahp-core.zip",
+      "bytes": 75536396,
+      "sha256": "de02cc2fdc14d5cf9879b102c363bcbd0c2b3d55b4935ba491fbaa718fda7dc1",
+      "contents_bytes": {
+        "compressed_ply": 51741695,
+        "spz": 23942896,
+        "sh0_compressed_ply": 13747062,
+        "notes": "train_v3.log empty; downloaded to browser Downloads, not yet uploaded to Drive 17-ihnwku1osgHvTOQabtsjUsfZuGxChY"
+      }
+    }
+  },
+  "gates": {
+    "G1_colmap": {
+      "status": "FAIL",
+      "registered_pct": 92.45,
+      "mean_reprojection_error_px": 0.597947,
+      "points": 12139,
+      "models": 1,
+      "thresholds": {
+        "registered_pct": ">=95%",
+        "reproj_px": "<=0.8",
+        "points": ">=20000",
+        "models": 1
+      },
+      "r2_colab_attempt": {
+        "registered": 3,
+        "total": 48,
+        "points": 4872,
+        "reproj_px": 0.19656,
+        "note": "Fell back to prepackaged all53_fast sparse/0"
+      }
+    },
+    "G2_ckpt_7k": {
+      "status": "FAIL",
+      "v2_fg_ssim_mean": 0.73266,
+      "v3_fg_ssim_mean": 0.73131,
+      "threshold": ">=0.88"
+    },
+    "G3_ckpt_30k": {
+      "status": "FAIL",
+      "v2_30k": {
+        "fg_eval_count": 28,
+        "fg_ssim_mean": 0.73266,
+        "fg_ssim_min": 0.58119,
+        "fg_psnr_mean_db": 16.917,
+        "fg_psnr_min_db": 8.74
+      },
+      "v3_40k": {
+        "fg_eval_count": 42,
+        "fg_ssim_mean": 0.73131,
+        "fg_ssim_min": 0.58685,
+        "fg_psnr_mean_db": 17.061,
+        "fg_psnr_min_db": 10.655,
+        "worst_outlier": "eval_37500/orb_0055.png (0.58837)"
+      },
+      "threshold": "FG SSIM >= 0.92 & PSNR_FG >= 26 dB"
+    },
+    "G4_compression": {
+      "status": "PARTIAL_SH0_VS_SH3_MEASURED",
+      "first_view_bytes": 8141348,
+      "first_view_limit_bytes": 8388608,
+      "full_bytes": 30642481,
+      "full_limit_bytes": 41943040,
+      "sh0_vs_sh3_rendered_ab": {
+        "full_frame_ssim": 0.975,
+        "center_fg_ssim": 0.96327,
+        "full_frame_psnr_db": 30.133,
+        "note": "Measured on Playwright SwiftShader WebGL2 640x360 screenshots (SH0 7.76 MiB vs SH3 29.22 MiB)"
+      }
+    },
+    "G5_pbr_hdri_composite": {
+      "status": "IMPLEMENTED_PENDING_OFFLINE_SEAM_BENCH",
+      "threshold": "ground luminance seam +-5%, shadow darkness <=35%"
+    },
+    "G6_webgpu_vs_offline": {
+      "status": "BLOCKED_SWIFTSHADER_ONLY_NO_WEBGPU_ADAPTER",
+      "threshold": "FG SSIM >= 0.88 desktop / >= 0.85 mobile"
+    },
+    "G7_hero_still_4k": {
+      "status": "UPSCALED_STILL_NOT_NEURAL_RENDER",
+      "path": "/home/antigravity/ahp_v2027-01-01_r1/deliverables/hero-still-4k-2160x3840.png",
+      "bytes": 16552634
+    }
+  },
+  "playwright_qc": {
+    "base_url": "http://127.0.0.1:55093/releases/ahp-splat-v2027.01.01-r1/",
+    "runs": [
+      {
+        "case": "static_fallback_clean",
+        "viewport": "960x540",
+        "query": "?fallback=1",
+        "elapsed_s": 1.88,
+        "state": {
+          "releaseId": "ahp-splat-v2027.01.01-r1",
+          "backend": "static-fallback",
+          "renderer": "unknown",
+          "tier": "desktop",
+          "ready": false,
+          "loaded": false,
+          "firstFrameMs": null,
+          "assetBytes": 0,
+          "fps": 0,
+          "frameMs": 0,
+          "autoOrbit": false,
+          "errors": [
+            "Forced static fallback preview"
+          ]
+        },
+        "console_errors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      },
+      {
+        "case": "mobile_sh0_390x844",
+        "viewport": "390x844",
+        "query": "?tier=mobile",
+        "elapsed_s": 13.67,
+        "state": {
+          "releaseId": "ahp-splat-v2027.01.01-r1",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "tier": "mobile",
+          "ready": true,
+          "loaded": true,
+          "firstFrameMs": 661,
+          "assetBytes": 8141348,
+          "fps": 2,
+          "frameMs": 473.49,
+          "autoOrbit": false,
+          "errors": []
+        },
+        "console_errors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      },
+      {
+        "case": "desktop_sh0_640x360",
+        "viewport": "640x360",
+        "query": "?tier=mobile",
+        "elapsed_s": 21.09,
+        "state": {
+          "releaseId": "ahp-splat-v2027.01.01-r1",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "tier": "mobile",
+          "ready": true,
+          "loaded": true,
+          "firstFrameMs": 627,
+          "assetBytes": 8141348,
+          "fps": 2,
+          "frameMs": 637.51,
+          "autoOrbit": false,
+          "errors": []
+        },
+        "console_errors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      },
+      {
+        "case": "desktop_sh3_640x360",
+        "viewport": "640x360",
+        "query": "?tier=desktop",
+        "elapsed_s": 32.96,
+        "state": {
+          "releaseId": "ahp-splat-v2027.01.01-r1",
+          "backend": "WebGL2",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "tier": "desktop",
+          "ready": true,
+          "loaded": true,
+          "firstFrameMs": 1040,
+          "assetBytes": 30642481,
+          "fps": 2,
+          "frameMs": 459.7,
+          "autoOrbit": false,
+          "errors": []
+        },
+        "console_errors": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ]
+      }
+    ],
+    "sh0_vs_sh3_rendered_ab": {
+      "full_frame_ssim": 0.975,
+      "center_fg_ssim": 0.96327,
+      "full_frame_psnr_db": 30.133,
+      "note": "Measured on Playwright SwiftShader WebGL2 640x360 screenshots (SH0 7.76 MiB vs SH3 29.22 MiB)"
+    }
+  },
+  "release_status": "PROVISIONAL_G2_G3_FAIL_A12K_BASELINE_SERVED_PENDING_AHP_CORE_ZIP_UPLOAD",
+  "remaining_single_step": "Upload ahp-core.zip (SHA-256 de02cc2fdc14d5cf9879b102c363bcbd0c2b3d55b4935ba491fbaa718fda7dc1) to Drive folder 17-ihnwku1osgHvTOQabtsjUsfZuGxChY, then run: python3 /home/antigravity/ahp_v2027-01-01_r1/ingest_colab_outputs.py --deploy"
+}
