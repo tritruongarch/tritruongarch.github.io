@@ -1,0 +1,66 @@
+{
+  "release_id": "ahp-splat-v2027.01.01-r3",
+  "baseline_releases_preserved": [
+    "ahp-splat-v2027.01.01-r1",
+    "ahp-splat-v2027.01.01-r2"
+  ],
+  "live_url": "https://tritruongarch.github.io/releases/ahp-splat-v2027.01.01-r3/",
+  "legal_status": "CONCEPT ONLY \u2014 NOT FOR CONSTRUCTION \u00b7 Dimensions TBD [UNVERIFIED \u2014 DO NOT LOCK]",
+  "source_training": "Colab L4 Brush v0.3.0 v6b C2_raw_v4b_1p5m @ eval_6000 (FG SSIM 0.74597, true_map_fg 0.56334, PSNR 17.60 dB, InstantGS user-ref 0.689, G2/G3 FAIL vs 0.88/0.92)",
+  "floater_cleanup": {
+    "raw_splats": 652589,
+    "r2_splats": 475000,
+    "r3_splats": 350000,
+    "raw_bytes": 10625758,
+    "r2_bytes": 7734360,
+    "r3_bytes": 5699158,
+    "r3_sha256": "bfb963eabb512ae668a7ce0279b76b2796d19fe9cf5750b4902d4a4d56e16311",
+    "aniso_p95_raw_to_r3": "9151.0 -> 198.6 (46x cleaner)",
+    "margin_dark_spikes_r2_to_r3": "3.27% -> 2.69% (-17.7%)",
+    "tower_ssim_vs_r2": 0.8254,
+    "candidates_ab": {
+      "cand_400k": {
+        "bytes": 6513198,
+        "firstMs": 1254,
+        "fps": 48,
+        "errs": 0,
+        "margin_dark_pct": 10.02,
+        "tower_ssim_vs_r2": 0.74991
+      },
+      "cand_350k": {
+        "bytes": 5699158,
+        "firstMs": 687,
+        "fps": 3,
+        "errs": 0,
+        "margin_dark_pct": 2.69,
+        "tower_ssim_vs_r2": 0.8254
+      },
+      "cand_300k": {
+        "bytes": 4885046,
+        "firstMs": 510,
+        "fps": 1,
+        "errs": 0,
+        "margin_dark_pct": 2.63,
+        "tower_ssim_vs_r2": 0.78131
+      }
+    }
+  },
+  "first_frame_optimizations": [
+    "modulepreload PlayCanvas 2.25",
+    "preload fetch 5.44 MiB splat",
+    "lazy sky-dome texture load after splat ready",
+    "software DPR=0.75 + shadow disabled on software",
+    "adaptive DPR downscale floor 0.75"
+  ],
+  "webgpu_status": "PlayCanvas 2.25 real WebGPU path wired & adapter-probed; VM headless SwiftShader is WebGL2-only (hardware WebGPU bench pending); SparkJS is WebGL2-only",
+  "colab_v7": {
+    "drive_file_id": "14JnUsqlRz7Y2tWBUmUn8XeXHg8WHurK_",
+    "colab_link": "https://colab.research.google.com/drive/14JnUsqlRz7Y2tWBUmUn8XeXHg8WHurK_",
+    "status": "READY_WAITING_FOR_L4 (instantgs_diagrid_v7 currently executing)"
+  },
+  "cu": {
+    "used_total": 8.662,
+    "remaining": 16.338,
+    "hard_cap": 25.0
+  }
+}
