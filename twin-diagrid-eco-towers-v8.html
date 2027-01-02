@@ -454,6 +454,9 @@
     workerActive: false,
     workerFallbackUsed: false,
     sortMs: 0,
+    revP06: null, drawCalls: 0, uniformWritesLastFrame: 0, culledItems: 0, drawItemsTotal: 0,
+    renderScale: 1, rtSize: [0, 0], idleSkippedFrames: 0, framesRendered: 0,
+    gpuTimestampSupported: false, gpuResources: { buffers: 0, bufferBytes: 0, textures: 0, rtBytes: 0 },
     uploadMs: 0,
     lastSortCount: 0,
     renderOrderManifest: {},
@@ -509,6 +512,15 @@
     for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
     return bytes;
   }
+  const RP06_Q = new URLSearchParams(location.search);
+  const RP06 = {
+    revision: 'RevP06-optin',
+    dirty: RP06_Q.get('dirty') === '1',      // OPT-IN: dirty-tracked per-draw & post uniform uploads
+    cull: RP06_Q.get('cull') === '1',        // OPT-IN: bounding-sphere frustum culling (non-instanced meshes)
+    anim: RP06_Q.get('anim') !== '0',        // default ON (live V8); ?anim=0 => OPT-IN render-on-demand
+    dynres: RP06_Q.get('dynres') === '1',    // OPT-IN: dynamic resolution scaling, floor minScale=0.6
+    budgetMs: 16.7, minScale: 0.6,
+  };
   function stdColor(hex) { return new THREE.Color(hex).convertSRGBToLinear(); }
 
   const MOODS = {
@@ -2077,9 +2089,9 @@
     wrap.appendChild(gpuCanvas);
 
     // Allocate offscreen HDR target + depth24plus
-    let rtW = 1, rtH = 1, sceneTex = null, depthTex = null, postBG = null;
+    let rtW = 1, rtH = 1, sceneTex = null, depthTex = null, postBG = null, sceneView = null, depthView = null, renderScale = 1.0, rp06Force = true;
     function resizeRT() {
-      const dpr = getDpr();
+      const dpr = getDpr() * renderScale;
       rtW = Math.max(1, Math.floor(window.innerWidth * dpr));
       rtH = Math.max(1, Math.floor(window.innerHeight * dpr));
       gpuCanvas.width = rtW; gpuCanvas.height = rtH;
@@ -2093,6 +2105,7 @@
         size: [rtW, rtH, 1], format: depthFormat,
         usage: GPUTextureUsage.RENDER_ATTACHMENT,
       });
+      sceneView = sceneTex.createView(); depthView = depthTex.createView();
       postBG = device.createBindGroup({
         layout: postBGL,
         entries: [
@@ -2101,7 +2114,11 @@
         ],
       });
       QC.viewport = [window.innerWidth, window.innerHeight];
-      QC.dpr = dpr;
+      QC.dpr = Number(dpr.toFixed(3));
+      QC.renderScale = renderScale;
+      QC.rtSize = [rtW, rtH];
+      if (QC.gpuResources) QC.gpuResources.rtBytes = rtW * rtH * (8 + 4);
+      rp06Force = true;
     }
     resizeRT();
 
@@ -2162,6 +2179,7 @@
       document.getElementById('exp-slider').value = m.exp;
       document.getElementById('exp-val').textContent = m.exp.toFixed(2);
       updateSun();
+      rp06Force = true;
       document.querySelectorAll('[data-mood]').forEach((b) => b.classList.toggle('active', b.dataset.mood === curMood));
     }
     function setSplatMode(mode) {
@@ -2180,6 +2198,7 @@
         layerVis.diagrid = layerVis.veg = layerVis.glass = layerVis.terrain = true;
       }
       document.querySelectorAll('[data-splat]').forEach((b) => b.classList.toggle('active', b.dataset.splat === mode));
+      rp06Force = true;
       if (layerVis.splat) sorter.request(camera, true);
     }
     function goPreset(k, instant = false) {
@@ -2196,6 +2215,7 @@
         applyCamera(); applyExplode();
       }
       document.querySelectorAll('.preset').forEach((b) => b.classList.toggle('active', b.dataset.preset === k));
+      rp06Force = true;
       sorter.request(camera, true);
     }
     function setTour(on) {
@@ -2213,7 +2233,9 @@
 
     function writeFrameUniforms() {
       const m = MOODS[curMood];
-      const skyC = stdColor(m.sky), fogC = stdColor(m.fog), sunC = stdColor(m.sun), hemiC = stdColor(m.hemi);
+      let mc = moodColorCache[curMood];
+      if (!mc) mc = moodColorCache[curMood] = { sky: stdColor(m.sky), fog: stdColor(m.fog), sun: stdColor(m.sun), hemi: stdColor(m.hemi) };
+      const skyC = mc.sky, fogC = mc.fog, sunC = mc.sun, hemiC = mc.hemi;
       frameData.set(camera.matrixWorldInverse.elements, 0);
       frameData.set(projMat.elements, 16);
       frameData.set(vpMat.elements, 32);
@@ -2228,13 +2250,38 @@
       frameData[92] = 1.0; frameData[93] = 0.60; frameData[94] = 0.21; frameData[95] = m.pInt;
       frameData[96] = splatParams[0]; frameData[97] = splatParams[1]; frameData[98] = splatParams[2]; frameData[99] = splatParams[3];
       device.queue.writeBuffer(frameBuf, 0, frameData);
-      postData[0] = exposure;
-      device.queue.writeBuffer(postBuf, 0, postData);
+      if (!RP06.dirty || lastPostExp !== exposure) {
+        postData[0] = exposure;
+        device.queue.writeBuffer(postBuf, 0, postData);
+        lastPostExp = exposure;
+      }
     }
 
+    const moodColorCache = {};
+    const perf = { uniformWrites: 0, drawCalls: 0, culled: 0 };
+    const cullFrustum = new THREE.Frustum();
+    const cullSphere = new THREE.Sphere();
+    let lastPostExp = -1;
+    function isCulled(d) {
+      if (!RP06.cull || d.useInst) return false;
+      const g = d.obj.geometry;
+      if (!g.boundingSphere) g.computeBoundingSphere();
+      cullSphere.copy(g.boundingSphere).applyMatrix4(d.obj.matrixWorld);
+      return !cullFrustum.intersectsSphere(cullSphere);
+    }
     function updateDrawBuffer(d) {
-      d.obj.updateMatrixWorld(true);
       const m = MOODS[curMood];
+      let emI0 = d.emInt;
+      if (d.kind === 'glass') emI0 = m.em; else if (d.kind === 'podiumGlass') emI0 = m.em * 0.78;
+      const me = d.obj.matrixWorld.elements;
+      if (RP06.dirty && d.cacheM) {
+        let same = d.cacheEm === emI0;
+        for (let i = 0; same && i < 16; i++) if (d.cacheM[i] !== me[i]) same = false;
+        if (same) return;
+      }
+      if (!d.cacheM) d.cacheM = new Float64Array(16);
+      d.cacheM.set(me); d.cacheEm = emI0;
+      perf.uniformWrites++;
       d.drawArr.set(d.obj.matrixWorld.elements, 0);
       d.drawArr[16] = d.baseColor[0]; d.drawArr[17] = d.baseColor[1]; d.drawArr[18] = d.baseColor[2]; d.drawArr[19] = d.opacity;
       let emI = d.emInt;
@@ -2246,19 +2293,24 @@
       device.queue.writeBuffer(d.drawBuf, 0, d.drawArr);
     }
 
+    let lastRenderedSortCount = -1, lastCamSig = new Float64Array(16), lastExp = -1, lastMood = '';
     function renderFrame() {
       if (!gpuAlive) return;
       writeFrameUniforms();
+      perf.uniformWrites = 0; perf.drawCalls = 0; perf.culled = 0;
+      if (RP06.dirty) { sg.grpTerrain.updateMatrixWorld(); sg.grpDiagrid.updateMatrixWorld(); sg.grpVeg.updateMatrixWorld(); sg.grpGlass.updateMatrixWorld(); }
+      else drawItems.forEach((d) => d.obj.updateMatrixWorld(true));
+      cullFrustum.setFromProjectionMatrix(vpMat);
       const enc = device.createCommandEncoder();
       const scenePass = enc.beginRenderPass({
         colorAttachments: [{
-          view: sceneTex.createView(),
+          view: sceneView,
           clearValue: { r: 0.14, g: 0.36, b: 0.62, a: 1.0 }, // day-sky clear fallback!
           loadOp: 'clear',
           storeOp: 'store',
         }],
         depthStencilAttachment: {
-          view: depthTex.createView(),
+          view: depthView,
           depthClearValue: 1.0,
           depthLoadOp: 'clear',
           depthStoreOp: 'store',
@@ -2274,10 +2326,11 @@
       scenePass.setBindGroup(0, meshFrameBG);
       for (const d of opaqueItems) {
         if (!layerVis[d.layerName]) continue;
+        if (isCulled(d)) { perf.culled++; continue; }
         updateDrawBuffer(d);
         scenePass.setBindGroup(1, d.bg);
         scenePass.setVertexBuffer(0, d.vbuf);
-        scenePass.draw(d.vCount, d.instanceCount);
+        scenePass.draw(d.vCount, d.instanceCount); perf.drawCalls++;
       }
 
       // Layer 2: 500,000 REAL V4 KSPL splats!
@@ -2292,10 +2345,11 @@
         scenePass.setPipeline(meshGlassPipeline);
         scenePass.setBindGroup(0, meshFrameBG);
         for (const d of glassItems) {
+          if (isCulled(d)) { perf.culled++; continue; }
           updateDrawBuffer(d);
           scenePass.setBindGroup(1, d.bg);
           scenePass.setVertexBuffer(0, d.vbuf);
-          scenePass.draw(d.vCount, d.instanceCount);
+          scenePass.draw(d.vCount, d.instanceCount); perf.drawCalls++;
         }
       }
       scenePass.end();
@@ -2316,6 +2370,11 @@
       postPass.end();
 
       device.queue.submit([enc.finish()]);
+      perf.drawCalls += 2 + (layerVis.splat ? 1 : 0);
+      QC.drawCalls = perf.drawCalls; QC.uniformWritesLastFrame = perf.uniformWrites; QC.culledItems = perf.culled;
+      QC.drawItemsTotal = drawItems.length; QC.renderScale = renderScale; QC.rtSize = [rtW, rtH];
+      QC.framesRendered = (QC.framesRendered || 0) + 1;
+      lastRenderedSortCount = QC.lastSortCount; lastMood = curMood;
       QC.firstFrameRendered = true;
     }
 
@@ -2333,6 +2392,15 @@
 
     // Commit WebGPU backend!
     QC.backend = 'webgpu';
+    QC.revP06 = Object.assign({}, RP06);
+    QC.gpuTimestampSupported = Boolean(adapter && adapter.features && adapter.features.has('timestamp-query'));
+    QC.gpuResources = {
+      buffers: drawItems.length + 4,
+      drawItems: drawItems.length,
+      instancedItems: drawItems.filter((d) => d.useInst).length,
+      textures: 2,
+      rtBytes: rtW * rtH * (8 + 4),
+    };
     QC.isWebGPU = true;
     QC.isWebGL2 = false;
     QC.canvasCount = document.querySelectorAll('canvas').length;
@@ -2354,15 +2422,16 @@
 
     bindCommonUI({
       camState, setMood, setSplatMode, goPreset, setTour,
-      setSunAz: (v) => { sunAz = v; document.getElementById('sun-val').textContent = sunAz + '°'; updateSun(); },
-      setExposure: (v) => { exposure = v; document.getElementById('exp-val').textContent = v.toFixed(2); },
-      setExplode: (v) => { expTarget = v; document.getElementById('explode-val').textContent = Math.round(v * 100) + '%'; },
+      setSunAz: (v) => { sunAz = v; document.getElementById('sun-val').textContent = sunAz + '°'; updateSun(); rp06Force = true; },
+      setExposure: (v) => { exposure = v; document.getElementById('exp-val').textContent = v.toFixed(2); rp06Force = true; },
+      setExplode: (v) => { expTarget = v; document.getElementById('explode-val').textContent = Math.round(v * 100) + '%'; rp06Force = true; },
       bindLayerToggle: (id, key) => {
         const b = document.getElementById(id);
         b.addEventListener('click', () => {
           layerVis[key] = !layerVis[key];
           b.lastElementChild.textContent = layerVis[key] ? 'ON' : 'OFF';
           b.classList.toggle('off', !layerVis[key]);
+          rp06Force = true;
         });
       },
       dom: gpuCanvas,
@@ -2373,6 +2442,29 @@
     window.__V8_API__ = {
       goPreset, setSplatMode, setMood, setTour,
       pauseLoop(v) { loopPaused = !!v; },
+      nudgeCamera(dTheta, dPhi, dRadius) {
+        camState.theta += dTheta || 0; camState.goalTheta = camState.theta;
+        camState.phi += dPhi || 0; camState.goalPhi = camState.phi;
+        camState.radius += dRadius || 0; camState.goalRadius = camState.radius;
+        applyCamera(); rp06Force = true;
+      },
+      setLayer(key, on) {
+        if (key in layerVis) { layerVis[key] = !!on; rp06Force = true; }
+      },
+      setExposure(v) { exposure = v; rp06Force = true; },
+      setRenderScale(s) {
+        renderScale = Math.max(RP06.minScale, Math.min(1.0, Number(s) || 1.0));
+        resizeRT(); return renderScale;
+      },
+      resize() { resizeRT(); camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); rp06Force = true; },
+      setRevP06(opts) {
+        Object.assign(RP06, opts || {});
+        if (opts && 'dynres' in opts && !opts.dynres) { renderScale = 1.0; resizeRT(); }
+        rp06Force = true;
+        QC.revP06 = Object.assign({}, RP06);
+        return QC.revP06;
+      },
+      async waitGPU() { await device.queue.onSubmittedWorkDone(); },
       setPanelOpen(open) { document.getElementById('panel').classList.toggle('hidden', !open); },
       forceRender() {
         const t0 = performance.now();
@@ -2405,6 +2497,11 @@
     QC.ready = true;
 
     let lastT = performance.now(), fpsFrames = 0, fpsStart = lastT;
+    const dynAcc = [];
+    window.addEventListener('pointerup', () => { rp06Force = true; });
+    window.addEventListener('focus', () => { rp06Force = true; });
+    window.addEventListener('orientationchange', () => { rp06Force = true; });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) rp06Force = true; });
     function animate(now) {
       if (!gpuAlive) return;
       requestAnimationFrame(animate);
@@ -2412,7 +2509,7 @@
       const frameDt = now - lastT;
       const dt = Math.min(0.05, Math.max(0, frameDt * 0.001));
       lastT = now;
-      simTime += dt;
+      if (RP06.anim) simTime += dt;
 
       if (camState.tourActive) {
         tourTimer += dt;
@@ -2429,14 +2526,34 @@
       expCur += (expTarget - expCur) * 0.1;
       applyExplode();
 
-      sg.cars.forEach((c) => {
+      if (RP06.anim) sg.cars.forEach((c) => {
         c.angle += c.speed * dt;
         c.mesh.position.set(Math.cos(c.angle) * c.lane * 1.25, 0.85, Math.sin(c.angle) * c.lane * 0.88);
         c.mesh.lookAt(Math.cos(c.angle + (c.speed > 0 ? 0.05 : -0.05)) * c.lane * 1.25, 0.85, Math.sin(c.angle + (c.speed > 0 ? 0.05 : -0.05)) * c.lane * 0.88);
       });
 
       sorter.request(camera, false);
+      let needRender = true;
+      if (!RP06.anim) {
+        const ce = camera.matrixWorld.elements;
+        let same = curMood === lastMood && Math.abs(expCur - lastExp) < 1e-4 && lastRenderedSortCount === QC.lastSortCount && !camState.dragging;
+        for (let i = 0; same && i < 16; i++) if (Math.abs(ce[i] - lastCamSig[i]) > 1e-6) same = false;
+        needRender = !same || rp06Force;
+        lastCamSig.set(ce); lastExp = expCur;
+      }
+      rp06Force = false;
+      if (!needRender) { QC.idleSkippedFrames = (QC.idleSkippedFrames || 0) + 1; lastT = now; return; }
       renderFrame();
+      if (RP06.dynres && frameDt > 0 && frameDt < 1000) {
+        dynAcc.push(frameDt);
+        if (dynAcc.length >= 20) {
+          const s = dynAcc.slice().sort((a, b) => a - b); const med = s[10]; dynAcc.length = 0;
+          const prev = renderScale;
+          if (med > RP06.budgetMs * 1.15 && renderScale > RP06.minScale) renderScale = Math.max(RP06.minScale, +(renderScale - 0.1).toFixed(2));
+          else if (med < RP06.budgetMs * 0.75 && renderScale < 1.0) renderScale = Math.min(1.0, +(renderScale + 0.1).toFixed(2));
+          if (prev !== renderScale) resizeRT();
+        }
+      }
 
       if (frameDt > 0 && frameDt < 30000) {
         QC.frameTimesMs.push(frameDt);
@@ -2502,6 +2619,7 @@
     wrap.appendChild(glCanvas);
 
     QC.backend = requestedBackend === 'webgl2' ? 'webgl2-forced' : 'webgl2-fallback';
+    QC.revP06 = Object.assign({}, RP06);
     QC.isWebGL2 = renderer.capabilities.isWebGL2;
     QC.isWebGPU = false;
     QC.dpr = dpr;
